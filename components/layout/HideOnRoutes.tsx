@@ -4,10 +4,10 @@ import { usePathname } from "next/navigation";
 
 /**
  * Hides its children on pages that render their own closing CTA
- * (the homepage and the products catalog), to avoid two stacked CTA bands.
+ * (homepage, products catalog, benefits page), to avoid two stacked CTA bands.
  */
 export function HideOnRoutes({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? "";
-  if (/^\/(en|fr|ar)(\/products)?\/?$/.test(pathname)) return null;
+  if (/^\/(en|fr|ar)(\/products|\/benefits)?\/?$/.test(pathname)) return null;
   return <>{children}</>;
 }
