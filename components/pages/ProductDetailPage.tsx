@@ -51,7 +51,7 @@ export function ProductDetailPage({
     : [];
 
   return (
-    <div className="bg-white pb-16 pt-24 md:pt-28" dir={dir} lang={locale}>
+    <div className="bg-[#fbf8f2] pb-16 pt-24 md:pt-28" dir={dir} lang={locale}>
       {/* Breadcrumbs & Header bar */}
       <div className="mx-auto max-w-7xl px-4 pb-6">
         <Breadcrumbs
@@ -67,7 +67,7 @@ export function ProductDetailPage({
       <section className="mx-auto max-w-7xl px-4 pb-16 md:pb-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Gallery Column */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 lg:sticky lg:top-28 lg:self-start">
             <ProductGallery images={product.images} title={product.h1} />
             {product.photoPending ? (
               <p className="mt-3 text-xs leading-relaxed text-ink/60">{ui.photoPendingNote}</p>
@@ -90,7 +90,7 @@ export function ProductDetailPage({
               </div>
 
               {/* Title & Subtitle */}
-              <h1 className="mt-3 font-serif text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
+              <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
                 {product.h1}
               </h1>
               <p className="mt-2 text-base font-medium text-gold-dark md:text-lg">

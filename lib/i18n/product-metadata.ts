@@ -6,7 +6,7 @@ import {
   productsPath,
   type Locale,
 } from "@/lib/i18n/config";
-import { getProductUi } from "@/lib/i18n/messages";
+import { getCatalogUi } from "@/lib/i18n/catalog-ui";
 import { absoluteUrl } from "@/lib/site-url";
 
 const OG_LOCALES = ["en_US", "fr_FR", "ar_MA"] as const;
@@ -54,7 +54,11 @@ export function buildProductDetailMetadata(locale: Locale, slug: string): Metada
 }
 
 export function buildProductsIndexMetadata(locale: Locale): Metadata {
-  const ui = getProductUi(locale);
+  const c = getCatalogUi(locale);
+  const ui = {
+    catalogTitle: `${c.title} | Catalog`.replace("| Catalog", locale === "fr" ? "| Catalogue" : locale === "ar" ? "| الكتالوج" : "| Catalog"),
+    catalogSubtitle: c.intro,
+  };
   const path = productsPath(locale);
   const canonical = absoluteUrl(path);
 

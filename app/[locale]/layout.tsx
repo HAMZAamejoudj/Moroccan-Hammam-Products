@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { SiteCtaBand } from "@/components/sections/SiteCtaBand";
+import { HideOnRoutes } from "@/components/layout/HideOnRoutes";
 import { bodyFontClassName } from "@/lib/fonts";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 
@@ -22,7 +23,9 @@ export default async function LocaleLayout({
     <SiteShell locale={locale} bodyClassName={bodyFontClassName}>
       <LocaleProvider locale={locale}>
         {children}
-        <SiteCtaBand locale={locale} />
+        <HideOnRoutes>
+          <SiteCtaBand locale={locale} />
+        </HideOnRoutes>
       </LocaleProvider>
     </SiteShell>
   );

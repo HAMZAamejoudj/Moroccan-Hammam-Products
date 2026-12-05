@@ -3,364 +3,252 @@ import Link from "next/link";
 import { getPageCached } from "@/lib/content";
 import {
   blogPostPath,
-  homePath,
   localePagePath,
   productPath,
   productsPath,
   type Locale,
 } from "@/lib/i18n/config";
 import { getHomeUi } from "@/lib/i18n/messages";
-import { PRODUCT_SLUGS } from "@/lib/products";
+import { getHomeRedesignCopy, type HomeCategoryKey } from "@/lib/i18n/home-redesign";
 import {
-  parseFaq,
-  parseSectionIndex,
   getSectionById,
+  parseFaq,
+  parseNumberedSteps,
+  parseSectionIndex,
   parseSubsections,
-  stripEditorNotes,
 } from "@/lib/parse";
-import { applyPageInternalLinks } from "@/lib/internal-links";
-import { homeProductCardImages, siteImages } from "@/lib/images";
-import { Button } from "@/components/ui/Button";
-import { PlaceholderText } from "@/components/ui/PlaceholderText";
-import { ProductCard } from "@/components/sections/ProductCard";
-import { FAQ } from "@/components/sections/FAQ";
+import { getCatalogCards } from "@/lib/products/catalog-cards";
+import { CatalogProductCard } from "@/components/sections/CatalogProductCard";
 import { MoroccanPattern } from "@/components/layout/MoroccanPattern";
 import { getSiteConfig } from "@/lib/site-config";
 import { whatsappUrl } from "@/lib/whatsapp-url";
+import { cn } from "@/lib/cn";
 import {
-  Droplets,
-  Award,
-  FileCheck,
-  Truck,
-  FlaskConical,
-  Handshake,
-  Tag,
-  Plane,
-  Globe,
-  Settings2,
+  ArrowRight,
+  Boxes,
   Check,
-  CheckCircle2,
+  ChevronDown,
+  FileCheck2,
+  MessageCircle,
+  Sparkles,
+  Tag,
+  Truck,
 } from "lucide-react";
 
-function homeCopy(locale: Locale, text: string) {
-  return applyPageInternalLinks("home", text, locale);
+/* ------------------------------------------------------------------ */
+/* Content helpers (owner copy stays in content/pages/<locale>/home.md) */
+/* ------------------------------------------------------------------ */
+
+function stripMarkdown(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .trim();
+}
+
+/** First paragraph after the H1, before the "Buttons:" line. */
+function heroIntro(body: string): string {
+  const afterH1 = body.replace(/^#\s+.+\n/, "");
+  const head = afterH1.split(/\n## /)[0];
+  const para = head
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .find((p) => p && !/^(Buttons?|Trust bar):/i.test(p));
+  return stripMarkdown(para ?? "");
+}
+
+function trustItems(body: string): string[] {
+  const m = body.match(/^Trust bar:\s*(.+)$/m);
+  return m ? m[1].split("·").map((s) => s.trim()).filter(Boolean) : [];
+}
+
+/** "- **Title:** description" bullet lists. */
+function parseBoldBullets(text: string): { title: string; text: string }[] {
+  return text
+    .split("\n")
+    .map((l) => l.match(/^-\s+\*\*(.+?):?\*\*:?\s*(.+)$/))
+    .filter((m): m is RegExpMatchArray => Boolean(m))
+    .map((m) => ({ title: m[1].replace(/:$/, ""), text: stripMarkdown(m[2]) }));
+}
+
+function firstParagraph(text: string): string {
+  const para = text
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .find((p) => p && !/^(Buttons?):/i.test(p) && !p.startsWith("-") && !/^\d+\./.test(p));
+  return stripMarkdown(para ?? "");
+}
+
+/* ------------------------------------------------------------------ */
+
+const CATEGORY_TILES: {
+  key: HomeCategoryKey;
+  image: string | null;
+  target: { slug: string } | { category: string };
+}[] = [
+  { key: "black-soap", image: "/images/benefits/black-soap.webp", target: { slug: "moroccan-black-soap" } },
+  { key: "ghassoul", image: "/images/benefits/ghassoul.webp", target: { slug: "ghassoul-clay" } },
+  { key: "kessa", image: "/images/benefits/kessa.webp", target: { slug: "kessa-exfoliating-gloves" } },
+  { key: "oils", image: "/images/benefits/argan-oil.webp", target: { category: "botanical-oils" } },
+  { key: "rose-water", image: "/images/benefits/rose-water.webp", target: { slug: "rose-water-nila-aker-fassi" } },
+  { key: "kits", image: "/images/products/product-11.webp", target: { slug: "hammam-kits" } },
+  { key: "scrubs", image: null, target: { category: "body-scrubs" } },
+  { key: "traditional", image: "/images/benefits/nila.webp", target: { category: "traditional-beauty" } },
+];
+
+const FEATURED_SLUGS = [
+  "moroccan-black-soap",
+  "ghassoul-clay",
+  "kessa-exfoliating-gloves",
+  "argan-and-prickly-pear-oil",
+  "rose-water-nila-aker-fassi",
+  "hammam-kits",
+];
+
+const APPLICATION_IMAGES = [
+  "/images/blog/moroccan-hammam-treatment-steps-spa.webp",
+  "/images/blog/kessa-glove-guide.webp",
+  "/images/blog/ghassoul-clay-guide.webp",
+  "/images/products/product-12.webp",
+  "/images/private-label/pallet-export.webp",
+  "/images/private-label/labeled-dropper-bottles.webp",
+];
+
+function Arrow({ className }: { className?: string }) {
+  return <ArrowRight className={cn("h-4 w-4 rtl:rotate-180", className)} aria-hidden />;
+}
+
+const WHY_ICONS = [Sparkles, Boxes, FileCheck2, MessageCircle];
+
+function SectionHeader({
+  eyebrow,
+  title,
+  subtitle,
+  align = "center",
+  id,
+}: {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  align?: "center" | "start";
+  id?: string;
+}) {
+  return (
+    <div className={cn(align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-2xl")}>
+      <p className="text-xs font-bold uppercase tracking-[0.22em] text-accent rtl:tracking-normal rtl:text-sm">
+        {eyebrow}
+      </p>
+      <h2
+        id={id}
+        className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl lg:text-[2.75rem]"
+      >
+        {title}
+      </h2>
+      {subtitle ? (
+        <p className="mt-4 text-base leading-relaxed text-ink/70 sm:text-lg">{subtitle}</p>
+      ) : null}
+    </div>
+  );
 }
 
 export async function HomePage({ locale }: { locale: Locale }) {
-  const ui = getHomeUi(locale);
+  const legacy = getHomeUi(locale);
+  const t = getHomeRedesignCopy(locale);
   const page = await getPageCached("home", locale);
   const sections = parseSectionIndex(page.body);
-  const heroBlock = page.body.split(/\n## /)[0];
-  const products = getSectionById(sections, "products");
-  const faq = getSectionById(sections, "faq");
-  const productParts = parseSubsections(products?.body ?? "");
-  const productIntro = productParts.get("__intro__") ?? "";
+
+  const intro = heroIntro(page.body);
+  const trust = trustItems(page.body);
+  const productsSection = getSectionById(sections, "products");
+  const productsIntro = firstParagraph(
+    parseSubsections(productsSection?.body ?? "").get("__intro__") ??
+      (productsSection?.body ?? "").split(/\n### /)[0],
+  );
+  const why = getSectionById(sections, "why");
+  const whyItems = parseBoldBullets(why?.body ?? "");
+  const ordering = getSectionById(sections, "ordering");
+  const steps = parseNumberedSteps(ordering?.body ?? "");
+  const privateLabelSection = getSectionById(sections, "private-label");
+  const privateLabelText = firstParagraph(privateLabelSection?.body ?? "") || t.privateLabel.text;
+  const faqSection = getSectionById(sections, "faq");
+  const faqs = parseFaq(faqSection?.body ?? "");
+  const cta = getSectionById(sections, "cta");
+  const ctaText = firstParagraph(cta?.body ?? "");
+
+  const cards = getCatalogCards(locale);
+  const featured = FEATURED_SLUGS.map((s) => cards.find((c) => c.slug === s)).filter(
+    (c): c is NonNullable<typeof c> => Boolean(c),
+  );
 
   const config = getSiteConfig();
   const wa = whatsappUrl(config.whatsapp);
   const isRtl = locale === "ar";
-  const dir = isRtl ? "rtl" : "ltr";
-
-  const productEntries = [...productParts.entries()].filter(([k]) => k !== "__intro__");
-
+  const contact = localePagePath(locale, "contact");
+  const catalog = productsPath(locale);
   return (
-    <div className="bg-[#fbf9f5]" dir={dir} lang={locale}>
-      {/* 1. HERO SECTION */}
-      <section
-        suppressHydrationWarning
-        dir="ltr"
-        className="relative isolate overflow-hidden bg-gradient-to-b from-[#f5ede0] via-[#f9f5ed] to-[#fbf9f5] pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
-      >
-        <MoroccanPattern className="pointer-events-none absolute -right-10 -top-10 h-96 w-96 text-gold opacity-[0.07]" />
-        <MoroccanPattern className="pointer-events-none absolute -left-10 bottom-0 h-96 w-96 text-gold opacity-[0.05]" />
+    <div className="bg-[#fbf8f2] text-ink" dir={isRtl ? "rtl" : "ltr"} lang={locale}>
+      {/* 1. HERO */}
+      <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24">
+        <MoroccanPattern className="pointer-events-none absolute -end-16 -top-10 h-[26rem] w-[26rem] text-gold opacity-[0.06]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
+          <div className="lg:col-span-6">
+            <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/70 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-primary rtl:tracking-normal rtl:text-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+              {t.heroEyebrow}
+            </p>
+            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.08] text-ink [text-wrap:balance] sm:text-5xl lg:text-[3.6rem]">
+              {page.h1}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/75 sm:text-xl">{intro}</p>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            {/* Left Column: Headlines & Actions */}
-            <div dir={dir} lang={locale} className="lg:col-span-7">
-              <p
-                className={
-                  isRtl
-                    ? "text-sm font-bold uppercase tracking-wider text-accent"
-                    : "text-xs font-extrabold uppercase tracking-[0.25em] text-accent"
-                }
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href={catalog}
+                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-primary px-7 py-4 text-base font-bold text-cream shadow-lg shadow-primary/20 transition hover:bg-[#2f3a22]"
               >
-                {ui.heroEyebrow}
-              </p>
-              {(() => {
-                const commaDelimiter = page.h1.includes("، ") ? "، " : page.h1.includes(", ") ? ", " : null;
-                if (commaDelimiter) {
-                  const [h1Lead, ...h1TailParts] = page.h1.split(commaDelimiter);
-                  const h1Tail = h1TailParts.join(commaDelimiter);
-                  return (
-                    <h1 className="mt-3 font-sans text-3xl font-extrabold leading-[1.12] text-ink sm:text-4xl md:text-5xl lg:text-[3.25rem] [text-wrap:balance]">
-                      <span className="block">{h1Lead}{commaDelimiter.trim()}</span>
-                      <span className="mt-1 block text-ink/90 sm:mt-2">{h1Tail}</span>
-                    </h1>
-                  );
-                }
-                return (
-                  <h1 className="mt-3 font-sans text-3xl font-extrabold leading-[1.12] text-ink sm:text-4xl md:text-5xl lg:text-[3.25rem] [text-wrap:balance]">
-                    {page.h1}
-                  </h1>
-                );
-              })()}
-
-              <p className="mt-5 text-base sm:text-lg leading-relaxed text-ink/80 max-w-2xl">
-                {locale === "fr"
-                  ? "Savon noir, argile rhassoul, gants kessa, eau de rose et huile d'argan : tout pour le rituel du hammam marocain, fabriqué au Maroc et expédié aux spas, instituts et marques de beauté du monde entier."
-                  : isRtl
-                    ? "صابون بلدي، طين الغاسول، أكياس الكيسة، ماء الورد وزيت الأركان: كل ما يحتاجه الحمام المغربي الأصيل، مصنوع بالمغرب ومشحون لمراكز السبا والماركات التجميلية في العالم."
-                    : "Black soap, ghassoul clay, kessa gloves, rose water and argan oil: everything a real Moroccan hammam needs, made in Morocco and shipped to spas, retailers and beauty brands worldwide."}
-              </p>
-
-              {/* Quick trust pills */}
-              <div className="mt-6 flex flex-wrap items-center gap-2.5 text-xs font-bold text-accent">
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-gold/40 bg-white/80 px-3 py-1.5 shadow-2xs">
-                  <Check className="h-3.5 w-3.5 text-accent" strokeWidth={2.5} /> Made in Morocco
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-gold/40 bg-white/80 px-3 py-1.5 shadow-2xs">
-                  <Check className="h-3.5 w-3.5 text-accent" strokeWidth={2.5} /> COA & MSDS
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-gold/40 bg-white/80 px-3 py-1.5 shadow-2xs">
-                  <Check className="h-3.5 w-3.5 text-accent" strokeWidth={2.5} /> Fast Worldwide Freight
-                </span>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Button
-                  href={localePagePath(locale, "contact")}
-                  variant="primary"
-                  className="w-full sm:w-auto font-bold px-8 py-3.5 shadow-md text-sm"
-                >
-                  {ui.requestQuote}
-                </Button>
-                <Button
-                  href={`${localePagePath(locale, "contact")}?type=samples`}
-                  variant="secondary"
-                  className="w-full sm:w-auto font-bold px-8 py-3.5 border-2 shadow-2xs text-sm"
-                >
-                  {locale === "fr" ? "Demander des échantillons" : isRtl ? "طلب عينات" : "Ask for samples"}
-                </Button>
-              </div>
+                {t.exploreProducts}
+                <Arrow />
+              </Link>
+              <Link
+                href={contact}
+                className="inline-flex min-h-13 items-center justify-center rounded-xl border border-[#cdbf9f] bg-white px-7 py-4 text-base font-bold text-ink transition hover:border-primary hover:text-primary"
+              >
+                {t.requestQuote}
+              </Link>
             </div>
 
-            {/* Right Column: Clean Framed Showcase Image */}
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] sm:aspect-[5/4] lg:aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-ink/10">
-                <Image
-                  src="/images/hero.webp"
-                  alt="Moroccan Hammam Ritual Wholesale Products"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                  priority
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. FLOATING TRUST PILLARS (Inspired by reference image) */}
-      <div className="-mt-8 relative z-20 mx-auto max-w-7xl px-4 sm:-mt-10">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Card 1: 100% Pure and Organic */}
-          <div className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-lg ring-1 ring-ink/5 transition hover:-translate-y-1 hover:shadow-xl">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-gold/30 bg-cream text-primary shadow-xs">
-              <Droplets className="h-6 w-6 text-primary" strokeWidth={1.8} />
-            </div>
-            <h3 className="mt-4 font-sans text-base font-extrabold text-ink tracking-tight">
-              {ui.trustPillars.pureOrganic.title}
-            </h3>
-            <p className="mt-1.5 text-xs font-medium leading-relaxed text-ink/75">
-              {ui.trustPillars.pureOrganic.desc}
-            </p>
+            {trust.length > 0 ? (
+              <ul className="mt-9 grid max-w-xl grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+                {trust.map((item) => (
+                  <li key={item} className="flex items-center gap-2.5 text-[15px] font-medium text-ink/80">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
 
-          {/* Card 2: Direct Moroccan Facility */}
-          <div className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-lg ring-1 ring-ink/5 transition hover:-translate-y-1 hover:shadow-xl">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-gold/30 bg-cream text-primary shadow-xs">
-              <Award className="h-6 w-6 text-primary" strokeWidth={1.8} />
-            </div>
-            <h3 className="mt-4 font-sans text-base font-extrabold text-ink tracking-tight">
-              {ui.trustPillars.directFactory.title}
-            </h3>
-            <p className="mt-1.5 text-xs font-medium leading-relaxed text-ink/75">
-              {ui.trustPillars.directFactory.desc}
-            </p>
-          </div>
-
-          {/* Card 3: Export Ready Compliance */}
-          <div className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-lg ring-1 ring-ink/5 transition hover:-translate-y-1 hover:shadow-xl">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-gold/30 bg-cream text-primary shadow-xs">
-              <FileCheck className="h-6 w-6 text-primary" strokeWidth={1.8} />
-            </div>
-            <h3 className="mt-4 font-sans text-base font-extrabold text-ink tracking-tight">
-              {ui.trustPillars.exportReady.title}
-            </h3>
-            <p className="mt-1.5 text-xs font-medium leading-relaxed text-ink/75">
-              {ui.trustPillars.exportReady.desc}
-            </p>
-          </div>
-
-          {/* Card 4: Low MOQ and Bulk Drums */}
-          <div className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-lg ring-1 ring-ink/5 transition hover:-translate-y-1 hover:shadow-xl">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-gold/30 bg-cream text-primary shadow-xs">
-              <Truck className="h-6 w-6 text-primary" strokeWidth={1.8} />
-            </div>
-            <h3 className="mt-4 font-sans text-base font-extrabold text-ink tracking-tight">
-              {ui.trustPillars.flexibleMoq.title}
-            </h3>
-            <p className="mt-1.5 text-xs font-medium leading-relaxed text-ink/75">
-              {ui.trustPillars.flexibleMoq.desc}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. B2B NARRATIVE & FLAGSHIP COLLECTION */}
-      <section className="mx-auto max-w-7xl px-4 pt-20 pb-16 sm:pt-24 sm:pb-20">
-        {/* Split Narrative */}
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-accent">
-              {locale === "fr" ? "FOURNISSEUR DIRECT MAROC" : isRtl ? "مورد مباشر من المصنع بالمغرب" : "DIRECT FACTORY SUPPLY"}
-            </p>
-            <h2 className="mt-2 font-sans text-2xl font-extrabold tracking-tight text-ink sm:text-3xl md:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
-              {ui.b2bTitle}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-ink/80 md:text-lg">
-              {ui.b2bSubtitle}
-            </p>
-
-            {/* Highlights List */}
-            <div className="mt-6 space-y-3">
-              {ui.b2bHighlights.map((hl, i) => (
-                <div key={i} className="flex items-start gap-3">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <Check className="h-3 w-3" strokeWidth={2.5} />
-                  </span>
-                  <span className="text-sm font-medium leading-relaxed text-ink/85 sm:text-base">
-                    {hl}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right image */}
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-xl ring-1 ring-ink/10">
+          <div className="relative lg:col-span-6">
+            <div className="relative aspect-[5/4] overflow-hidden rounded-[28px] bg-[#f1e8d8] shadow-[0_40px_80px_-40px_rgba(62,74,46,0.55)] ring-1 ring-gold/25">
               <Image
-                src="/images/blog/moroccan-hammam-treatment-steps-spa.webp"
-                alt="Moroccan Hammam Ritual Wholesale Ingredients"
+                src="/images/hero.webp"
+                alt="Moroccan hammam products on marble: black soap, ghassoul clay, argan oil and spa setting"
                 fill
-                sizes="(max-width:1024px) 100vw, 42vw"
+                priority
+                sizes="(max-width:1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
-          </div>
-        </div>
-
-        {/* 6 Flagship Products Grid */}
-        <div className="mt-20">
-          <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-accent">
-              {locale === "fr" ? "COLLECTION GROSSISTE" : isRtl ? "تشكيلة الجملة والتصدير" : "WHOLESALE COLLECTION"}
-            </p>
-            <h3 className="mt-2 font-sans text-2xl font-extrabold tracking-tight text-ink sm:text-3xl md:text-4xl">
-              {products?.title ?? "Everything for the hammam ritual, from one supplier"}
-            </h3>
-            <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-ink/75">
-              <PlaceholderText text={homeCopy(locale, productIntro)} />
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {productEntries.map(([title, desc], i) => {
-              const slug = PRODUCT_SLUGS[i] ?? PRODUCT_SLUGS[0];
-              return (
-                <ProductCard
-                  key={title}
-                  title={title}
-                  description={homeCopy(locale, stripEditorNotes(desc))}
-                  image={homeProductCardImages[i] ?? homeProductCardImages[0]}
-                  detailHref={productPath(locale, slug)}
-                  contactHref={`${localePagePath(locale, "contact")}?product=${slug}`}
-                  ctaLabel={ui.requestQuote}
-                  locale={locale}
-                />
-              );
-            })}
-          </div>
-
-          {/* Catalog Link Button */}
-          <div className="mt-12 text-center">
-            <Button
-              href={productsPath(locale)}
-              variant="secondary"
-              className="!border-primary !bg-white !text-primary hover:!bg-primary hover:!text-white font-bold py-3 px-8 text-sm shadow-sm"
-            >
-              {ui.viewCatalogBtn} {isRtl ? "←" : "→"}
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. WHY CHOOSE US & LABORATORY EXCELLENCE (with Cleanroom Photo) */}
-      <section className="border-t border-stone-200/80 bg-stone-100/60 py-20">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            {/* Features (7 cols) */}
-            <div className="lg:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-[0.25em] text-accent">
-                {locale === "fr" ? "QUALITÉ ET CERTIFICATIONS" : isRtl ? "الجودة والمعايير المخبرية" : "QUALITY & COMPLIANCE"}
-              </p>
-              <h2 className="mt-2 font-sans text-2xl font-extrabold tracking-tight text-ink sm:text-3xl md:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
-                {ui.whyChooseTitle}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-ink/80 md:text-lg">
-                {ui.whyChooseSubtitle}
-              </p>
-
-              <div className="mt-8 grid gap-6 sm:grid-cols-2">
-                {ui.whyFeatures.map((feat, i) => {
-                  const featureIcons = [
-                    <FlaskConical key="lab" className="h-5 w-5 text-primary" strokeWidth={2} />,
-                    <Handshake key="coop" className="h-5 w-5 text-primary" strokeWidth={2} />,
-                    <Tag key="oem" className="h-5 w-5 text-primary" strokeWidth={2} />,
-                    <Plane key="freight" className="h-5 w-5 text-primary" strokeWidth={2} />,
-                  ];
-                  return (
-                    <div
-                      key={i}
-                      className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm transition hover:shadow-md"
-                    >
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                        {featureIcons[i] ?? <CheckCircle2 className="h-5 w-5 text-primary" />}
-                      </div>
-                      <h3 className="mt-3 font-sans text-base font-extrabold text-ink tracking-tight">
-                        {feat.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs font-medium leading-relaxed text-ink/75">
-                        {feat.desc}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Cleanroom Lab Image (5 cols) */}
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-xl ring-1 ring-ink/10">
+            <div className="absolute -bottom-6 start-6 hidden w-56 overflow-hidden rounded-2xl border-4 border-[#fbf8f2] bg-[#f1e8d8] shadow-xl sm:block lg:-start-8">
+              <div className="relative aspect-[4/3]">
                 <Image
-                  src="/images/private-label/formulations.webp"
-                  alt="Moroccan Cosmetics Laboratory Quality Control and Formulation"
+                  src="/images/products/product-11.webp"
+                  alt="Beldi soap, ghassoul mask, tebrima and nila mask in retail jars"
                   fill
-                  sizes="(max-width:1024px) 100vw, 42vw"
+                  sizes="224px"
                   className="object-cover"
                 />
               </div>
@@ -369,230 +257,309 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* 5. TWO-COLUMN INFO BLOCK: SHIPPING & 4-STEP OEM PROCESS */}
-      <section className="mx-auto max-w-7xl px-4 py-20 font-sans">
-        <div className="grid gap-8 lg:grid-cols-2">
-          {/* Column 1: International Shipping */}
-          <div className="flex flex-col justify-between rounded-2xl border-2 border-stone-200/90 bg-white p-7 shadow-md transition hover:shadow-xl hover:border-primary/40 sm:p-9">
-            <div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-700 ring-2 ring-blue-200/80">
-                <Globe className="h-6 w-6 text-blue-700" strokeWidth={2.25} />
-              </div>
-              <h3 className="mt-5 font-sans text-2xl font-extrabold tracking-tight text-ink sm:text-[1.75rem] leading-snug">
-                {ui.shippingTitle}
-              </h3>
-              <p className="mt-3 text-sm font-medium leading-relaxed text-ink/85 md:text-base">
-                {ui.shippingSubtitle}
-              </p>
-
-              {/* Destination regions */}
-              <div className="mt-6">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-accent">
-                  {locale === "fr" ? "RÉGIONS DESSERVIES" : isRtl ? "المناطق المشمولة بالشحن" : "DELIVERY REGIONS"}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {ui.shippingRegions.map((reg, i) => (
-                    <span
-                      key={i}
-                      className="rounded-lg border-2 border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-bold text-ink transition hover:border-primary/50"
-                    >
-                      {reg}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Compliance Badges */}
-              <div className="mt-6 border-t border-stone-200 pt-5">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-accent">
-                  {locale === "fr" ? "DOCUMENTS INCLUS" : isRtl ? "الوثائق المرفقة بالشحنات" : "EXPORT DOCUMENTS INCLUDED"}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2 text-xs font-extrabold">
-                  <span className="rounded-md bg-emerald-100 px-2.5 py-1 text-emerald-900 border border-emerald-300">COA</span>
-                  <span className="rounded-md bg-emerald-100 px-2.5 py-1 text-emerald-900 border border-emerald-300">MSDS / SDS</span>
-                  <span className="rounded-md bg-emerald-100 px-2.5 py-1 text-emerald-900 border border-emerald-300">INCI List</span>
-                  <span className="rounded-md bg-emerald-100 px-2.5 py-1 text-emerald-900 border border-emerald-300">EUR.1 / Origin</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-8 pt-4">
-              <Button href={localePagePath(locale, "contact")} variant="primary" className="w-full sm:w-auto font-bold tracking-wide">
-                {ui.requestQuote}
-              </Button>
-            </div>
-          </div>
-
-          {/* Column 2: 4-Step OEM / Private Label Process */}
-          <div className="flex flex-col justify-between rounded-2xl border-2 border-stone-200/90 bg-white p-7 shadow-md transition hover:shadow-xl hover:border-primary/40 sm:p-9">
-            <div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 ring-2 ring-amber-200/80">
-                <Settings2 className="h-6 w-6 text-amber-700" strokeWidth={2.25} />
-              </div>
-              <h3 className="mt-5 font-sans text-2xl font-extrabold tracking-tight text-ink sm:text-[1.75rem] leading-snug">
-                {ui.oemTitle}
-              </h3>
-              <p className="mt-3 text-sm font-medium leading-relaxed text-ink/85 md:text-base">
-                {ui.oemSubtitle}
-              </p>
-
-              {/* 4 Steps */}
-              <div className="mt-6 space-y-4">
-                {ui.oemSteps.map((step, i) => (
-                  <div key={i} className="flex gap-4 items-start">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent font-sans text-xs font-black ring-1 ring-accent/30">
-                      0{i + 1}
-                    </span>
-                    <div>
-                      <h4 className="font-sans text-sm sm:text-base font-extrabold text-ink">
-                        {step.title.replace(/^\d+[\.\-\s]+/, "")}
-                      </h4>
-                      <p className="mt-1 text-xs sm:text-sm font-medium leading-relaxed text-ink/75">
-                        {step.desc}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-8 pt-4">
-              <Button href={localePagePath(locale, "private-label")} variant="secondary" className="w-full sm:w-auto font-bold tracking-wide border-2">
-                {ui.explorePrivateLabel} {isRtl ? "←" : "→"}
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. HIGH-IMPACT DARK GREEN PARTNER BANNER (With 4-Photo Collage) */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-primary to-[#16291c] py-20 text-cream">
-        <MoroccanPattern className="pointer-events-none absolute right-4 top-4 h-64 w-64 text-gold opacity-10" />
-        <MoroccanPattern className="pointer-events-none absolute left-4 bottom-4 h-64 w-64 text-gold opacity-10" />
-        <div className="relative mx-auto max-w-7xl px-4">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            {/* Left copy */}
-            <div className="lg:col-span-6">
-              <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold">
-                {locale === "fr" ? "PARTENARIAT PROFESSIONNEL" : isRtl ? "شراكة تجارية موثوقة" : "PARTNER WITH US"}
-              </p>
-              <h2 className="mt-3 font-sans text-3xl font-extrabold tracking-tight text-cream sm:text-4xl md:text-5xl lg:leading-[1.15]">
-                {ui.partnerTitle}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-cream/90 md:text-lg">
-                {ui.partnerSubtitle}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Button
-                  href={localePagePath(locale, "contact")}
-                  variant="secondary"
-                  className="!border-cream !bg-cream !text-primary hover:!bg-white font-bold shadow-xl"
-                >
-                  {ui.requestQuote}
-                </Button>
-                <Button
-                  href={localePagePath(locale, "private-label")}
-                  variant="secondary"
-                  className="!border-gold/40 !bg-gold/20 !text-cream hover:!bg-gold/30 font-bold backdrop-blur-sm"
-                >
-                  {ui.explorePrivateLabel}
-                </Button>
-                <Button
-                  href={wa}
-                  external
-                  variant="primary"
-                  className="!border-accent !bg-accent !text-cream hover:!bg-accent/90 font-bold"
-                >
-                  {locale === "fr" ? "WhatsApp Direct" : isRtl ? "واتساب مباشر" : "WhatsApp Sales"}
-                </Button>
-              </div>
-            </div>
-
-            {/* Right 4-photo collage */}
-            <div className="lg:col-span-6">
-              <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                <div className="relative aspect-square overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10">
-                  <Image
-                    src="/images/benefits/argan-oil.webp"
-                    alt="Pure Moroccan Argan Oil Wholesale"
-                    fill
-                    sizes="(max-width:1024px) 50vw, 25vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="relative aspect-square overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10">
-                  <Image
-                    src="/images/private-label/bulk-tubs.webp"
-                    alt="Bulk Hammam Cosmetics Tubs"
-                    fill
-                    sizes="(max-width:1024px) 50vw, 25vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="relative aspect-square overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10">
-                  <Image
-                    src="/images/products/product-18.webp"
-                    alt="Moroccan Black Soap Export Packaging"
-                    fill
-                    sizes="(max-width:1024px) 50vw, 25vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="relative aspect-square overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10">
-                  <Image
-                    src="/images/private-label/labeled-serum-line.webp"
-                    alt="Private Label Moroccan Cosmetic Line"
-                    fill
-                    sizes="(max-width:1024px) 50vw, 25vw"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-
-      {/* 8. WHOLESALE FAQ ACCORDION */}
-      <section className="border-t border-stone-200/80 bg-stone-100/60 py-20">
-        <div className="mx-auto max-w-5xl px-4">
-          <FAQ
-            items={parseFaq(faq?.body ?? "").map((item) => ({
-              ...item,
-              answer: homeCopy(locale, item.answer),
-            }))}
-            title={faq?.title}
-            locale={locale}
+      {/* 2. CATEGORIES */}
+      <section className="py-20 sm:py-24" aria-labelledby="home-categories">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            id="home-categories"
+            eyebrow={t.categoriesEyebrow}
+            title={t.categoriesTitle}
+            subtitle={t.categoriesSubtitle}
           />
+          <ul className="mt-14 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+            {CATEGORY_TILES.map((tile) => {
+              const copy = t.categories[tile.key];
+              const href =
+                "slug" in tile.target
+                  ? productPath(locale, tile.target.slug)
+                  : `${catalog}?category=${tile.target.category}`;
+              return (
+                <li key={tile.key}>
+                  <Link
+                    href={href}
+                    className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-[#efe5d3] ring-1 ring-gold/20"
+                  >
+                    {tile.image ? (
+                      <>
+                        <Image
+                          src={tile.image}
+                          alt={copy.title}
+                          fill
+                          sizes="(max-width:1024px) 50vw, 25vw"
+                          className="object-cover transition duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#1c2414]/85 via-[#1c2414]/20 to-transparent" />
+                      </>
+                    ) : (
+                      <MoroccanPattern className="absolute left-1/2 top-[38%] h-28 w-28 -translate-x-1/2 -translate-y-1/2 text-gold opacity-70" />
+                    )}
+                    <div
+                      className={cn(
+                        "absolute inset-x-0 bottom-0 p-4 sm:p-5",
+                        tile.image ? "text-cream" : "text-ink",
+                      )}
+                    >
+                      <h3 className={cn("font-display text-lg font-semibold leading-tight sm:text-xl", tile.image ? "text-cream" : "text-ink")}>{copy.title}</h3>
+                      <p className={cn("mt-1 hidden text-sm leading-snug sm:block", tile.image ? "text-cream/80" : "text-ink/65")}>
+                        {copy.text}
+                      </p>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider rtl:tracking-normal">
+                        {t.shopCategory}
+                        <Arrow className="h-3.5 w-3.5 transition group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
-      {/* 9. BOTTOM GUIDES / KNOWLEDGE BASE LINKS */}
-      <section className="py-12 text-center text-sm text-ink/70">
-        <div className="mx-auto max-w-4xl px-4">
-          <Link
-            href={blogPostPath(locale, "moroccan-hammam-treatment-steps-spa")}
-            className="link-underline font-medium text-ink hover:text-primary"
-          >
-            {ui.blogLinkSteps}
-          </Link>
-          <span className="mx-3 text-stone-300">·</span>
-          <Link
-            href={blogPostPath(locale, "kessa-glove-guide")}
-            className="link-underline font-medium text-ink hover:text-primary"
-          >
-            {ui.blogLinkKessa}
-          </Link>
-          <span className="mx-3 text-stone-300">·</span>
-          <Link
-            href={productsPath(locale)}
-            className="link-underline font-medium text-ink hover:text-primary"
-          >
-            {locale === "fr" ? "Tous les produits" : isRtl ? "كافة المنتجات" : "All Products Directory"}
-          </Link>
+      {/* 3. FEATURED PRODUCTS */}
+      <section className="border-t border-[#ece3d2] py-20 sm:py-24" aria-labelledby="home-featured">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeader
+              id="home-featured"
+              align="start"
+              eyebrow={t.featuredEyebrow}
+              title={productsSection?.title ?? t.featuredTitle}
+              subtitle={productsIntro || t.featuredSubtitle}
+            />
+            <Link
+              href={catalog}
+              className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-[#cdbf9f] bg-white px-5 py-3 text-sm font-bold text-ink transition hover:border-primary hover:text-primary lg:self-auto"
+            >
+              {t.viewCatalog}
+              <Arrow />
+            </Link>
+          </div>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {featured.map((item) => (
+              <CatalogProductCard
+                key={item.slug}
+                item={item}
+                size="lg"
+                viewLabel={t.viewProduct}
+                quoteLabel={t.quote}
+                photoSoonLabel={t.photoSoon}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. WHY CHOOSE US (+ ordering steps from home.md) */}
+      <section className="bg-[#f3ecdf] py-20 sm:py-24" aria-labelledby="home-why">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <SectionHeader id="home-why" align="start" eyebrow={t.whyEyebrow} title={why?.title ?? t.whyEyebrow} />
+            </div>
+            <ul className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
+              {whyItems.map((item, i) => {
+                const Icon = WHY_ICONS[i % WHY_ICONS.length];
+                return (
+                  <li key={item.title} className="rounded-2xl border border-[#e3d7c1] bg-[#fbf8f2] p-6 sm:p-7">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-cream">
+                      <Icon className="h-5 w-5" aria-hidden />
+                    </span>
+                    <h3 className="mt-5 font-display text-xl font-semibold text-ink">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-ink/70">{item.text}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          {steps.length > 0 ? (
+            <div className="mt-16 rounded-3xl border border-[#e3d7c1] bg-[#fbf8f2] p-6 sm:p-10">
+              <h3 className="font-display text-2xl font-semibold text-ink">{ordering?.title}</h3>
+              <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+                {steps.map((step, i) => (
+                  <li key={step} className="relative">
+                    <span className="font-display text-3xl font-semibold text-gold">{String(i + 1).padStart(2, "0")}</span>
+                    <p className="mt-2 text-[15px] leading-relaxed text-ink/75">{stripMarkdown(step)}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      {/* 5. WHOLESALE & PRIVATE LABEL */}
+      <section className="py-20 sm:py-24" aria-labelledby="home-supply">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader id="home-supply" eyebrow={t.supplyEyebrow} title={t.supplyTitle} />
+          <div className="mt-14 grid gap-8 lg:grid-cols-2">
+            {[
+              {
+                block: t.wholesale,
+                text: t.wholesale.text,
+                image: "/images/private-label/bulk-tubs.webp",
+                alt: "5 kg bulk tubs of Moroccan hammam products for wholesale supply",
+                href: contact,
+                Icon: Truck,
+                dark: false,
+              },
+              {
+                block: t.privateLabel,
+                text: privateLabelText,
+                image: "/images/private-label/labeled-dropper-bottles.webp",
+                alt: "Custom labeled dropper bottles for a private label brand",
+                href: localePagePath(locale, "private-label"),
+                Icon: Tag,
+                dark: true,
+              },
+            ].map(({ block, text, image, alt, href, Icon, dark }) => (
+              <article
+                key={block.title}
+                className={cn(
+                  "flex flex-col overflow-hidden rounded-3xl ring-1",
+                  dark ? "bg-primary text-cream ring-primary" : "bg-white text-ink ring-[#e3d7c1]",
+                )}
+              >
+                <div className="relative aspect-[16/9] bg-[#efe5d3]">
+                  <Image src={image} alt={alt} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+                </div>
+                <div className="flex flex-1 flex-col p-7 sm:p-10">
+                  <span
+                    className={cn(
+                      "flex h-12 w-12 items-center justify-center rounded-xl",
+                      dark ? "bg-cream/15 text-cream" : "bg-primary/10 text-primary",
+                    )}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <h3 className={cn("mt-5 font-display text-2xl font-semibold sm:text-3xl", dark ? "text-cream" : "text-ink")}>{block.title}</h3>
+                  <p className={cn("mt-3 text-base leading-relaxed", dark ? "text-cream/85" : "text-ink/70")}>{text}</p>
+                  <ul className="mt-6 space-y-2.5">
+                    {block.points.map((p) => (
+                      <li key={p} className="flex items-start gap-2.5 text-[15px]">
+                        <Check className={cn("mt-0.5 h-4 w-4 shrink-0", dark ? "text-gold" : "text-primary")} strokeWidth={3} aria-hidden />
+                        <span className={dark ? "text-cream/90" : "text-ink/80"}>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-8">
+                    <Link
+                      href={href}
+                      className={cn(
+                        "inline-flex min-h-12 items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold transition",
+                        dark ? "bg-cream text-primary hover:bg-white" : "bg-primary text-cream hover:bg-[#2f3a22]",
+                      )}
+                    >
+                      {block.cta}
+                      <Arrow />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. PROFESSIONAL APPLICATIONS */}
+      <section className="border-t border-[#ece3d2] py-20 sm:py-24" aria-labelledby="home-applications">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            id="home-applications"
+            eyebrow={t.applicationsEyebrow}
+            title={t.applicationsTitle}
+            subtitle={t.applicationsSubtitle}
+          />
+          <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {t.applications.map((app, i) => (
+              <li key={app.title} className="overflow-hidden rounded-2xl border border-[#e8dfcf] bg-white">
+                <div className="relative aspect-[3/2] bg-[#efe5d3]">
+                  <Image
+                    src={APPLICATION_IMAGES[i]}
+                    alt={`${app.title}: ${app.text}`}
+                    fill
+                    sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="font-display text-xl font-semibold text-ink">{app.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-ink/70">{app.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 7. FAQ */}
+      {faqs.length > 0 ? (
+        <section className="bg-[#f3ecdf] py-20 sm:py-24" aria-labelledby="home-faq">
+          <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+            <div className="lg:col-span-4">
+              <SectionHeader id="home-faq" align="start" eyebrow={t.faqEyebrow} title={faqSection?.title ?? t.faqEyebrow} />
+              <div className="mt-8 space-y-3 text-[15px]">
+                <Link href={blogPostPath(locale, "moroccan-hammam-treatment-steps-spa")} className="flex items-center gap-2 font-semibold text-primary hover:underline">
+                  <Arrow /> {legacy.blogLinkSteps}
+                </Link>
+                <Link href={blogPostPath(locale, "kessa-glove-guide")} className="flex items-center gap-2 font-semibold text-primary hover:underline">
+                  <Arrow /> {legacy.blogLinkKessa}
+                </Link>
+              </div>
+            </div>
+            <div className="space-y-3 lg:col-span-8">
+              {faqs.map((f, i) => (
+                <details
+                  key={f.question}
+                  open={i === 0}
+                  className="group rounded-2xl border border-[#e3d7c1] bg-[#fbf8f2] px-6 py-5 open:bg-white open:shadow-sm"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                    {f.question}
+                    <ChevronDown className="h-5 w-5 shrink-0 text-gold transition group-open:rotate-180" aria-hidden />
+                  </summary>
+                  <p className="mt-3 text-[15px] leading-relaxed text-ink/75">{stripMarkdown(f.answer)}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* 8. FINAL CTA */}
+      <section className="px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-primary px-6 py-14 text-center text-cream sm:px-12 sm:py-20">
+          <MoroccanPattern className="pointer-events-none absolute -start-10 -top-10 h-64 w-64 text-gold opacity-15" />
+          <MoroccanPattern className="pointer-events-none absolute -bottom-12 -end-12 h-72 w-72 text-gold opacity-15" />
+          <h2 className="relative mx-auto max-w-3xl font-display text-3xl font-semibold leading-tight text-cream sm:text-4xl lg:text-5xl">
+            {cta?.title}
+          </h2>
+          {ctaText ? <p className="relative mx-auto mt-5 max-w-2xl text-lg text-cream/85">{ctaText}</p> : null}
+          <div className="relative mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link
+              href={contact}
+              className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-cream px-8 py-4 text-base font-bold text-primary transition hover:bg-white"
+            >
+              {t.requestQuote}
+              <Arrow />
+            </Link>
+            <Link
+              href={`${contact}?type=samples`}
+              className="inline-flex min-h-13 items-center justify-center rounded-xl border border-cream/40 px-8 py-4 text-base font-bold text-cream transition hover:bg-cream/10"
+            >
+              {t.requestSamples}
+            </Link>
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border border-cream/40 px-8 py-4 text-base font-bold text-cream transition hover:bg-cream/10"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden />
+              {t.ctaWhatsApp}
+            </a>
+          </div>
         </div>
       </section>
     </div>

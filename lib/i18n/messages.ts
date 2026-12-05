@@ -390,6 +390,7 @@ export function getNavItems(locale: Locale): NavItem[] {
   const labels = navLabels[locale];
   return [
     { label: labels.home, href: homePath(locale) },
+    { label: labels.products, href: localePagePath(locale, "products") },
     { label: labels.about, href: localePagePath(locale, "about") },
     { label: labels.benefits, href: localePagePath(locale, "benefits") },
     { label: labels.privateLabel, href: localePagePath(locale, "private-label") },

@@ -64,7 +64,7 @@ export function Footer({ config }: { config: FooterConfig }) {
 
         {/* Column 2: Products */}
         <div suppressHydrationWarning>
-          <h2 className="font-serif text-xl font-bold tracking-tight text-ink md:text-2xl">
+          <h2 className="font-display text-xl font-semibold text-ink md:text-2xl">
             {ui.productsHeading}
           </h2>
           <ul className="mt-4 space-y-2 text-sm md:text-[0.95rem]">
@@ -83,7 +83,7 @@ export function Footer({ config }: { config: FooterConfig }) {
 
         {/* Column 3: Company */}
         <div suppressHydrationWarning>
-          <h2 className="font-serif text-xl font-bold tracking-tight text-ink md:text-2xl">
+          <h2 className="font-display text-xl font-semibold text-ink md:text-2xl">
             {ui.companyHeading}
           </h2>
           <ul className="mt-4 space-y-2 text-sm md:text-[0.95rem]">
@@ -102,7 +102,7 @@ export function Footer({ config }: { config: FooterConfig }) {
 
         {/* Column 4: Contact */}
         <div suppressHydrationWarning>
-          <h2 className="font-serif text-xl font-bold tracking-tight text-ink md:text-2xl">
+          <h2 className="font-display text-xl font-semibold text-ink md:text-2xl">
             {ui.contactHeading}
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm font-medium text-ink md:text-[0.95rem]">

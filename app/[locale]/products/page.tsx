@@ -11,6 +11,9 @@ import {
 import { buildProductsIndexMetadata } from "@/lib/i18n/product-metadata";
 import { getNavLabels, getProductUi } from "@/lib/i18n/messages";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
+import { getAllProducts } from "@/lib/products";
+import { productPath } from "@/lib/i18n/config";
+import { absoluteUrl } from "@/lib/site-url";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -42,6 +45,17 @@ export default async function Page({ params }: Props) {
             { name: nav.home, path: homePath(locale) },
             { name: ui.productsBreadcrumb, path: productsPath(locale) },
           ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: ui.catalogTitle,
+            itemListElement: getAllProducts(locale).map((p, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: p.h1,
+              url: absoluteUrl(productPath(locale, p.slug)),
+            })),
+          },
         ]}
       />
       <ProductsIndexPage locale={locale} />

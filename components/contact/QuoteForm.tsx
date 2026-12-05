@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { submitContact, ContactFormState } from "@/app/actions/contact";
 import { Button } from "@/components/ui/Button";
 import { PlaceholderText } from "@/components/ui/PlaceholderText";
@@ -20,6 +20,36 @@ export function QuoteForm({
 }) {
   const ui = getContactUi(locale);
   const [state, action, pending] = useActionState(submitContact, initial);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Prefill from catalog / product CTAs: ?product=<slug>, ?type=samples or ?samples=true.
+  // Writes to the uncontrolled inputs directly, so no re-render is triggered.
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("product");
+    const wantsSamples = params.get("type") === "samples" || params.get("samples") === "true";
+    const map: Record<string, string> = {
+      "moroccan-black-soap": "black soap",
+      "ghassoul-clay": "ghassoul clay",
+      "kessa-exfoliating-gloves": "kessa gloves",
+      "argan-and-prickly-pear-oil": "argan oil",
+      "rose-water-nila-aker-fassi": "rose water",
+      "hammam-kits": "kits",
+    };
+    if (slug && /^[a-z0-9-]+$/.test(slug)) {
+      const value = map[slug] ?? "other";
+      const box = form.querySelector<HTMLInputElement>(`input[name="products"][value="${value}"]`);
+      if (box) box.checked = true;
+      const msg = form.querySelector<HTMLTextAreaElement>("textarea[name='message']");
+      if (msg && !msg.value) msg.value = `${slug.replace(/-/g, " ")}: `;
+    }
+    if (wantsSamples) {
+      const sel = form.querySelector<HTMLSelectElement>("select[name='needType']");
+      if (sel) sel.value = "Samples";
+    }
+  }, []);
 
   const productOptions = [
     { value: "black soap", label: ui.productBlackSoap },
@@ -49,6 +79,7 @@ export function QuoteForm({
 
   return (
     <form
+      ref={formRef}
       action={action}
       className="space-y-5 rounded-lg border border-gold/15 bg-white p-6 shadow-sm ring-1 ring-ink/5 md:p-8"
     >
