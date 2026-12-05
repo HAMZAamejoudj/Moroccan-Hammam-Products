@@ -3,9 +3,9 @@
  * Product photos live in /public/images/products/
  */
 export const siteLogo = {
-  src: "/logo.webp",
-  alt: "Moroccan Hammam Products logo: woman holding a traditional oil lamp",
-  width: 886,
+  src: "/logo-hammam.webp",
+  alt: "Moroccan Hammam Products logo: traditional hammam arch with a bowl and argan oil drop",
+  width: 842,
   height: 320,
 } as const;
 
