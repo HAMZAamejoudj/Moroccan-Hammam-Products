@@ -41,7 +41,7 @@ export function Header({ brandName }: { brandName: string }) {
     >
       <div
         suppressHydrationWarning
-        className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:gap-6 md:py-3.5"
+        className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5 md:gap-6 md:py-2"
       >
         <div className="flex flex-1 items-center justify-start">
           <Link
@@ -53,7 +53,10 @@ export function Header({ brandName }: { brandName: string }) {
               alt={`${brandName} — ${siteLogo.alt}`}
               width={siteLogo.width}
               height={siteLogo.height}
-              className="h-11 w-auto max-w-[200px] object-contain object-left rtl:object-right md:h-12 md:max-w-[240px]"
+              className={cn(
+                "w-auto object-contain object-left transition-all duration-300 rtl:object-right",
+                solid ? "h-14 md:h-[4.5rem]" : "h-16 md:h-[5.5rem]",
+              )}
               priority
             />
           </Link>
@@ -76,13 +79,15 @@ export function Header({ brandName }: { brandName: string }) {
 
         <div suppressHydrationWarning className="flex flex-1 items-center justify-end gap-3">
           <LocaleSwitcher className="hidden sm:flex" />
-          <Button
-            href="/contact"
-            variant="primary"
-            className="hidden font-bold md:inline-flex"
-          >
-            {ui.headerRequestQuote}
-          </Button>
+          <div className="hidden md:block">
+            <Button
+              href="/contact"
+              variant="primary"
+              className="font-bold"
+            >
+              {ui.headerRequestQuote}
+            </Button>
+          </div>
           <button
             type="button"
             className="inline-flex rounded-md border border-gold/40 bg-cream p-2 text-ink md:hidden"

@@ -53,7 +53,7 @@ export function Footer({ config }: { config: FooterConfig }) {
               alt={config.brand_name}
               width={siteLogo.width}
               height={siteLogo.height}
-              className="h-14 w-auto max-w-[220px] object-contain object-left rtl:object-right md:h-16 md:max-w-[240px]"
+              className="h-24 w-auto object-contain object-left rtl:object-right md:h-28"
             />
           </Link>
           <h2 className="sr-only">{ui.aboutHeading}</h2>

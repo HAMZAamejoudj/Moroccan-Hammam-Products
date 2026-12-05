@@ -4,9 +4,9 @@
  */
 export const siteLogo = {
   src: "/logo.webp",
-  alt: "Moroccan hammam products — brand logo",
-  width: 220,
-  height: 72,
+  alt: "Moroccan Hammam Products logo: woman holding a traditional oil lamp",
+  width: 886,
+  height: 320,
 } as const;
 
 export const siteImages = {
