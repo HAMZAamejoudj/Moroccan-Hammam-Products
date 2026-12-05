@@ -278,4 +278,16 @@ export const benefitsFr: BenefitsContent = {
     privateLabel: "Solutions marque blanche",
   },
   references: { title: "Références", intro: "Sources utilisées pour les informations de composition et les études citées sur cette page." },
+  detail: {
+    h1: "{name} : bienfaits, utilisation et conseils",
+    readBenefits: "Bienfaits et utilisation",
+    backToAll: "Tous les bienfaits des produits hammam",
+    storage: "Conservation",
+    ritualStep: "Étape {n} du rituel hammam",
+    optionalStep: "Étape facultative du rituel",
+    otherProducts: "Autres produits du hammam marocain",
+    quickFacts: "En un coup d'œil",
+    ctaTitle: "Besoin de ce produit pour votre activité ?",
+    ctaText: "Nous le fournissons en vrac et en formats retail. Envoyez-nous vos quantités et votre destination pour un devis en gros.",
+  },
 };

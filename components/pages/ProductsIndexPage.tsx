@@ -41,7 +41,7 @@ export function ProductsIndexPage({ locale }: { locale: Locale }) {
       <section className="relative overflow-hidden border-b border-[#ece3d2] pt-28 pb-12 sm:pt-32 sm:pb-14">
         <MoroccanPattern className="pointer-events-none absolute -end-16 -top-8 h-80 w-80 text-gold opacity-[0.07]" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="text-sm text-ink/55">
+          <nav aria-label="Breadcrumb" className="text-sm text-ink/70">
             <ol className="flex items-center gap-2">
               <li>
                 <Link href={homePath(locale)} className="hover:text-primary">
@@ -60,7 +60,7 @@ export function ProductsIndexPage({ locale }: { locale: Locale }) {
               <h1 className="font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl lg:text-[3.25rem]">
                 {c.title}
               </h1>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/70">{c.intro}</p>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/80">{c.intro}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:justify-end">
               <Link
@@ -83,7 +83,7 @@ export function ProductsIndexPage({ locale }: { locale: Locale }) {
 
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
             {trust.map((tItem) => (
-              <li key={tItem} className="flex items-center gap-2 text-sm font-medium text-ink/70">
+              <li key={tItem} className="flex items-center gap-2 text-sm font-medium text-ink/80">
                 <Check className="h-4 w-4 text-primary" strokeWidth={3} aria-hidden />
                 {tItem}
               </li>

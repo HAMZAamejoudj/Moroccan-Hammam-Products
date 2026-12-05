@@ -145,7 +145,7 @@ function SectionHeader({
         {title}
       </h2>
       {subtitle ? (
-        <p className="mt-4 text-base leading-relaxed text-ink/70 sm:text-lg">{subtitle}</p>
+        <p className="mt-4 text-base leading-relaxed text-ink/80 sm:text-lg">{subtitle}</p>
       ) : null}
     </div>
   );
@@ -199,7 +199,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.08] text-ink [text-wrap:balance] sm:text-5xl lg:text-[3.6rem]">
               {page.h1}
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/75 sm:text-xl">{intro}</p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/85 sm:text-xl">{intro}</p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
@@ -300,7 +300,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                       )}
                     >
                       <h3 className={cn("font-display text-lg font-semibold leading-tight sm:text-xl", tile.image ? "text-cream" : "text-ink")}>{copy.title}</h3>
-                      <p className={cn("mt-1 hidden text-sm leading-snug sm:block", tile.image ? "text-cream/80" : "text-ink/65")}>
+                      <p className={cn("mt-1 hidden text-sm leading-snug sm:block", tile.image ? "text-cream/80" : "text-ink/75")}>
                         {copy.text}
                       </p>
                       <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider rtl:tracking-normal">
@@ -366,7 +366,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                       <Icon className="h-5 w-5" aria-hidden />
                     </span>
                     <h3 className="mt-5 font-display text-xl font-semibold text-ink">{item.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-ink/70">{item.text}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-ink/80">{item.text}</p>
                   </li>
                 );
               })}
@@ -380,7 +380,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                 {steps.map((step, i) => (
                   <li key={step} className="relative">
                     <span className="font-display text-3xl font-semibold text-gold">{String(i + 1).padStart(2, "0")}</span>
-                    <p className="mt-2 text-[15px] leading-relaxed text-ink/75">{stripMarkdown(step)}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-ink/85">{stripMarkdown(step)}</p>
                   </li>
                 ))}
               </ol>
@@ -434,7 +434,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
                   <h3 className={cn("mt-5 font-display text-2xl font-semibold sm:text-3xl", dark ? "text-cream" : "text-ink")}>{block.title}</h3>
-                  <p className={cn("mt-3 text-base leading-relaxed", dark ? "text-cream/85" : "text-ink/70")}>{text}</p>
+                  <p className={cn("mt-3 text-base leading-relaxed", dark ? "text-cream/85" : "text-ink/80")}>{text}</p>
                   <ul className="mt-6 space-y-2.5">
                     {block.points.map((p) => (
                       <li key={p} className="flex items-start gap-2.5 text-[15px]">
@@ -485,7 +485,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                 </div>
                 <div className="p-6">
                   <h3 className="font-display text-xl font-semibold text-ink">{app.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink/70">{app.text}</p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-ink/80">{app.text}</p>
                 </div>
               </li>
             ))}
@@ -519,7 +519,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                     {f.question}
                     <ChevronDown className="h-5 w-5 shrink-0 text-gold transition group-open:rotate-180" aria-hidden />
                   </summary>
-                  <p className="mt-3 text-[15px] leading-relaxed text-ink/75">{stripMarkdown(f.answer)}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-ink/85">{stripMarkdown(f.answer)}</p>
                 </details>
               ))}
             </div>

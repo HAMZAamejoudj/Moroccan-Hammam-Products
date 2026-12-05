@@ -130,14 +130,14 @@ function CatalogView({
           {activeCategory ? (
             <>
               <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">{activeCategory.title}</h2>
-              <p className="mt-1 max-w-3xl text-[15px] text-ink/65">{activeCategory.description}</p>
+              <p className="mt-1 max-w-3xl text-[15px] text-ink/75">{activeCategory.description}</p>
             </>
           ) : (
             <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">{ui.all}</h2>
           )}
         </div>
         <div className="flex items-center gap-4">
-          <p className="text-sm font-medium text-ink/60" aria-live="polite">
+          <p className="text-sm font-medium text-ink/75" aria-live="polite">
             {ui.results.replace("{count}", String(filtered.length))}
           </p>
           {isFiltered ? (
@@ -165,7 +165,7 @@ function CatalogView({
       ) : (
         <div className="mt-6 rounded-2xl border border-dashed border-[#d9cdb6] bg-white px-6 py-16 text-center">
           <p className="font-display text-xl font-semibold text-ink">{ui.noResultsTitle}</p>
-          <p className="mx-auto mt-2 max-w-md text-[15px] text-ink/65">{ui.noResultsText}</p>
+          <p className="mx-auto mt-2 max-w-md text-[15px] text-ink/75">{ui.noResultsText}</p>
           <button
             type="button"
             onClick={reset}

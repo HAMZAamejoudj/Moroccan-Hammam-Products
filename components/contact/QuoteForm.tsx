@@ -185,7 +185,7 @@ export function QuoteForm({
       >
         {pending ? ui.submitting : ui.submit}
       </button>
-      <p className="text-xs text-ink/70">
+      <p className="text-xs text-ink/80">
         {ui.privacyNote}{" "}
         <Link href="/privacy-policy" className="link-underline text-primary">
           {ui.privacyPolicyLink}

@@ -82,7 +82,7 @@ export function CatalogProductCard({
         </h3>
         <p
           className={cn(
-            "mt-2.5 leading-relaxed text-ink/75 line-clamp-3",
+            "mt-2.5 leading-relaxed text-ink/85 line-clamp-3",
             size === "lg" ? "text-[15px] sm:text-base" : "text-sm sm:text-[15px]",
           )}
         >
@@ -94,7 +94,7 @@ export function CatalogProductCard({
             {item.facts.map((f) => (
               <div key={f.label} className="flex gap-2">
                 <dt className="shrink-0 font-semibold text-ink/85">{f.label}:</dt>
-                <dd className="truncate text-ink/65">{f.value}</dd>
+                <dd className="truncate text-ink/75">{f.value}</dd>
               </div>
             ))}
           </dl>

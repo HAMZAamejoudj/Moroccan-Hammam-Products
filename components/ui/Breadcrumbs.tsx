@@ -6,7 +6,7 @@ export function Breadcrumbs({
   items: { label: string; href?: string }[];
 }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink/70">
+    <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink/80">
       <ol className="flex flex-wrap items-center gap-1">
         {items.map((item, i) => (
           <li key={item.label} className="flex items-center gap-1">

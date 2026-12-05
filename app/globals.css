@@ -22,14 +22,14 @@
   --color-gold: var(--gold);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-brand), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-brand), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 body {
   background: #ffffff;
   color: var(--ink);
-  font-family: var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-brand), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -43,9 +43,9 @@ main {
 @layer base {
 /* Base headings: clean, straight, modern, and bold across the entire site */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-family: var(--font-brand), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
@@ -82,7 +82,7 @@ html[dir="rtl"] body {
 .prose-hammam h2 {
   scroll-margin-top: 6rem;
   margin-top: 2.5rem;
-  font-family: var(--font-playfair), Georgia, serif;
+  font-family: var(--font-brand), system-ui, sans-serif;
   font-weight: 700;
   font-size: 1.85rem;
   line-height: 1.25;
@@ -91,7 +91,7 @@ html[dir="rtl"] body {
 
 .prose-hammam h3 {
   margin-top: 1.75rem;
-  font-family: var(--font-playfair), Georgia, serif;
+  font-family: var(--font-brand), system-ui, sans-serif;
   font-weight: 700;
   font-size: 1.4rem;
   color: var(--ink);
@@ -135,13 +135,19 @@ html[dir="rtl"] body {
   border-bottom: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
-/* Display headings keep the brand's Manrope; weight and tracking set by utilities. */
+/* Display headings: brand font, always bold for a solid, professional look. */
 .font-display {
-  font-family: var(--font-manrope), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-brand), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 [dir="rtl"] .font-display,
 :lang(ar) .font-display {
   font-family: var(--font-arabic), system-ui, sans-serif;
   letter-spacing: 0;
+}
+
+/* Thicker icons site-wide (lucide-react adds the "lucide" class). */
+svg.lucide {
+  stroke-width: 2.4;
 }

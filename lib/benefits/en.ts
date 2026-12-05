@@ -290,4 +290,16 @@ export const benefitsEn: BenefitsContent = {
     title: "References",
     intro: "Sources used for the composition and evidence statements on this page.",
   },
+  detail: {
+    h1: "{name}: Benefits, Uses & How to Use It",
+    readBenefits: "Benefits & how to use",
+    backToAll: "All hammam product benefits",
+    storage: "Storage",
+    ritualStep: "Step {n} of the hammam ritual",
+    optionalStep: "Optional step of the ritual",
+    otherProducts: "Other Moroccan hammam products",
+    quickFacts: "At a glance",
+    ctaTitle: "Need this product for your business?",
+    ctaText: "We supply it in bulk and retail formats. Send us your quantities and destination for a wholesale quote.",
+  },
 };

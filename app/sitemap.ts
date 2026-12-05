@@ -3,6 +3,7 @@ import { locales, type Locale } from "@/lib/i18n/config";
 import { getAllBlogPosts } from "@/lib/content";
 import { getAllProductSlugs } from "@/lib/products";
 import { absoluteUrl } from "@/lib/site-url";
+import { BENEFIT_SLUGS } from "@/lib/benefits";
 
 /**
  * XML sitemap with hreflang alternates for every localized URL.
@@ -38,6 +39,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const slug of getAllProductSlugs()) {
     const segment = `products/${slug}`;
+    for (const locale of all) {
+      entries.push({ url: localizedUrl(locale, segment), alternates: alternates(all, segment) });
+    }
+  }
+
+  for (const slug of BENEFIT_SLUGS) {
+    const segment = `benefits/${slug}`;
     for (const locale of all) {
       entries.push({ url: localizedUrl(locale, segment), alternates: alternates(all, segment) });
     }

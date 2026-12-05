@@ -58,7 +58,7 @@ export function ArticleLayout({
               <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-ink md:text-[2.75rem]">
                 {post.h1}
               </h1>
-              <p className="mt-4 text-sm text-ink/70">
+              <p className="mt-4 text-sm text-ink/80">
                 {post.frontmatter.date} · {post.frontmatter.reading_time} · {author}
               </p>
             </header>
@@ -87,7 +87,7 @@ export function ArticleLayout({
                 aria-label={ui.tableOfContents}
                 className="sticky top-28 border-l border-gold/25 pl-5"
               >
-                <p className="text-xs font-semibold uppercase tracking-wider text-ink/55">
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink/70">
                   {ui.tableOfContents}
                 </p>
                 <ol className="mt-4 space-y-2.5 text-sm">

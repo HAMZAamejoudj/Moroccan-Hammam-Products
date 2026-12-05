@@ -70,7 +70,7 @@ export function ProductDetailPage({
           <div className="lg:col-span-6 lg:sticky lg:top-28 lg:self-start">
             <ProductGallery images={product.images} title={product.h1} />
             {product.photoPending ? (
-              <p className="mt-3 text-xs leading-relaxed text-ink/60">{ui.photoPendingNote}</p>
+              <p className="mt-3 text-xs leading-relaxed text-ink/75">{ui.photoPendingNote}</p>
             ) : null}
           </div>
 
@@ -152,7 +152,7 @@ export function ProductDetailPage({
               <div className="mt-3 text-center sm:text-start">
                 <Link
                   href={`${localePagePath(locale, "contact")}?samples=true&product=${product.slug}`}
-                  className="inline-flex items-center text-xs font-medium text-ink/70 hover:text-primary hover:underline"
+                  className="inline-flex items-center text-xs font-medium text-ink/80 hover:text-primary hover:underline"
                 >
                   <span>→ {ui.requestSamples}</span>
                 </Link>
@@ -168,7 +168,7 @@ export function ProductDetailPage({
                 {product.specs.slice(0, 4).map((spec) => (
                   <div key={spec.label} className="grid grid-cols-3 py-2">
                     <dt className="font-semibold text-ink/90">{spec.label}</dt>
-                    <dd className="col-span-2 text-ink/75">{spec.value}</dd>
+                    <dd className="col-span-2 text-ink/85">{spec.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -262,7 +262,7 @@ export function ProductDetailPage({
                   <h3 className="font-serif text-lg font-bold text-ink">
                     {variant.name}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/75">
+                  <p className="mt-3 text-sm leading-relaxed text-ink/85">
                     {variant.description}
                   </p>
                 </div>
@@ -441,7 +441,7 @@ export function ProductDetailPage({
                         {rel.h1}
                       </Link>
                     </h3>
-                    <p className="mt-2 flex-1 text-sm text-ink/75 line-clamp-3">
+                    <p className="mt-2 flex-1 text-sm text-ink/85 line-clamp-3">
                       {rel.short_description}
                     </p>
                     <div className="mt-5 flex items-center justify-between pt-2 border-t border-gold/10">

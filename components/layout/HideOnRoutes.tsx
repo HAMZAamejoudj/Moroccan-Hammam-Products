@@ -8,6 +8,6 @@ import { usePathname } from "next/navigation";
  */
 export function HideOnRoutes({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? "";
-  if (/^\/(en|fr|ar)(\/products|\/benefits)?\/?$/.test(pathname)) return null;
+  if (/^\/(en|fr|ar)(\/products|\/benefits(\/[a-z-]+)?)?\/?$/.test(pathname)) return null;
   return <>{children}</>;
 }

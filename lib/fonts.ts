@@ -1,24 +1,21 @@
-import { Playfair_Display, Manrope, Noto_Sans_Arabic } from "next/font/google";
+import { Poppins, Cairo } from "next/font/google";
 
-export const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  weight: ["500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
-export const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
+/**
+ * Brand fonts. Poppins for Latin scripts (EN/FR), Cairo for Arabic.
+ * Both are sturdier than the previous Manrope / Noto Sans Arabic at body sizes.
+ */
+export const brand = Poppins({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-brand",
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-export const notoArabic = Noto_Sans_Arabic({
-  subsets: ["arabic"],
+export const arabic = Cairo({
+  subsets: ["arabic", "latin"],
   variable: "--font-arabic",
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-export const bodyFontClassName = `${playfair.variable} ${manrope.variable} ${notoArabic.variable} min-h-screen antialiased rtl:font-[family-name:var(--font-arabic)]`;
+export const bodyFontClassName = `${brand.variable} ${arabic.variable} min-h-screen antialiased rtl:font-[family-name:var(--font-arabic)]`;

@@ -31,10 +31,10 @@ export function BlogCard({ post, locale }: { post: BlogPost; locale: Locale }) {
             {post.h1}
           </Link>
         </h2>
-        <p className="mt-2 flex-1 text-sm text-ink/75 line-clamp-3">
+        <p className="mt-2 flex-1 text-sm text-ink/85 line-clamp-3">
           {post.frontmatter.meta_description}
         </p>
-        <p className="mt-4 text-xs text-ink/60">
+        <p className="mt-4 text-xs text-ink/75">
           {post.frontmatter.date} · {post.frontmatter.reading_time}
         </p>
       </div>

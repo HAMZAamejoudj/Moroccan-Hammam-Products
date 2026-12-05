@@ -117,6 +117,21 @@ export type BenefitsContent = {
     privateLabel: string;
   };
   references: { title: string; intro: string };
+  /** Labels for the cards on /benefits and the per-product pages /benefits/[slug]. */
+  detail: {
+    /** Use {name}. */
+    h1: string;
+    readBenefits: string;
+    backToAll: string;
+    storage: string;
+    /** Use {n}. */
+    ritualStep: string;
+    optionalStep: string;
+    otherProducts: string;
+    quickFacts: string;
+    ctaTitle: string;
+    ctaText: string;
+  };
 };
 
 /** Same references in every locale (titles kept in their original language). */
