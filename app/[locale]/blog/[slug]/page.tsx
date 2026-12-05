@@ -64,12 +64,17 @@ export default async function BlogPostPage({ params }: Props) {
   const heroImage = blogPostImage(post.frontmatter.slug, post.frontmatter.category).src;
 
   const allPosts = await getAllBlogPostsCached(locale);
-  const related = allPosts.filter((p) => p.frontmatter.slug !== slug).slice(0, 3);
+  // Prefer articles from the same category, then the most recent others.
+  const others = allPosts.filter((p) => p.frontmatter.slug !== slug);
+  const related = [
+    ...others.filter((p) => p.frontmatter.category === post.frontmatter.category),
+    ...others.filter((p) => p.frontmatter.category !== post.frontmatter.category),
+  ].slice(0, 3);
 
   const postPath = `/${locale}/blog/${slug}`;
 
   const schemas: object[] = [
-    articleSchema(post.frontmatter, post.h1, heroImage),
+    articleSchema(post.frontmatter, post.h1, heroImage, locale),
     breadcrumbSchema([
       { name: nav.home, path: homePath(locale) },
       { name: nav.blog, path: blogPath(locale) },

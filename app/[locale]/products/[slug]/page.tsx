@@ -15,6 +15,7 @@ import {
   productsPath,
   type Locale,
 } from "@/lib/i18n/config";
+import { getCategoryCopy, getProductCategory } from "@/lib/products/categories";
 import { buildProductDetailMetadata } from "@/lib/i18n/product-metadata";
 import { getNavLabels, getProductUi } from "@/lib/i18n/messages";
 import {
@@ -57,7 +58,14 @@ export default async function Page({ params }: Props) {
   const pPath = productPath(locale, slug);
 
   const schemas: object[] = [
-    productSchema(product, pPath),
+    productSchema(
+      product,
+      pPath,
+      (() => {
+        const cat = getProductCategory(slug);
+        return cat ? getCategoryCopy(locale, cat).title : undefined;
+      })(),
+    ),
     breadcrumbSchema([
       { name: nav.home, path: homePath(locale) },
       { name: ui.productsBreadcrumb, path: productsPath(locale) },

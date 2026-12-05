@@ -4,6 +4,11 @@ import { BlogFrontmatter } from "./content";
 import { absoluteUrl, SITE_ORIGIN } from "./site-url";
 
 export function organizationSchema(config: SiteConfig) {
+  const sameAs = [
+    config.social.instagram,
+    config.social.facebook,
+    config.social.linkedin,
+  ].filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u));
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -23,11 +28,8 @@ export function organizationSchema(config: SiteConfig) {
       contactType: "sales",
       availableLanguage: ["English", "French", "Arabic"],
     },
-    sameAs: [
-      config.social.instagram,
-      config.social.facebook,
-      config.social.linkedin,
-    ],
+    // Only real URLs: placeholder strings such as "[Instagram URL]" are dropped.
+    ...(sameAs.length ? { sameAs } : {}),
   };
 }
 
@@ -88,20 +90,30 @@ export function articleSchema(
   fm: BlogFrontmatter,
   headline: string,
   image: string,
+  locale: string = "en",
 ) {
+  // Authors are currently a team byline, so describe them as an Organization
+  // rather than inventing a Person.
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline,
     description: fm.meta_description,
+    inLanguage: locale,
     author: {
-      "@type": "Person",
+      "@type": "Organization",
       name: fm.author,
+      url: `${SITE_ORIGIN}/`,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Moroccan Hammam Products",
+      logo: { "@type": "ImageObject", url: absoluteUrl("/logo.webp") },
     },
     datePublished: fm.date,
-    dateModified: fm.date,
+    dateModified: fm.updated ?? fm.date,
     image: absoluteUrl(image),
-    mainEntityOfPage: absoluteUrl(`/en/blog/${fm.slug}`),
+    mainEntityOfPage: absoluteUrl(`/${locale}/blog/${fm.slug}`),
   };
 }
 
@@ -125,32 +137,29 @@ export function productSchema(
     meta_description: string;
     images: { src: string }[];
     slug: string;
+    photoPending?: boolean;
   },
   url: string,
+  categoryName?: string,
 ) {
+  // No Offer / AggregateOffer: the site publishes no prices, stock levels or
+  // offer counts, and structured data must match visible content.
+  // Placeholder images are not real product photos, so they are left out.
+  const images = product.photoPending
+    ? []
+    : product.images.map((img) => absoluteUrl(img.src));
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.h1,
     description: product.meta_description,
-    image: product.images.map((img) => absoluteUrl(img.src)),
+    url: absoluteUrl(url),
+    ...(images.length ? { image: images } : {}),
     brand: {
       "@type": "Brand",
       name: "Moroccan Hammam Products",
     },
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "EUR",
-      offerCount: "100+",
-      availability: "https://schema.org/InStock",
-      priceValidUntil: "2027-12-31",
-      url: absoluteUrl(url),
-    },
-    category: "Moroccan Hammam and Spa Cosmetics",
-    countryOfOrigin: {
-      "@type": "Country",
-      name: "Morocco",
-    },
+    ...(categoryName ? { category: categoryName } : {}),
   };
 }
 

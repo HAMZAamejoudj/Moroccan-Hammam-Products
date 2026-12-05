@@ -33,8 +33,8 @@ const nextConfig: NextConfig = {
       { source: "/blog/:slug", destination: "/en/blog/:slug", permanent: true },
       { source: "/contact.html", destination: "/en/contact", permanent: true },
       { source: "/contact", destination: "/en/contact", permanent: true },
-      { source: "/sitemap.html", destination: "/en/sitemap", permanent: true },
-      { source: "/sitemap", destination: "/en/sitemap", permanent: true },
+      { source: "/sitemap.html", destination: "/sitemap.xml", permanent: true },
+      { source: "/sitemap", destination: "/sitemap.xml", permanent: true },
       { source: "/attorney.html", destination: "/en/contact", permanent: true },
     ];
   },

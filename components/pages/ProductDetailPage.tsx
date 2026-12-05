@@ -17,7 +17,9 @@ import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProductGallery } from "@/components/ui/ProductGallery";
 import { MoroccanPattern } from "@/components/layout/MoroccanPattern";
-import { Check } from "lucide-react";
+import { Check, TriangleAlert } from "lucide-react";
+import { getAllBlogPosts } from "@/lib/content";
+import { blogPostPath } from "@/lib/i18n/config";
 
 export function ProductDetailPage({
   product,
@@ -41,6 +43,13 @@ export function ProductDetailPage({
     .map((s) => allProducts.find((p) => p.slug === s))
     .filter((p): p is ProductDetail => Boolean(p));
 
+  // Related guides (only articles that exist in this locale)
+  const relatedArticles = product.relatedArticles?.length
+    ? getAllBlogPosts(locale).filter((post) =>
+        product.relatedArticles!.includes(post.frontmatter.slug),
+      )
+    : [];
+
   return (
     <div className="bg-white pb-16 pt-24 md:pt-28" dir={dir} lang={locale}>
       {/* Breadcrumbs & Header bar */}
@@ -60,6 +69,9 @@ export function ProductDetailPage({
           {/* Gallery Column */}
           <div className="lg:col-span-6">
             <ProductGallery images={product.images} title={product.h1} />
+            {product.photoPending ? (
+              <p className="mt-3 text-xs leading-relaxed text-ink/60">{ui.photoPendingNote}</p>
+            ) : null}
           </div>
 
           {/* Product Details & Actions Column */}
@@ -70,9 +82,11 @@ export function ProductDetailPage({
                 <span className="inline-flex items-center rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
                   {product.badge}
                 </span>
-                <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-                  100% Made in Morocco
-                </span>
+                {!product.origin ? (
+                  <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                    {ui.madeInMoroccoBadge}
+                  </span>
+                ) : null}
               </div>
 
               {/* Title & Subtitle */}
@@ -92,26 +106,26 @@ export function ProductDetailPage({
               <div className="mt-6 grid grid-cols-2 gap-3 border-y border-gold/15 py-5 sm:grid-cols-3">
                 <div className="rounded-lg bg-cream/50 p-2.5 text-center">
                   <span className="block text-xs font-semibold text-accent">
-                    {locale === "ar" ? "المنشأ" : locale === "fr" ? "Origine" : "Origin"}
+                    {ui.originLabel}
                   </span>
                   <span className="mt-0.5 block text-xs font-medium text-ink">
-                    {locale === "ar" ? "المغرب MA" : "Morocco MA"}
+                    {product.origin ?? ui.defaultOrigin}
                   </span>
                 </div>
                 <div className="rounded-lg bg-cream/50 p-2.5 text-center">
                   <span className="block text-xs font-semibold text-accent">
-                    {locale === "ar" ? "الوثائق" : locale === "fr" ? "Documents" : "Compliance"}
+                    {ui.documentsLabel}
                   </span>
                   <span className="mt-0.5 block text-xs font-medium text-ink">
-                    COA / MSDS / INCI
+                    {product.documents ?? ui.defaultDocuments}
                   </span>
                 </div>
                 <div className="col-span-2 rounded-lg bg-cream/50 p-2.5 text-center sm:col-span-1">
                   <span className="block text-xs font-semibold text-accent">
-                    {locale === "ar" ? "التوريد" : locale === "fr" ? "Formats" : "Supply"}
+                    {ui.supplyLabel}
                   </span>
                   <span className="mt-0.5 block text-xs font-medium text-ink">
-                    {locale === "ar" ? "جملة وتجزئة" : "Bulk & Retail"}
+                    {ui.supplyValue}
                   </span>
                 </div>
               </div>
@@ -315,6 +329,26 @@ export function ProductDetailPage({
         </div>
       </section>
 
+      {/* Precautions */}
+      {product.precautions && product.precautions.length > 0 ? (
+        <section className="border-t border-gold/10 bg-white py-16 md:py-20">
+          <div className="mx-auto max-w-4xl px-4">
+            <SectionHeading title={ui.precautionsTitle} />
+            <ul className="mt-8 space-y-3">
+              {product.precautions.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/60 p-4 text-sm leading-relaxed text-ink/85"
+                >
+                  <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
       {/* Frequently Asked Questions */}
       {product.faqs.length > 0 ? (
         <section className="border-t border-gold/10 bg-cream/30 py-16 md:py-20">
@@ -335,6 +369,27 @@ export function ProductDetailPage({
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Related guides */}
+      {relatedArticles.length > 0 ? (
+        <section className="border-t border-gold/10 bg-cream/20 py-12 md:py-16">
+          <div className="mx-auto max-w-4xl px-4">
+            <SectionHeading title={ui.relatedArticlesTitle} />
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {relatedArticles.map((post) => (
+                <li key={post.frontmatter.slug}>
+                  <Link
+                    href={blogPostPath(locale, post.frontmatter.slug)}
+                    className="block rounded-xl border border-gold/20 bg-white p-4 text-sm font-semibold text-ink shadow-sm transition hover:border-gold/50 hover:text-primary"
+                  >
+                    {post.h1}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       ) : null}

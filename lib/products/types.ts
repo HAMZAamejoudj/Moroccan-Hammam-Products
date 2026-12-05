@@ -31,6 +31,19 @@ export type ProductDetail = {
   wholesaleHighlights: string[];
   faqs: ProductFaq[];
   relatedSlugs: string[];
+  /** Localized origin shown in the product chips. Defaults to Morocco when omitted. */
+  origin?: string;
+  /** Localized documents line for the product chips. Defaults to "COA / MSDS / INCI". */
+  documents?: string;
+  /** Safety precautions and usage limits, shown in their own section. */
+  precautions?: string[];
+  /** Related blog article slugs (same slug in every locale). */
+  relatedArticles?: string[];
+  /**
+   * True while the owner has not supplied real product photography.
+   * The page shows a neutral placeholder and the image is left out of structured data.
+   */
+  photoPending?: boolean;
 };
 
 export const PRODUCT_SLUGS = [
@@ -40,6 +53,14 @@ export const PRODUCT_SLUGS = [
   "argan-and-prickly-pear-oil",
   "rose-water-nila-aker-fassi",
   "hammam-kits",
+  "prickly-pear-scrub",
+  "coffee-body-scrub",
+  "cyperus-rotundus-oil",
+  "moroccan-henna-powder",
+  "moroccan-khol",
+  "moroccan-foot-cream",
+  "moroccan-lip-balm",
+  "hjar-loban",
 ] as const;
 
 export type ProductSlug = (typeof PRODUCT_SLUGS)[number];

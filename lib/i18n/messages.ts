@@ -833,6 +833,17 @@ export type ProductUiMessages = {
   reliableSupplierBody: string;
   privateLabelBtn: string;
   getQuoteBtn: string;
+  precautionsTitle: string;
+  relatedArticlesTitle: string;
+  photoPendingNote: string;
+  categoryNavLabel: string;
+  originLabel: string;
+  documentsLabel: string;
+  supplyLabel: string;
+  defaultOrigin: string;
+  defaultDocuments: string;
+  supplyValue: string;
+  madeInMoroccoBadge: string;
 };
 
 const productUi: Record<Locale, ProductUiMessages> = {
@@ -858,10 +869,10 @@ const productUi: Record<Locale, ProductUiMessages> = {
     readyToOrderBody:
       "Send us your target quantities and destination. Receive direct wholesale pricing and lead times within 24 to 48 hours.",
     inquireAboutProduct: "Hello, I would like to inquire about wholesale pricing and samples for:",
-    heroTitle: "Our Organic Moroccan Beauty Products",
+    heroTitle: "Our Moroccan Hammam and Beauty Products",
     heroBreadcrumb: "Products",
-    trustOrganic: "Based on 100% Organic",
-    trustCrueltyFree: "100% Cruelty-Free and Vegan",
+    trustOrganic: "Products sourced in Morocco",
+    trustCrueltyFree: "Specification sheets on request",
     trustShipping: "Worldwide Shipping",
     trustMoq: "Low MOQ — Bulk and Private Label",
     categoriesEyebrow: "Wholesale Directory",
@@ -871,6 +882,17 @@ const productUi: Record<Locale, ProductUiMessages> = {
     reliableSupplierBody: "Tell us your product needs, quantities and destination. We reply within 24 to 48 hours with a competitive quote.",
     privateLabelBtn: "Private Label",
     getQuoteBtn: "Get Quote",
+    precautionsTitle: "Precautions and limits of use",
+    relatedArticlesTitle: "Related guides",
+    photoPendingNote: "Product photography for this item is being prepared. Ask us for current photos with your quote.",
+    categoryNavLabel: "Browse by category",
+    originLabel: "Origin",
+    documentsLabel: "Documents",
+    supplyLabel: "Supply",
+    defaultOrigin: "Morocco",
+    defaultDocuments: "COA / MSDS / INCI on request",
+    supplyValue: "Bulk & Retail",
+    madeInMoroccoBadge: "Made in Morocco",
   },
   fr: {
     viewDetails: "Voir les détails",
@@ -894,10 +916,10 @@ const productUi: Record<Locale, ProductUiMessages> = {
     readyToOrderBody:
       "Transmettez-nous vos volumes et pays de livraison. Devis professionnel et délais garantis sous 24 à 48 heures.",
     inquireAboutProduct: "Bonjour, je souhaite un devis grossiste et des échantillons pour :",
-    heroTitle: "Nos Produits de Beauté Marocains Biologiques",
+    heroTitle: "Nos produits de hammam et de beauté marocains",
     heroBreadcrumb: "Produits",
-    trustOrganic: "À base de 100% Biologique",
-    trustCrueltyFree: "100% Non Testé sur Animaux et Végan",
+    trustOrganic: "Produits sourcés au Maroc",
+    trustCrueltyFree: "Fiches de spécification sur demande",
     trustShipping: "Livraison Mondiale Express",
     trustMoq: "Faible MOQ — Vrac et Marque Blanche",
     categoriesEyebrow: "Répertoire Grossiste",
@@ -907,6 +929,17 @@ const productUi: Record<Locale, ProductUiMessages> = {
     reliableSupplierBody: "Indiquez-nous vos besoins en produits, quantités et destination. Nous vous répondrons sous 24 à 48 heures avec un devis compétitif.",
     privateLabelBtn: "Marque Blanche",
     getQuoteBtn: "Demander un Devis",
+    precautionsTitle: "Précautions et limites d'utilisation",
+    relatedArticlesTitle: "Guides associés",
+    photoPendingNote: "Les photos de ce produit sont en préparation. Demandez-nous des photos actuelles avec votre devis.",
+    categoryNavLabel: "Parcourir par catégorie",
+    originLabel: "Origine",
+    documentsLabel: "Documents",
+    supplyLabel: "Formats",
+    defaultOrigin: "Maroc",
+    defaultDocuments: "COA / FDS / INCI sur demande",
+    supplyValue: "Vrac et retail",
+    madeInMoroccoBadge: "Fabriqué au Maroc",
   },
   ar: {
     viewDetails: "عرض التفاصيل",
@@ -930,10 +963,10 @@ const productUi: Record<Locale, ProductUiMessages> = {
     readyToOrderBody:
       "أرسلوا لنا قائمة المنتجات المطلوبة وبلد الاستلام، وسنوافيكم بأسعار الجملة المباشرة وجدول الشحن خلال 24 إلى 48 ساعة.",
     inquireAboutProduct: "مرحباً، أود الاستفسار عن أسعار الجملة والعينات لمنتج:",
-    heroTitle: "منتجات التجميل والعناية المغربية العضوية",
+    heroTitle: "منتجات الحمّام والتجميل المغربية",
     heroBreadcrumb: "المنتجات",
-    trustOrganic: "مستخلصات عضوية وطبيعية 100%",
-    trustCrueltyFree: "نباتي وخالٍ من القسوة 100%",
+    trustOrganic: "منتجات مصدرها المغرب",
+    trustCrueltyFree: "بطاقات المواصفات عند الطلب",
     trustShipping: "شحن دولي سريع لجميع الدول",
     trustMoq: "كميات طلب مرنة — جملة وماركة خاصة",
     categoriesEyebrow: "دليل الأصناف بالجملة",
@@ -943,6 +976,17 @@ const productUi: Record<Locale, ProductUiMessages> = {
     reliableSupplierBody: "أرسل لنا احتياجاتك من المنتجات والكميات والوجهة، وسنرد عليك خلال 24 إلى 48 ساعة بعرض أسعار تنافسي.",
     privateLabelBtn: "ماركة خاصة",
     getQuoteBtn: "طلب تسعيرة",
+    precautionsTitle: "احتياطات وحدود الاستعمال",
+    relatedArticlesTitle: "أدلة ذات صلة",
+    photoPendingNote: "صور هذا المنتج قيد التحضير. اطلب منا صوراً حديثة مع عرض السعر.",
+    categoryNavLabel: "تصفح حسب الفئة",
+    originLabel: "المنشأ",
+    documentsLabel: "الوثائق",
+    supplyLabel: "التوريد",
+    defaultOrigin: "المغرب",
+    defaultDocuments: "COA / MSDS / INCI عند الطلب",
+    supplyValue: "جملة وتجزئة",
+    madeInMoroccoBadge: "صُنع في المغرب",
   },
 };
 

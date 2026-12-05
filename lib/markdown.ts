@@ -82,13 +82,14 @@ function withLocaleInternalHref(href: string, locale: Locale): string {
   if (href === "/private-label") return localePagePath(locale, "private-label");
   if (href === "/contact") return localePagePath(locale, "contact");
   if (href === "/about") return localePagePath(locale, "about");
+  if (href === "/products" || href.startsWith("/products/")) return `/${locale}${href}`;
   return href;
 }
 
 /** Prefix locale on markdown links that still point at unprefixed app routes. */
 export function prefixLocaleInMarkdownLinks(md: string, locale: Locale): string {
   return md.replace(
-    /\]\(\/(?!en\/|fr\/|ar\/)(blog(?:\/[^)]+)?|benefits|private-label|contact|about)\)/g,
+    /\]\(\/(?!en\/|fr\/|ar\/)(blog(?:\/[^)]+)?|products(?:\/[^)]+)?|benefits|private-label|contact|about)\)/g,
     (_, path: string) => {
       const href = path.startsWith("blog") ? `/${path}` : `/${path}`;
       return `](${withLocaleInternalHref(href, locale)})`;

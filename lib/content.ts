@@ -22,6 +22,8 @@ export type BlogFrontmatter = {
   category: string;
   author: string;
   date: string;
+  /** Last substantive update (YYYY-MM-DD). Falls back to `date`. */
+  updated?: string;
   reading_time: string;
   schema: string[];
 };
