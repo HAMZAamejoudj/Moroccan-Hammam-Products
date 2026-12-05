@@ -1,4 +1,4 @@
----
+﻿---
 slug: "moroccan-khol-safety-guide"
 seo_title: "Khôl marocain : composition, risque plomb et règles pour acheteurs"
 meta_description: "De quoi est fait le khôl marocain traditionnel, pourquoi le plomb est la principale préoccupation, comment les États-Unis et l'UE encadrent les colorants pour les yeux, et quoi vérifier avant d'en vendre."
@@ -55,7 +55,7 @@ Le Royaume-Uni applique des règles proches de l'UE. Les pays du Golfe et le Mar
 
 ## Notre approche
 
-Nous proposons le [khôl marocain](/products/moroccan-khol) car les acheteurs le demandent, mais nous le traitons à part. Nous ne le présentons pas comme sans plomb ou sans danger pour les yeux sauf si les analyses du lot le confirment, nous transmettons ces analyses avant toute commande, et nous refusons les commandes lorsque les documents ne respectent pas les règles du marché. Voir aussi la [poudre de henné](/products/moroccan-henna-powder) et l'[eau de rose, nila et aker fassi](/products/rose-water-nila-aker-fassi).
+Nous proposons le [khôl marocain](/products/moroccan-khol) car les acheteurs le demandent, mais nous le traitons à part. Nous ne le présentons pas comme sans plomb ou sans danger pour les yeux sauf si les analyses du lot le confirment, nous transmettons ces analyses avant toute commande, et nous refusons les commandes lorsque les documents ne respectent pas les règles du marché. Voir aussi la [poudre de henné](/products/moroccan-henna-powder) et l'[eau de rose, nila et aker fassi](/products/rose-water).
 
 ## Questions fréquentes
 

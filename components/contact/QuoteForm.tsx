@@ -34,8 +34,12 @@ export function QuoteForm({
       "moroccan-black-soap": "black soap",
       "ghassoul-clay": "ghassoul clay",
       "kessa-exfoliating-gloves": "kessa gloves",
-      "argan-and-prickly-pear-oil": "argan oil",
-      "rose-water-nila-aker-fassi": "rose water",
+      "argan-oil": "argan oil",
+      "prickly-pear-seed-oil": "prickly pear oil",
+      "rose-water": "rose water",
+      "orange-blossom-water": "rose water",
+      "nila-powder": "other",
+      "aker-fassi": "other",
       "hammam-kits": "kits",
     };
     if (slug && /^[a-z0-9-]+$/.test(slug)) {

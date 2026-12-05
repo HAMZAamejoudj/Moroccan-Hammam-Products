@@ -1,4 +1,4 @@
-import type { ProductDetail } from "../../types";
+﻿import type { ProductDetail } from "../../types";
 
 /**
  * Eight catalog additions (December 2026).
@@ -26,9 +26,8 @@ export const pricklyPearScrubEn: ProductDetail = {
     "We do not publish a formula we have not documented. If you need a scrub built around a specific claim, ask us and we will tell you plainly what the current formula supports.",
   ],
   images: [
-    { src: PENDING, alt: "Product photo of the prickly pear body scrub coming soon" },
+    { src: "/images/products/prickly-pear-scrub.webp", alt: "Product photo of the prickly pear body scrub coming soon" },
   ],
-  photoPending: true,
   specs: [
     { label: "Product type", value: "Rinse-off exfoliating body scrub" },
     { label: "Prickly pear ingredient", value: "To be confirmed on the specification sheet" },
@@ -79,7 +78,7 @@ export const pricklyPearScrubEn: ProductDetail = {
       answer: "Minimum quantities depend on the format and are confirmed in your quote.",
     },
   ],
-  relatedSlugs: ["coffee-body-scrub", "argan-and-prickly-pear-oil", "moroccan-black-soap"],
+  relatedSlugs: ["coffee-body-scrub", "argan-oil", "moroccan-black-soap"],
   relatedArticles: ["moroccan-hammam-treatment-steps-spa", "moroccan-cosmetic-supplier-documents"],
 };
 
@@ -99,8 +98,7 @@ export const coffeeBodyScrubEn: ProductDetail = {
     "Coffee is not a Moroccan crop: the coffee in this scrub is imported, then blended and packed for our clients. The exfoliating base, any oils and fragrance are listed on the specification sheet that we send with your quote.",
     "Claims about cellulite or fat reduction are common for coffee scrubs. They are not supported for a rinse-off scrub, and we do not make them. What a coffee scrub does reliably is exfoliate and leave the skin feeling smoother.",
   ],
-  images: [{ src: PENDING, alt: "Product photo of the coffee body scrub coming soon" }],
-  photoPending: true,
+  images: [{ src: "/images/products/coffee-body-scrub.webp", alt: "Product photo of the coffee body scrub coming soon" }],
   origin: "Blended and packed in Morocco; coffee origin on request",
   specs: [
     { label: "Product type", value: "Rinse-off exfoliating body scrub" },
@@ -151,7 +149,7 @@ export const coffeeBodyScrubEn: ProductDetail = {
       answer: "Yes, private label is possible. Formats and quantities are confirmed in your quote.",
     },
   ],
-  relatedSlugs: ["prickly-pear-scrub", "argan-and-prickly-pear-oil", "hammam-kits"],
+  relatedSlugs: ["prickly-pear-scrub", "argan-oil", "hammam-kits"],
   relatedArticles: ["moroccan-cosmetic-supplier-documents", "private-label-hammam-kit"],
 };
 
@@ -171,8 +169,7 @@ export const cyperusRotundusOilEn: ProductDetail = {
     "Products sold as \"cyperus oil\" are not all the same. Some are an essential oil distilled from the tubers, others are a vegetable oil in which the tubers have been macerated. The botanical name, the plant part, the extraction method and the carrier oil (if any) are stated on our specification sheet, and that is what we supply.",
     "On hair growth, the evidence is weak. Most of the clinical data comes from a small number of studies by the same research group, and independent cosmetic scientists have raised concerns about them. We do not claim that this oil removes hair or permanently reduces hair growth, and we advise brands not to make that claim on their labels either.",
   ],
-  images: [{ src: PENDING, alt: "Product photo of Cyperus rotundus oil coming soon" }],
-  photoPending: true,
+  images: [{ src: "/images/products/cyperus-rotundus-oil.webp", alt: "Product photo of Cyperus rotundus oil coming soon" }],
   origin: "To be confirmed on the specification sheet",
   documents: "Specification sheet on request",
   specs: [
@@ -226,7 +223,7 @@ export const cyperusRotundusOilEn: ProductDetail = {
       answer: "It is commonly sold as souad (سعد) or zit souad.",
     },
   ],
-  relatedSlugs: ["argan-and-prickly-pear-oil", "moroccan-henna-powder", "moroccan-black-soap"],
+  relatedSlugs: ["argan-oil", "moroccan-henna-powder", "moroccan-black-soap"],
   relatedArticles: ["cyperus-rotundus-oil-evidence", "moroccan-cosmetic-supplier-documents"],
 };
 
@@ -246,8 +243,7 @@ export const moroccanHennaPowderEn: ProductDetail = {
     "Pure henna is green to khaki powder that smells of hay. It contains no added dyes. Products sold as \"black henna\" are a different thing: they often contain para-phenylenediamine (PPD), which can cause severe skin reactions. We do not sell black henna.",
     "Rules depend on the market. In the United States, henna is approved as a hair dye only, not for application on skin. In the EU, henna is regulated as a hair-dye ingredient. Tell us your destination market and intended use, and we will confirm what we can supply and how it should be labelled.",
   ],
-  images: [{ src: PENDING, alt: "Product photo of Moroccan henna powder coming soon" }],
-  photoPending: true,
+  images: [{ src: "/images/products/moroccan-henna.webp", alt: "Product photo of Moroccan henna powder coming soon" }],
   origin: "Morocco (confirmed per lot)",
   specs: [
     { label: "Botanical name", value: "Lawsonia inermis (leaf powder)" },
@@ -300,7 +296,7 @@ export const moroccanHennaPowderEn: ProductDetail = {
       answer: "There is no reliable evidence for that, and we do not claim it.",
     },
   ],
-  relatedSlugs: ["rose-water-nila-aker-fassi", "moroccan-khol", "argan-and-prickly-pear-oil"],
+  relatedSlugs: ["rose-water", "moroccan-khol", "argan-oil"],
   relatedArticles: ["moroccan-henna-powder-guide", "moroccan-cosmetic-supplier-documents"],
 };
 
@@ -320,8 +316,7 @@ export const moroccanKholEn: ProductDetail = {
     "Traditional khol is a serious safety question. Many khol products sold worldwide have been found to contain high levels of lead, and lead exposure is particularly dangerous for children and pregnant women. The US Food and Drug Administration does not permit traditional kohl as a color additive, and in the EU every colorant used near the eyes must be on the approved list in the Cosmetics Regulation.",
     "For that reason we do not describe our khol as lead-free or eye-safe on this page. Before any order, we share the full ingredient list and the laboratory heavy-metal results for the batch. If those documents do not meet the rules of your market, we will tell you, and we will not ship it.",
   ],
-  images: [{ src: PENDING, alt: "Product photo of Moroccan khol coming soon" }],
-  photoPending: true,
+  images: [{ src: "/images/products/moroccan-khol.webp", alt: "Product photo of Moroccan khol coming soon" }],
   documents: "Ingredient list and lab results required before supply",
   specs: [
     { label: "Product type", value: "Eye cosmetic (traditional khol)" },
@@ -372,7 +367,7 @@ export const moroccanKholEn: ProductDetail = {
         "Only if every colorant is approved for use near the eyes, heavy metals are within limits, and the product has a safety assessment and an EU Responsible Person.",
     },
   ],
-  relatedSlugs: ["moroccan-henna-powder", "rose-water-nila-aker-fassi", "moroccan-lip-balm"],
+  relatedSlugs: ["moroccan-henna-powder", "rose-water", "moroccan-lip-balm"],
   relatedArticles: ["moroccan-khol-safety-guide", "moroccan-cosmetic-supplier-documents"],
 };
 
@@ -392,8 +387,7 @@ export const moroccanFootCreamEn: ProductDetail = {
     "The full ingredient list, including any Moroccan ingredients such as argan oil, is confirmed on the specification sheet that we send with your quote. We do not list ingredients on this page until they are confirmed in writing.",
     "We describe this product as a moisturising cosmetic. It is not intended to treat cracked heels caused by medical conditions, fungal infections or diabetic foot problems.",
   ],
-  images: [{ src: PENDING, alt: "Product photo of the Moroccan foot cream coming soon" }],
-  photoPending: true,
+  images: [{ src: "/images/products/moroccan-foot-cream.webp", alt: "Product photo of the Moroccan foot cream coming soon" }],
   specs: [
     { label: "Product type", value: "Leave-on foot cream" },
     { label: "Key ingredients", value: ON_REQUEST },
@@ -436,7 +430,7 @@ export const moroccanFootCreamEn: ProductDetail = {
         "It moisturises dry skin, which helps heels feel softer. Deep or painful cracks need medical advice; we do not make treatment claims.",
     },
   ],
-  relatedSlugs: ["kessa-exfoliating-gloves", "argan-and-prickly-pear-oil", "moroccan-lip-balm"],
+  relatedSlugs: ["kessa-exfoliating-gloves", "argan-oil", "moroccan-lip-balm"],
   relatedArticles: ["moroccan-hammam-treatment-steps-spa", "moroccan-cosmetic-supplier-documents"],
 };
 
@@ -456,8 +450,7 @@ export const moroccanLipBalmEn: ProductDetail = {
     "The formula, available variants (such as argan or tinted versions) and packaging (tubes, sticks or tins) are confirmed on the specification sheet that we send with your quote. Ingredients such as beeswax mean that not every lip balm is vegan; we state this clearly per variant.",
     "Coloured lip products made with traditional aker fassi are a separate category with their own rules on colorants. Ask us if you are looking for a tinted product.",
   ],
-  images: [{ src: PENDING, alt: "Product photo of the Moroccan lip balm coming soon" }],
-  photoPending: true,
+  images: [{ src: "/images/products/moroccan-lip-balm.webp", alt: "Product photo of the Moroccan lip balm coming soon" }],
   specs: [
     { label: "Product type", value: "Lip balm" },
     { label: "Variants", value: ON_REQUEST },
@@ -499,7 +492,7 @@ export const moroccanLipBalmEn: ProductDetail = {
       answer: "Yes, private label is possible. Packaging and minimum quantities are confirmed in your quote.",
     },
   ],
-  relatedSlugs: ["hammam-kits", "rose-water-nila-aker-fassi", "moroccan-foot-cream"],
+  relatedSlugs: ["hammam-kits", "rose-water", "moroccan-foot-cream"],
   relatedArticles: ["private-label-hammam-kit", "moroccan-cosmetic-supplier-documents"],
 };
 
@@ -519,8 +512,7 @@ export const hjarLobanEn: ProductDetail = {
     "Frankincense trees do not grow in Morocco. The resin is imported, mostly from the Horn of Africa and the Arabian Peninsula, then sorted and packed. The botanical species and country of origin of each lot are confirmed on request.",
     "Because the name \"loban\" is also used for other resins in some regions, we confirm the exact product identity with every quote. This product is sold for fumigation and incense. It is not a skincare product, and we do not sell it for eating, chewing or applying to skin.",
   ],
-  images: [{ src: PENDING, alt: "Product photo of hjar loban frankincense resin coming soon" }],
-  photoPending: true,
+  images: [{ src: "/images/products/hjar-loban.webp", alt: "Product photo of hjar loban frankincense resin coming soon" }],
   origin: "Imported resin; origin per lot on request",
   documents: "Origin and species per lot on request",
   specs: [
@@ -571,6 +563,6 @@ export const hjarLobanEn: ProductDetail = {
         "We sell this product for burning only. Frankincense used in cosmetics is supplied as a cosmetic-grade extract or essential oil with its own documents.",
     },
   ],
-  relatedSlugs: ["moroccan-black-soap", "rose-water-nila-aker-fassi", "hammam-kits"],
+  relatedSlugs: ["moroccan-black-soap", "rose-water", "hammam-kits"],
   relatedArticles: ["moroccan-hammam-treatment-steps-spa"],
 };

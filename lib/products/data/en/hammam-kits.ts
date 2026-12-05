@@ -1,4 +1,4 @@
-import type { ProductDetail } from "../../types";
+﻿import type { ProductDetail } from "../../types";
 
 export const hammamKitsEn: ProductDetail = {
   slug: "hammam-kits",
@@ -94,6 +94,6 @@ export const hammamKitsEn: ProductDetail = {
       answer: "Yes, we regularly print instruction cards and product packaging in French, Arabic, German, Spanish, and Dutch.",
     },
   ],
-  relatedSlugs: ["moroccan-black-soap", "kessa-exfoliating-gloves", "argan-and-prickly-pear-oil"],
+  relatedSlugs: ["moroccan-black-soap", "kessa-exfoliating-gloves", "argan-oil"],
 };
 

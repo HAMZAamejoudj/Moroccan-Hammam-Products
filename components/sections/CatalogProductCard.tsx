@@ -66,9 +66,6 @@ export function CatalogProductCard({
             </span>
           </div>
         )}
-        <span className="absolute start-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary shadow-sm ring-1 ring-ink/5">
-          {item.categoryLabel}
-        </span>
       </Link>
 
       <div className={cn("flex flex-1 flex-col", size === "lg" ? "p-6 sm:p-7" : "p-5 sm:p-6")}>

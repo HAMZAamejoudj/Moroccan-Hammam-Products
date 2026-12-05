@@ -1,4 +1,4 @@
----
+﻿---
 slug: "cyperus-rotundus-oil-evidence"
 seo_title: "Cyperus Rotundus (Souad) Oil: Botanical Identity and the Evidence"
 meta_description: "What Cyperus rotundus oil is, why products sold under the name differ, what the studies on hair growth actually show, and how brands should describe it on labels."
@@ -65,6 +65,6 @@ In Moroccan and Gulf markets, yes: souad refers to *Cyperus rotundus*. Confirm t
 Not straight after. Freshly waxed skin is more easily irritated, especially by essential oils.
 
 **Can I combine it with other Moroccan oils?**
-Yes, it is often blended with carrier oils. See [argan and prickly pear seed oil](/products/argan-and-prickly-pear-oil), and ask for the documents your safety assessor needs; our [supplier documents guide](/blog/moroccan-cosmetic-supplier-documents) lists them.
+Yes, it is often blended with carrier oils. See [argan and prickly pear seed oil](/products/argan-oil), and ask for the documents your safety assessor needs; our [supplier documents guide](/blog/moroccan-cosmetic-supplier-documents) lists them.
 
-<!-- Internal links: product → /products/cyperus-rotundus-oil ; argan → /products/argan-and-prickly-pear-oil ; documents → /blog/moroccan-cosmetic-supplier-documents -->
+<!-- Internal links: product → /products/cyperus-rotundus-oil ; argan → /products/argan-oil ; documents → /blog/moroccan-cosmetic-supplier-documents -->

@@ -1,4 +1,4 @@
-import type { ProductDetail } from "../../types";
+﻿import type { ProductDetail } from "../../types";
 
 /**
  * ثمانية منتجات جديدة (دجنبر 2026). كل معلومة لم يؤكدها صاحب النشاط
@@ -25,8 +25,7 @@ export const pricklyPearScrubAr: ProductDetail = {
     "ينتشر التين الشوكي (Opuntia ficus-indica) في كل أنحاء المغرب، وزيت بذوره من أشهر المكوّنات التجميلية في البلاد. الشكل الدقيق الذي يدخل به التين الشوكي في هذا المقشّر (زيت البذور أو مستخلص أو عطر) وقاعدة التقشير مذكوران في بطاقة المواصفات التي نرسلها مع قائمة المكوّنات الكاملة قبل طلبك.",
     "لا ننشر تركيبة لم نوثّقها. إن كنت تبحث عن مقشّر لادعاء محدد، اسألنا وسنخبرك بصراحة بما تسمح به التركيبة الحالية.",
   ],
-  images: [{ src: PENDING, alt: "صورة مقشّر التين الشوكي قريباً" }],
-  photoPending: true,
+  images: [{ src: "/images/products/prickly-pear-scrub.webp", alt: "صورة مقشّر التين الشوكي قريباً" }],
   specs: [
     { label: "نوع المنتج", value: "مقشّر للجسم يُشطف" },
     { label: "مكوّن التين الشوكي", value: "يُؤكَّد في بطاقة المواصفات" },
@@ -75,7 +74,7 @@ export const pricklyPearScrubAr: ProductDetail = {
       answer: "يختلف حسب العبوة ويُؤكَّد في عرض السعر.",
     },
   ],
-  relatedSlugs: ["coffee-body-scrub", "argan-and-prickly-pear-oil", "moroccan-black-soap"],
+  relatedSlugs: ["coffee-body-scrub", "argan-oil", "moroccan-black-soap"],
   relatedArticles: ["moroccan-hammam-treatment-steps-spa", "moroccan-cosmetic-supplier-documents"],
 };
 
@@ -95,8 +94,7 @@ export const coffeeBodyScrubAr: ProductDetail = {
     "القهوة ليست زراعة مغربية: هي مستوردة، ثم تُخلط وتُعبّأ لزبائننا. قاعدة التقشير والزيوت والعطر إن وُجدت مذكورة في بطاقة المواصفات المرسلة مع عرض السعر.",
     "الادعاءات المتعلقة بإزالة السيلوليت شائعة مع هذا النوع من المنتجات، لكنها غير مدعومة لمقشّر يُشطف، ولا نقدّمها. ما يفعله مقشّر القهوة فعلاً هو التقشير وترك البشرة أنعم.",
   ],
-  images: [{ src: PENDING, alt: "صورة مقشّر القهوة قريباً" }],
-  photoPending: true,
+  images: [{ src: "/images/products/coffee-body-scrub.webp", alt: "صورة مقشّر القهوة قريباً" }],
   origin: "يُخلط ويُعبّأ في المغرب، ومنشأ القهوة عند الطلب",
   specs: [
     { label: "نوع المنتج", value: "مقشّر للجسم يُشطف" },
@@ -145,7 +143,7 @@ export const coffeeBodyScrubAr: ProductDetail = {
       answer: "نعم، العلامة الخاصة ممكنة. الأحجام والكميات تُؤكَّد في عرض السعر.",
     },
   ],
-  relatedSlugs: ["prickly-pear-scrub", "argan-and-prickly-pear-oil", "hammam-kits"],
+  relatedSlugs: ["prickly-pear-scrub", "argan-oil", "hammam-kits"],
   relatedArticles: ["moroccan-cosmetic-supplier-documents", "private-label-hammam-kit"],
 };
 
@@ -165,8 +163,7 @@ export const cyperusRotundusOilAr: ProductDetail = {
     "المنتجات التي تُباع باسم «زيت السعد» ليست كلها متشابهة: بعضها زيت عطري مقطّر من الدرنات، وبعضها زيت نباتي نُقعت فيه الدرنات. الاسم النباتي والجزء المستعمل من النبات وطريقة الاستخلاص والزيت الحامل إن وُجد مذكورة في بطاقة المواصفات، وهذا ما نورّده.",
     "بخصوص نمو الشعر، الأدلة ضعيفة. معظم البيانات السريرية مصدرها عدد قليل من الدراسات لنفس الفريق البحثي، وقد شكّك فيها علماء تجميل مستقلون. لا نقول إن هذا الزيت يزيل الشعر أو يوقف نموه نهائياً، وننصح العلامات التجارية بعدم كتابة ذلك على ملصقاتها.",
   ],
-  images: [{ src: PENDING, alt: "صورة زيت السعد قريباً" }],
-  photoPending: true,
+  images: [{ src: "/images/products/cyperus-rotundus-oil.webp", alt: "صورة زيت السعد قريباً" }],
   origin: "يُؤكَّد في بطاقة المواصفات",
   documents: "بطاقة المواصفات عند الطلب",
   specs: [
@@ -218,7 +215,7 @@ export const cyperusRotundusOilAr: ProductDetail = {
       answer: "يُعرف عادة باسم السعد أو زيت السعد.",
     },
   ],
-  relatedSlugs: ["argan-and-prickly-pear-oil", "moroccan-henna-powder", "moroccan-black-soap"],
+  relatedSlugs: ["argan-oil", "moroccan-henna-powder", "moroccan-black-soap"],
   relatedArticles: ["cyperus-rotundus-oil-evidence", "moroccan-cosmetic-supplier-documents"],
 };
 
@@ -238,8 +235,7 @@ export const moroccanHennaPowderAr: ProductDetail = {
     "الحنّاء النقية مسحوق أخضر مائل إلى الكاكي برائحة التبن، دون أي صبغة مضافة. أما «الحنّاء السوداء» فشيء مختلف: كثيراً ما تحتوي على مادة PPD التي قد تسبب تفاعلات جلدية خطيرة. نحن لا نبيع الحنّاء السوداء.",
     "القوانين تختلف حسب السوق. في الولايات المتحدة، الحنّاء مسموحة كصبغة للشعر فقط وليس للبشرة. وفي الاتحاد الأوروبي تُنظَّم كمكوّن لصبغ الشعر. أخبرنا بالسوق والاستعمال المقصود وسنؤكد ما يمكننا توريده وكيفية وضع الملصق.",
   ],
-  images: [{ src: PENDING, alt: "صورة مسحوق الحنّاء المغربية قريباً" }],
-  photoPending: true,
+  images: [{ src: "/images/products/moroccan-henna.webp", alt: "صورة مسحوق الحنّاء المغربية قريباً" }],
   origin: "المغرب (يُؤكَّد لكل دفعة)",
   specs: [
     { label: "الاسم النباتي", value: "Lawsonia inermis (مسحوق الأوراق)" },
@@ -291,7 +287,7 @@ export const moroccanHennaPowderAr: ProductDetail = {
       answer: "لا يوجد دليل موثوق على ذلك، ولا ندّعيه.",
     },
   ],
-  relatedSlugs: ["rose-water-nila-aker-fassi", "moroccan-khol", "argan-and-prickly-pear-oil"],
+  relatedSlugs: ["rose-water", "moroccan-khol", "argan-oil"],
   relatedArticles: ["moroccan-henna-powder-guide", "moroccan-cosmetic-supplier-documents"],
 };
 
@@ -311,8 +307,7 @@ export const moroccanKholAr: ProductDetail = {
     "الكحل التقليدي مسألة سلامة جدية. وُجدت نسب مرتفعة من الرصاص في كثير من أنواع الكحل المباعة في العالم، والتعرّض للرصاص خطير بشكل خاص على الأطفال والحوامل. لا تسمح إدارة الغذاء والدواء الأمريكية بالكحل التقليدي كمادة ملوّنة، وفي الاتحاد الأوروبي يجب أن تكون كل مادة ملوّنة تُستعمل قرب العين ضمن القائمة المسموح بها في قانون مستحضرات التجميل.",
     "لهذا لا نصف كحلنا في هذه الصفحة بأنه «خالٍ من الرصاص» أو «آمن للعين». قبل أي طلب نرسل قائمة المكوّنات الكاملة ونتائج تحليل المعادن الثقيلة للدفعة. وإن لم تستوفِ هذه الوثائق قوانين سوقك، سنخبرك بذلك ولن نشحن.",
   ],
-  images: [{ src: PENDING, alt: "صورة الكحل المغربي قريباً" }],
-  photoPending: true,
+  images: [{ src: "/images/products/moroccan-khol.webp", alt: "صورة الكحل المغربي قريباً" }],
   documents: "قائمة المكوّنات ونتائج المختبر شرط قبل التوريد",
   specs: [
     { label: "نوع المنتج", value: "مستحضر للعين (كحل تقليدي)" },
@@ -360,7 +355,7 @@ export const moroccanKholAr: ProductDetail = {
       answer: "فقط إذا كانت كل مادة ملوّنة مسموحة قرب العين، والمعادن الثقيلة ضمن الحدود، وللمنتج تقييم سلامة وشخص مسؤول داخل الاتحاد الأوروبي.",
     },
   ],
-  relatedSlugs: ["moroccan-henna-powder", "rose-water-nila-aker-fassi", "moroccan-lip-balm"],
+  relatedSlugs: ["moroccan-henna-powder", "rose-water", "moroccan-lip-balm"],
   relatedArticles: ["moroccan-khol-safety-guide", "moroccan-cosmetic-supplier-documents"],
 };
 
@@ -380,8 +375,7 @@ export const moroccanFootCreamAr: ProductDetail = {
     "قائمة المكوّنات الكاملة، بما فيها أي مكوّنات مغربية مثل زيت الأركان، تُؤكَّد في بطاقة المواصفات المرسلة مع عرض السعر. لا نذكر المكوّنات هنا قبل تأكيدها كتابياً.",
     "نقدّم هذا المنتج كمستحضر تجميلي مرطّب. وهو غير مخصّص لعلاج تشققات الكعب الناتجة عن أمراض، أو الفطريات، أو مشاكل القدم السكري.",
   ],
-  images: [{ src: PENDING, alt: "صورة كريم القدمين المغربي قريباً" }],
-  photoPending: true,
+  images: [{ src: "/images/products/moroccan-foot-cream.webp", alt: "صورة كريم القدمين المغربي قريباً" }],
   specs: [
     { label: "نوع المنتج", value: "كريم للقدمين لا يُشطف" },
     { label: "المكوّنات الأساسية", value: ON_REQUEST },
@@ -423,7 +417,7 @@ export const moroccanFootCreamAr: ProductDetail = {
       answer: "يرطّب الجلد الجاف فيصبح الكعب أنعم. التشققات العميقة أو المؤلمة تحتاج إلى استشارة طبية، ولا نقدّم ادعاءات علاجية.",
     },
   ],
-  relatedSlugs: ["kessa-exfoliating-gloves", "argan-and-prickly-pear-oil", "moroccan-lip-balm"],
+  relatedSlugs: ["kessa-exfoliating-gloves", "argan-oil", "moroccan-lip-balm"],
   relatedArticles: ["moroccan-hammam-treatment-steps-spa", "moroccan-cosmetic-supplier-documents"],
 };
 
@@ -443,8 +437,7 @@ export const moroccanLipBalmAr: ProductDetail = {
     "التركيبة والأنواع المتوفرة (بالأركان أو الملوّن مثلاً) والتغليف (أنبوب أو قلم أو علبة معدنية) تُؤكَّد في بطاقة المواصفات المرسلة مع عرض السعر. بعض المكوّنات مثل شمع النحل تعني أن ليس كل مرطّب نباتياً، ونوضّح ذلك لكل نوع.",
     "منتجات الشفاه الملوّنة بالعكر الفاسي التقليدي فئة مستقلة لها قوانينها الخاصة بالمواد الملوّنة. اسألنا إن كنت تبحث عن منتج ملوّن.",
   ],
-  images: [{ src: PENDING, alt: "صورة مرطّب الشفاه المغربي قريباً" }],
-  photoPending: true,
+  images: [{ src: "/images/products/moroccan-lip-balm.webp", alt: "صورة مرطّب الشفاه المغربي قريباً" }],
   specs: [
     { label: "نوع المنتج", value: "مرطّب شفاه" },
     { label: "الأنواع", value: ON_REQUEST },
@@ -486,7 +479,7 @@ export const moroccanLipBalmAr: ProductDetail = {
       answer: "نعم، العلامة الخاصة ممكنة. التغليف والحد الأدنى للكمية يُؤكَّدان في عرض السعر.",
     },
   ],
-  relatedSlugs: ["hammam-kits", "rose-water-nila-aker-fassi", "moroccan-foot-cream"],
+  relatedSlugs: ["hammam-kits", "rose-water", "moroccan-foot-cream"],
   relatedArticles: ["private-label-hammam-kit", "moroccan-cosmetic-supplier-documents"],
 };
 
@@ -506,8 +499,7 @@ export const hjarLobanAr: ProductDetail = {
     "أشجار اللبان لا تنمو في المغرب. الراتنج مستورد، أساساً من القرن الإفريقي وشبه الجزيرة العربية، ثم يُفرز ويُعبّأ. النوع النباتي وبلد المنشأ لكل دفعة يُؤكَّدان عند الطلب.",
     "ولأن كلمة «اللبان» تُستعمل أحياناً لراتنجات أخرى حسب المنطقة، نؤكد الهوية الدقيقة للمنتج مع كل عرض سعر. هذا المنتج يُباع للتبخير والبخور، وليس منتجاً للعناية بالبشرة، ولا نبيعه للأكل أو المضغ أو الوضع على الجلد.",
   ],
-  images: [{ src: PENDING, alt: "صورة حجر اللبان قريباً" }],
-  photoPending: true,
+  images: [{ src: "/images/products/hjar-loban.webp", alt: "صورة حجر اللبان قريباً" }],
   origin: "راتنج مستورد، والمنشأ لكل دفعة عند الطلب",
   documents: "المنشأ والنوع لكل دفعة عند الطلب",
   specs: [
@@ -556,6 +548,6 @@ export const hjarLobanAr: ProductDetail = {
       answer: "نبيع هذا المنتج للتبخير فقط. اللبان المستعمل في التجميل يُورَّد كمستخلص أو زيت عطري بدرجة تجميلية مع وثائقه الخاصة.",
     },
   ],
-  relatedSlugs: ["moroccan-black-soap", "rose-water-nila-aker-fassi", "hammam-kits"],
+  relatedSlugs: ["moroccan-black-soap", "rose-water", "hammam-kits"],
   relatedArticles: ["moroccan-hammam-treatment-steps-spa"],
 };

@@ -1,4 +1,4 @@
-import type { ProductDetail } from "../../types";
+﻿import type { ProductDetail } from "../../types";
 
 export const ghassoulAr: ProductDetail = {
   slug: "ghassoul-clay",
@@ -18,7 +18,7 @@ export const ghassoulAr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/benefits/ghassoul.webp",
+      src: "/images/products/ghassoul-clay.webp",
       alt: "بودرة طين الغاسول المغربي في إناء نحاسي مع قطع الطين الخام من جبال الأطلس وأغصان الزيتون",
     },
     {
@@ -95,6 +95,6 @@ export const ghassoulAr: ProductDetail = {
       answer: "في حالته الجافة وفي مكان معزول عن الرطوبة، يتمتع الغاسول بصلاحية غير محدودة تتجاوز 3 إلى 5 سنوات.",
     },
   ],
-  relatedSlugs: ["moroccan-black-soap", "rose-water-nila-aker-fassi", "hammam-kits"],
+  relatedSlugs: ["moroccan-black-soap", "rose-water", "hammam-kits"],
 };
 

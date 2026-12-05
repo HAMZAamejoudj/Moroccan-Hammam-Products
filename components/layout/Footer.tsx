@@ -44,7 +44,7 @@ export function Footer({ config }: { config: FooterConfig }) {
       lang={activeLocale}
     >
       <MoroccanPattern className="pointer-events-none absolute right-4 top-4 h-24 w-24 text-gold opacity-40" />
-      <div suppressHydrationWarning className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-2 lg:grid-cols-4">
+      <div suppressHydrationWarning className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:gap-16 lg:px-8">
         {/* Column 1: Brand Logo & Blurb */}
         <div suppressHydrationWarning className="flex flex-col">
           <Link href={homePath(activeLocale)} className="inline-block">
@@ -141,7 +141,7 @@ export function Footer({ config }: { config: FooterConfig }) {
       {/* Bottom Bar: Copyright & Legal */}
       <div
         suppressHydrationWarning
-        className="mx-auto mt-12 flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-gold/15 px-4 pt-8 text-xs font-semibold text-ink/80 sm:flex-row md:text-sm"
+        className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-gold/15 px-4 pt-8 sm:px-6 lg:px-8 text-xs font-semibold text-ink/80 sm:flex-row md:text-sm"
       >
         <p suppressHydrationWarning>
           © {year} {config.brand_name}. {ui.rightsReserved}

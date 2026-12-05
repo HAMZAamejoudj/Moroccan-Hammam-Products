@@ -12,6 +12,12 @@
   --foreground: var(--ink);
 }
 
+/* Wider layout: less empty space on large screens (used by max-w-6xl / max-w-7xl). */
+@theme {
+  --container-6xl: 96rem;
+  --container-7xl: 105rem;
+}
+
 @theme inline {
   --color-cream: var(--cream);
   --color-surface: var(--surface);

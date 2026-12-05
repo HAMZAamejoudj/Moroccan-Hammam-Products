@@ -46,6 +46,9 @@ export type HomeRedesignCopy = {
   faqEyebrow: string;
   ctaWhatsApp: string;
   photoSoon: string;
+  /** Hero slides 2-4 (slide 1 uses the H1 and intro from home.md). */
+  slides: { eyebrow: string; title: string; text: string; cta: string }[];
+  sliderLabels: { prev: string; next: string; goTo: string; pause: string; play: string };
 };
 
 const en: HomeRedesignCopy = {
@@ -104,6 +107,12 @@ const en: HomeRedesignCopy = {
   faqEyebrow: "FAQ",
   ctaWhatsApp: "Chat on WhatsApp",
   photoSoon: "Photos coming soon",
+  slides: [
+    { eyebrow: "The complete ritual", title: "Everything for an authentic Moroccan hammam", text: "Black soap, kessa gloves, ghassoul clay, rose water and argan oil: the products Moroccans really use, in the order they are used.", cta: "Discover the benefits" },
+    { eyebrow: "Wholesale supply", title: "Bulk and retail formats in one mixed order", text: "Professional tubs for treatment rooms and retail-ready packs for shops, shipped together from Morocco.", cta: "Browse the catalog" },
+    { eyebrow: "Private label", title: "Your own Moroccan hammam brand", text: "Choose products and packaging, send your logo, and we fill, label and ship your range.", cta: "Explore private label" },
+  ],
+  sliderLabels: { prev: "Previous slide", next: "Next slide", goTo: "Go to slide", pause: "Pause slideshow", play: "Play slideshow" },
 };
 
 const fr: HomeRedesignCopy = {
@@ -162,6 +171,12 @@ const fr: HomeRedesignCopy = {
   faqEyebrow: "Questions fréquentes",
   ctaWhatsApp: "Discuter sur WhatsApp",
   photoSoon: "Photos bientôt disponibles",
+  slides: [
+    { eyebrow: "Le rituel complet", title: "Tout pour un hammam marocain authentique", text: "Savon noir, gant kessa, argile ghassoul, eau de rose et huile d'argan : les produits réellement utilisés au Maroc, dans le bon ordre.", cta: "Découvrir les bienfaits" },
+    { eyebrow: "Vente en gros", title: "Vrac et formats retail dans une seule commande", text: "Grands pots pour les cabines et produits prêts à vendre pour les boutiques, expédiés ensemble depuis le Maroc.", cta: "Voir le catalogue" },
+    { eyebrow: "Marque blanche", title: "Votre propre marque de produits hammam", text: "Choisissez vos produits et emballages, envoyez votre logo : nous remplissons, étiquetons et expédions votre gamme.", cta: "Découvrir la marque blanche" },
+  ],
+  sliderLabels: { prev: "Diapositive précédente", next: "Diapositive suivante", goTo: "Aller à la diapositive", pause: "Mettre en pause", play: "Lancer le diaporama" },
 };
 
 const ar: HomeRedesignCopy = {
@@ -220,6 +235,12 @@ const ar: HomeRedesignCopy = {
   faqEyebrow: "أسئلة شائعة",
   ctaWhatsApp: "تواصل عبر واتساب",
   photoSoon: "الصور قريباً",
+  slides: [
+    { eyebrow: "الطقس الكامل", title: "كل ما يحتاجه حمّام مغربي أصيل", text: "الصابون البلدي والكيس وطين الغاسول وماء الورد وزيت الأركان: المنتجات التي يستعملها المغاربة فعلاً، بالترتيب الصحيح.", cta: "اكتشف الفوائد" },
+    { eyebrow: "البيع بالجملة", title: "عبوات كبيرة وجاهزة للبيع في طلب واحد", text: "أوعية مهنية لغرف العلاج ومنتجات جاهزة للمتاجر، تُشحن معاً من المغرب.", cta: "تصفّح الكتالوج" },
+    { eyebrow: "العلامة الخاصة", title: "علامتك الخاصة لمنتجات الحمّام المغربي", text: "اختر المنتجات والتغليف وأرسل شعارك، ونحن نعبّئ ونضع الملصق ونشحن تشكيلتك.", cta: "اكتشف العلامة الخاصة" },
+  ],
+  sliderLabels: { prev: "الشريحة السابقة", next: "الشريحة التالية", goTo: "انتقل إلى الشريحة", pause: "إيقاف العرض", play: "تشغيل العرض" },
 };
 
 const COPY: Record<Locale, HomeRedesignCopy> = { en, fr, ar };

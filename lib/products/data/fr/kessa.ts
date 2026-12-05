@@ -1,4 +1,4 @@
-import type { ProductDetail } from "../../types";
+﻿import type { ProductDetail } from "../../types";
 
 export const kessaFr: ProductDetail = {
   slug: "kessa-exfoliating-gloves",
@@ -18,7 +18,7 @@ export const kessaFr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/benefits/kessa.webp",
+      src: "/images/products/kessa-gloves.webp",
       alt: "Gant kessa exfoliant noir sur marbre dans un hammam traditionnel marocain",
     },
     {

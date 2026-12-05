@@ -19,6 +19,7 @@ import {
 } from "@/lib/parse";
 import { getCatalogCards } from "@/lib/products/catalog-cards";
 import { CatalogProductCard } from "@/components/sections/CatalogProductCard";
+import { HeroSlider } from "@/components/sections/HeroSlider";
 import { MoroccanPattern } from "@/components/layout/MoroccanPattern";
 import { getSiteConfig } from "@/lib/site-config";
 import { whatsappUrl } from "@/lib/whatsapp-url";
@@ -90,7 +91,7 @@ const CATEGORY_TILES: {
   { key: "ghassoul", image: "/images/benefits/ghassoul.webp", target: { slug: "ghassoul-clay" } },
   { key: "kessa", image: "/images/benefits/kessa.webp", target: { slug: "kessa-exfoliating-gloves" } },
   { key: "oils", image: "/images/benefits/argan-oil.webp", target: { category: "botanical-oils" } },
-  { key: "rose-water", image: "/images/benefits/rose-water.webp", target: { slug: "rose-water-nila-aker-fassi" } },
+  { key: "rose-water", image: "/images/benefits/rose-water.webp", target: { slug: "rose-water" } },
   { key: "kits", image: "/images/products/product-11.webp", target: { slug: "hammam-kits" } },
   { key: "scrubs", image: null, target: { category: "body-scrubs" } },
   { key: "traditional", image: "/images/benefits/nila.webp", target: { category: "traditional-beauty" } },
@@ -100,8 +101,8 @@ const FEATURED_SLUGS = [
   "moroccan-black-soap",
   "ghassoul-clay",
   "kessa-exfoliating-gloves",
-  "argan-and-prickly-pear-oil",
-  "rose-water-nila-aker-fassi",
+  "argan-oil",
+  "rose-water",
   "hammam-kits",
 ];
 
@@ -187,75 +188,52 @@ export async function HomePage({ locale }: { locale: Locale }) {
   const catalog = productsPath(locale);
   return (
     <div className="bg-[#fbf8f2] text-ink" dir={isRtl ? "rtl" : "ltr"} lang={locale}>
-      {/* 1. HERO */}
-      <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24">
-        <MoroccanPattern className="pointer-events-none absolute -end-16 -top-10 h-[26rem] w-[26rem] text-gold opacity-[0.06]" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
-          <div className="lg:col-span-6">
-            <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/70 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-primary rtl:tracking-normal rtl:text-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-              {t.heroEyebrow}
-            </p>
-            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.08] text-ink [text-wrap:balance] sm:text-5xl lg:text-[3.6rem]">
-              {page.h1}
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/85 sm:text-xl">{intro}</p>
+      {/* 1. HERO SLIDER (3 slides, real product photos, auto-advance every 5 s) */}
+      <HeroSlider
+        rtl={isRtl}
+        labels={t.sliderLabels}
+        slides={[
+          {
+            image: "/images/products/product-09.webp",
+            alt: "Authentic Moroccan hammam products: argan oil, black soap, ghassoul powder, nila and tbrima",
+            eyebrow: t.heroEyebrow,
+            title: page.h1,
+            text: intro,
+            primary: { href: catalog, label: t.exploreProducts },
+            secondary: { href: contact, label: t.requestQuote },
+          },
+          {
+            image: "/images/products/product-15.webp",
+            alt: "Bulk Moroccan hammam wholesale supply: rose water, prickly pear seed oil, argan oil, ghassoul paste and black soap",
+            ...t.slides[1],
+            primary: { href: catalog, label: t.slides[1].cta },
+            secondary: { href: contact, label: t.requestQuote },
+          },
+          {
+            image: "/images/products/product-22.webp",
+            alt: "Private label Moroccan skincare production run with jars and dropper bottles",
+            ...t.slides[2],
+            primary: { href: localePagePath(locale, "private-label"), label: t.slides[2].cta },
+            secondary: { href: contact, label: t.requestQuote },
+          },
+        ]}
+      />
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href={catalog}
-                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-primary px-7 py-4 text-base font-bold text-cream shadow-lg shadow-primary/20 transition hover:bg-[#2f3a22]"
-              >
-                {t.exploreProducts}
-                <Arrow />
-              </Link>
-              <Link
-                href={contact}
-                className="inline-flex min-h-13 items-center justify-center rounded-xl border border-[#cdbf9f] bg-white px-7 py-4 text-base font-bold text-ink transition hover:border-primary hover:text-primary"
-              >
-                {t.requestQuote}
-              </Link>
-            </div>
-
-            {trust.length > 0 ? (
-              <ul className="mt-9 grid max-w-xl grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
-                {trust.map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-[15px] font-medium text-ink/80">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-
-          <div className="relative lg:col-span-6">
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[28px] bg-[#f1e8d8] shadow-[0_40px_80px_-40px_rgba(62,74,46,0.55)] ring-1 ring-gold/25">
-              <Image
-                src="/images/hero.webp"
-                alt="Moroccan hammam products on marble: black soap, ghassoul clay, argan oil and spa setting"
-                fill
-                priority
-                sizes="(max-width:1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-6 start-6 hidden w-56 overflow-hidden rounded-2xl border-4 border-[#fbf8f2] bg-[#f1e8d8] shadow-xl sm:block lg:-start-8">
-              <div className="relative aspect-[4/3]">
-                <Image
-                  src="/images/products/product-11.webp"
-                  alt="Beldi soap, ghassoul mask, tebrima and nila mask in retail jars"
-                  fill
-                  sizes="224px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
+      {/* Trust strip (from home.md "Trust bar") */}
+      {trust.length > 0 ? (
+        <div className="border-b border-[#ece3d2] bg-white">
+          <ul className="mx-auto grid max-w-7xl grid-cols-1 gap-x-8 gap-y-3 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+            {trust.map((item) => (
+              <li key={item} className="flex items-center gap-3 text-[15px] font-semibold text-ink">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-cream">
+                  <Check className="h-4 w-4" aria-hidden />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
+      ) : null}
 
       {/* 2. CATEGORIES */}
       <section className="py-20 sm:py-24" aria-labelledby="home-categories">

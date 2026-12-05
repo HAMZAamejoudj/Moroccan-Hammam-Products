@@ -1,4 +1,4 @@
-import type { ProductDetail } from "../../types";
+﻿import type { ProductDetail } from "../../types";
 
 export const hammamKitsAr: ProductDetail = {
   slug: "hammam-kits",
@@ -94,6 +94,6 @@ export const hammamKitsAr: ProductDetail = {
       answer: "نعم، نقوم دورياً بطباعة العلب وكروت الاستخدام باللغات العربية، الإنجليزية، الفرنسية، الألمانية، الإسبانية والهولندية.",
     },
   ],
-  relatedSlugs: ["moroccan-black-soap", "kessa-exfoliating-gloves", "argan-and-prickly-pear-oil"],
+  relatedSlugs: ["moroccan-black-soap", "kessa-exfoliating-gloves", "argan-oil"],
 };
 

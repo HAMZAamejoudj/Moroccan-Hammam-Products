@@ -1,4 +1,4 @@
----
+﻿---
 slug: "cyperus-rotundus-oil-evidence"
 seo_title: "Huile de souad (Cyperus rotundus) : identité botanique et preuves"
 meta_description: "Ce qu'est l'huile de Cyperus rotundus, pourquoi les produits vendus sous ce nom diffèrent, ce que montrent vraiment les études sur la repousse des poils, et comment l'étiqueter."
@@ -63,4 +63,4 @@ Sur les marchés marocain et du Golfe, oui. Vérifiez le nom botanique sur la fi
 Pas immédiatement : une peau fraîchement épilée s'irrite plus facilement, surtout avec une huile essentielle.
 
 **Peut-on l'associer à d'autres huiles marocaines ?**
-Oui, elle est souvent mélangée à des huiles support. Voir l'[huile d'argan et de figue de Barbarie](/products/argan-and-prickly-pear-oil), et notre [guide des documents fournisseurs](/blog/moroccan-cosmetic-supplier-documents).
+Oui, elle est souvent mélangée à des huiles support. Voir l'[huile d'argan et de figue de Barbarie](/products/argan-oil), et notre [guide des documents fournisseurs](/blog/moroccan-cosmetic-supplier-documents).

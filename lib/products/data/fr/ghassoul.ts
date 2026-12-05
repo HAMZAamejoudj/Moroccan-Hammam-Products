@@ -1,4 +1,4 @@
-import type { ProductDetail } from "../../types";
+﻿import type { ProductDetail } from "../../types";
 
 export const ghassoulFr: ProductDetail = {
   slug: "ghassoul-clay",
@@ -18,7 +18,7 @@ export const ghassoulFr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/benefits/ghassoul.webp",
+      src: "/images/products/ghassoul-clay.webp",
       alt: "Poudre d'argile ghassoul dans un bol en laiton avec morceaux d'argile brute de l'Atlas et branches d'olivier",
     },
     {
@@ -95,6 +95,6 @@ export const ghassoulFr: ProductDetail = {
       answer: "Sous forme de poudre sèche stockée au sec, le ghassoul se conserve indéfiniment (plus de 3 ans) sans perdre ses propriétés.",
     },
   ],
-  relatedSlugs: ["moroccan-black-soap", "rose-water-nila-aker-fassi", "hammam-kits"],
+  relatedSlugs: ["moroccan-black-soap", "rose-water", "hammam-kits"],
 };
 

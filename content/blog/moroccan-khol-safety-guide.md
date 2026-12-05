@@ -1,4 +1,4 @@
----
+﻿---
 slug: "moroccan-khol-safety-guide"
 seo_title: "Moroccan Khol (Kohl): Composition, Lead Risk and Rules for Buyers"
 meta_description: "What traditional Moroccan khol is made of, why lead is the main concern, how the US and EU regulate eye colorants, and what a buyer should check before stocking it."
@@ -55,7 +55,7 @@ The UK follows rules close to the EU's. Gulf countries and Morocco have their ow
 
 ## How we handle khol
 
-We list [Moroccan khol](/products/moroccan-khol) in our catalog because buyers ask for it, but we treat it differently from our other products. We do not describe it as lead-free or eye-safe unless the batch laboratory results support that, we share those results before any order, and we decline orders for markets where the documents do not meet the rules. For other traditional beauty products, see [henna powder](/products/moroccan-henna-powder) and [rose water, nila and aker fassi](/products/rose-water-nila-aker-fassi).
+We list [Moroccan khol](/products/moroccan-khol) in our catalog because buyers ask for it, but we treat it differently from our other products. We do not describe it as lead-free or eye-safe unless the batch laboratory results support that, we share those results before any order, and we decline orders for markets where the documents do not meet the rules. For other traditional beauty products, see [henna powder](/products/moroccan-henna-powder) and [rose water, nila and aker fassi](/products/rose-water).
 
 ## FAQ
 

@@ -1,4 +1,4 @@
-import type { ProductDetail } from "../../types";
+﻿import type { ProductDetail } from "../../types";
 
 export const ghassoulEn: ProductDetail = {
   slug: "ghassoul-clay",
@@ -18,7 +18,7 @@ export const ghassoulEn: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/benefits/ghassoul.webp",
+      src: "/images/products/ghassoul-clay.webp",
       alt: "Ghassoul clay powder in a brass bowl with raw clay chunks and olive branches",
     },
     {
@@ -95,6 +95,6 @@ export const ghassoulEn: ProductDetail = {
       answer: "In dry powder form stored in a moisture-free area, ghassoul clay has an indefinite shelf life of 3+ years.",
     },
   ],
-  relatedSlugs: ["moroccan-black-soap", "rose-water-nila-aker-fassi", "hammam-kits"],
+  relatedSlugs: ["moroccan-black-soap", "rose-water", "hammam-kits"],
 };
 

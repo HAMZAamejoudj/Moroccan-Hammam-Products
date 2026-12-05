@@ -23,10 +23,10 @@ export const BENEFIT_PRODUCT_META: Record<
   "black-soap": { image: "/images/benefits/black-soap.webp", slug: "moroccan-black-soap", benefitSlug: "moroccan-black-soap", step: 2, storageIndex: 0 },
   kessa: { image: "/images/benefits/kessa.webp", slug: "kessa-exfoliating-gloves", benefitSlug: "kessa-glove", step: 3, storageIndex: 5 },
   ghassoul: { image: "/images/benefits/ghassoul.webp", slug: "ghassoul-clay", benefitSlug: "ghassoul-clay", step: 4, storageIndex: 1 },
-  "argan-oil": { image: "/images/benefits/argan-oil.webp", slug: "argan-and-prickly-pear-oil", benefitSlug: "argan-oil", step: 6, storageIndex: 2 },
-  "rose-water": { image: "/images/benefits/rose-water.webp", slug: "rose-water-nila-aker-fassi", benefitSlug: "rose-water", step: 6, storageIndex: 3 },
-  nila: { image: "/images/benefits/nila.webp", slug: "rose-water-nila-aker-fassi", benefitSlug: "nila-powder", storageIndex: 4 },
-  "aker-fassi": { image: "/images/benefits/aker-fassi.webp", slug: "rose-water-nila-aker-fassi", benefitSlug: "aker-fassi", storageIndex: 4 },
+  "argan-oil": { image: "/images/benefits/argan-oil.webp", slug: "argan-oil", benefitSlug: "argan-oil", step: 6, storageIndex: 2 },
+  "rose-water": { image: "/images/benefits/rose-water.webp", slug: "rose-water", benefitSlug: "rose-water", step: 6, storageIndex: 3 },
+  nila: { image: "/images/benefits/nila.webp", slug: "nila-powder", benefitSlug: "nila-powder", storageIndex: 4 },
+  "aker-fassi": { image: "/images/benefits/aker-fassi.webp", slug: "aker-fassi", benefitSlug: "aker-fassi", storageIndex: 4 },
 };
 
 export const BENEFIT_SLUGS = Object.values(BENEFIT_PRODUCT_META).map((m) => m.benefitSlug);
