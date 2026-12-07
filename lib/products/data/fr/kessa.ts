@@ -18,7 +18,7 @@ export const kessaFr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/products/kessa-gloves.webp",
+      src: "/images/products/kessa-gloves-v2.webp",
       alt: "Gant kessa exfoliant noir sur marbre dans un hammam traditionnel marocain",
     },
     {

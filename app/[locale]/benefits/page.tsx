@@ -44,7 +44,7 @@ export default async function Page({ params }: Props) {
     inLanguage: locale,
     isPartOf: { "@type": "WebSite", name: "Moroccan Hammam Products", url: `${SITE_ORIGIN}/` },
     publisher: { "@type": "Organization", name: "Moroccan Hammam Products", url: `${SITE_ORIGIN}/` },
-    primaryImageOfPage: absoluteUrl("/images/blog/moroccan-hammam-treatment-steps-spa.webp"),
+    primaryImageOfPage: absoluteUrl("/images/products/hammam-kits.webp"),
     about: c.products.items.map((p) => ({ "@type": "Thing", name: p.name, description: p.definition })),
   };
 

@@ -18,7 +18,7 @@ export const kessaAr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/products/kessa-gloves.webp",
+      src: "/images/products/kessa-gloves-v2.webp",
       alt: "كيس حمام مغربي أسود أصيل على الرخام في أجواء حمام مغربي تقليدي",
     },
     {

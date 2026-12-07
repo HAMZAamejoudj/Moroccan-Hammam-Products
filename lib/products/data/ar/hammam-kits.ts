@@ -18,8 +18,8 @@ export const hammamKitsAr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/blog/private-label-hammam-kit.webp",
-      alt: "طقم هدايا الحمام المغربي الفاخر على صينية رخامية في رياض تقليدي",
+      src: "/images/products/hammam-kits.webp",
+      alt: "أطقم وهدايا الحمام المغربي",
     },
     {
       src: "/images/products/product-11.webp",

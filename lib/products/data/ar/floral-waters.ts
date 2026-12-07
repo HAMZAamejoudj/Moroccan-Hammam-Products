@@ -86,7 +86,7 @@ export const orangeBlossomWaterAr: ProductDetail = {
   images: [
     {
       src: "/images/products/orange-blossom-water.webp",
-      alt: "صورة منتج ماء زهر البرتقال المغربي قريباً",
+      alt: "ماء زهر البرتقال المغربي",
     },
   ],
   specs: [
@@ -142,8 +142,8 @@ export const nilaPowderAr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/benefits/nila.webp",
-      alt: "مسحوق النيلة الصحراوية المغربية الزرقاء في إناء حمام معدني أصيل",
+      src: "/images/products/nila-powder.webp",
+      alt: "مسحوق النيلة الزرقاء المغربية",
     },
     {
       src: "/images/products/product-17.webp",
@@ -211,8 +211,8 @@ export const akerFassiAr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/benefits/aker-fassi.webp",
-      alt: "مسحوق العكر الفاسي الطبيعي المصنوع من شقائق النعمان مع بتلات الورد",
+      src: "/images/products/aker-fassi.webp",
+      alt: "العكر الفاسي المغربي الحر",
     },
     {
       src: "/images/products/product-10.webp",

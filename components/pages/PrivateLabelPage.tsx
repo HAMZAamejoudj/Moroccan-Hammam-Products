@@ -80,7 +80,7 @@ export async function PrivateLabelPage({ locale }: { locale: Locale }) {
   const mistakeBullets = parseBoldBulletList(mistakes?.body ?? "");
 
   return (
-    <div className="bg-white" dir={localeDirection(locale)} lang={locale}>
+    <div className="bg-transparent" dir={localeDirection(locale)} lang={locale}>
       <div className="mx-auto max-w-6xl px-4 pb-10 pt-28">
         <Breadcrumbs
           items={[
@@ -119,7 +119,7 @@ export async function PrivateLabelPage({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <section className="bg-white py-14 md:py-20">
+      <section className="bg-transparent py-14 md:py-20">
         <div className="mx-auto max-w-6xl px-4">
           <SectionHeading title={products?.title ?? ""} className="max-w-none" />
           <div className="mt-8 overflow-x-auto">
@@ -140,7 +140,7 @@ export async function PrivateLabelPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="bg-white py-14 md:py-20">
+      <section className="bg-transparent py-14 md:py-20">
         <div className="mx-auto max-w-6xl px-4">
           <SectionHeading title={why?.title ?? ""} className="max-w-none" />
           <ul className="mt-8 grid gap-5 md:grid-cols-2">
@@ -154,7 +154,7 @@ export async function PrivateLabelPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="bg-white py-14 md:py-20">
+      <section className="bg-transparent py-14 md:py-20">
         <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 md:flex-row md:items-start md:gap-14">
           <SectionHeading title={howItWorks?.title ?? ""} className="md:max-w-xs md:shrink-0" />
           <StepsTimeline
@@ -173,7 +173,7 @@ export async function PrivateLabelPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="bg-white py-14 md:py-20">
+      <section className="bg-transparent py-14 md:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-2">
           <div>
             <SectionHeading title={moq?.title ?? ""} />
@@ -191,7 +191,7 @@ export async function PrivateLabelPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="bg-white py-14 md:py-20">
+      <section className="bg-transparent py-14 md:py-20">
         <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 md:grid-cols-2">
           <div>
             <SectionHeading title={packaging?.title ?? ""} />
@@ -212,7 +212,7 @@ export async function PrivateLabelPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="bg-white py-14 md:py-20">
+      <section className="bg-transparent py-14 md:py-20">
         <div className="mx-auto max-w-6xl px-4">
           <SectionHeading title={labels?.title ?? ""} className="max-w-none" />
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink/90 md:text-base">
@@ -221,7 +221,7 @@ export async function PrivateLabelPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="bg-white py-14 md:py-20">
+      <section className="bg-transparent py-14 md:py-20">
         <div className="mx-auto max-w-6xl px-4">
           <SectionHeading title={mistakes?.title ?? ""} className="max-w-none" />
           <ul className="mt-8 grid gap-5 md:grid-cols-2">

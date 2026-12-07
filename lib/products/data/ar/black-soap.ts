@@ -18,8 +18,8 @@ export const blackSoapAr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/benefits/black-soap.webp",
-      alt: "صابون بلدي مغربي تقليدي في إناء نحاسي منقوش مع حبات الزيتون الطازجة",
+      src: "/images/products/moroccan-black-soap.webp",
+      alt: "الصابون الأسود المغربي البلدي",
     },
     {
       src: "/images/products/product-01.webp",

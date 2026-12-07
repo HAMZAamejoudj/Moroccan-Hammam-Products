@@ -15,7 +15,7 @@ export function ProductGallery({
   const activeImage = images[0];
 
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-gold/20 bg-stone-100 shadow-md">
+    <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-gold/20 bg-stone-100 shadow-md">
       {activeImage ? (
         <Image
           src={activeImage.src}

@@ -18,8 +18,8 @@ export const blackSoapEn: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/benefits/black-soap.webp",
-      alt: "Moroccan black soap (savon beldi) in a traditional engraved brass bowl with fresh olives",
+      src: "/images/products/moroccan-black-soap.webp",
+      alt: "Moroccan Black Soap olive beldi paste",
     },
     {
       src: "/images/products/product-01.webp",

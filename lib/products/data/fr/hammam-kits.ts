@@ -18,8 +18,8 @@ export const hammamKitsFr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/blog/private-label-hammam-kit.webp",
-      alt: "Coffret cadeau et kit rituel de hammam marocain sur plateau de marbre dans un riad traditionnel",
+      src: "/images/products/hammam-kits.webp",
+      alt: "Kits et Coffrets Hammam Marocain",
     },
     {
       src: "/images/products/product-11.webp",

@@ -18,7 +18,7 @@ export const kessaEn: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/products/kessa-gloves.webp",
+      src: "/images/products/kessa-gloves-v2.webp",
       alt: "Black kessa exfoliating glove on marble in Moroccan hammam setting",
     },
     {

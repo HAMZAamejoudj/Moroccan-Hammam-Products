@@ -33,7 +33,8 @@
 }
 
 body {
-  background: #ffffff;
+  background: linear-gradient(135deg, #f4f7f5 0%, #ffffff 50%, #ecf1ee 100%);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-brand), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -41,7 +42,7 @@ body {
 }
 
 main {
-  background: #ffffff;
+  background: transparent;
 }
 
 /* Base headings live in the base layer so Tailwind utilities (text-cream,
@@ -156,4 +157,15 @@ html[dir="rtl"] body {
 /* Thicker icons site-wide (lucide-react adds the "lucide" class). */
 svg.lucide {
   stroke-width: 2.4;
+}
+
+@keyframes ritualDashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.ritual-dash-line {
+  stroke-dasharray: 6 6;
+  animation: ritualDashFlow 1.2s linear infinite;
 }

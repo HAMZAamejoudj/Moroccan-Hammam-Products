@@ -51,7 +51,7 @@ export function ProductDetailPage({
     : [];
 
   return (
-    <div className="bg-[#fbf8f2] pb-16 pt-24 md:pt-28" dir={dir} lang={locale}>
+    <div className="bg-white/65 backdrop-blur-xl pb-16 pt-24 md:pt-28" dir={dir} lang={locale}>
       {/* Breadcrumbs & Header bar */}
       <div className="mx-auto max-w-7xl px-4 pb-6">
         <Breadcrumbs
@@ -466,36 +466,6 @@ export function ProductDetailPage({
           </div>
         </section>
       ) : null}
-
-      {/* Bottom Conversion Band */}
-      <section className="relative overflow-hidden bg-primary py-16 text-cream md:py-20">
-        <MoroccanPattern className="pointer-events-none absolute right-4 top-4 h-32 w-32 text-gold opacity-15" />
-        <div className="relative mx-auto max-w-3xl px-4 text-center">
-          <h2 className="font-serif text-3xl font-normal md:text-4xl text-cream">
-            {ui.readyToOrderTitle}
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-cream/90">
-            {ui.readyToOrderBody}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Button
-              href={contactLink}
-              variant="secondary"
-              className="!border-cream !bg-cream !text-primary hover:!bg-white"
-            >
-              {ui.requestQuote}
-            </Button>
-            <Button
-              href={waLink}
-              external
-              variant="primary"
-              className="!border-cream !bg-accent !text-cream hover:!bg-accent/90"
-            >
-              {ui.chatWhatsApp}
-            </Button>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

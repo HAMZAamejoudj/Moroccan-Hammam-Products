@@ -82,7 +82,7 @@ export function BenefitDetailPage({
   const usedRefs = (item.refs ?? []).map((n) => ({ n, ...BENEFITS_REFERENCES[n - 1] })).filter((r) => r.url);
 
   return (
-    <div className="bg-[#fbf8f2] text-ink" dir={dir} lang={locale}>
+    <div className="bg-transparent text-ink" dir={dir} lang={locale}>
       {/* Hero */}
       <header className="relative overflow-hidden pt-28 pb-12 sm:pt-32">
         <MoroccanPattern className="pointer-events-none absolute -end-16 -top-6 h-[20rem] w-[20rem] text-gold opacity-[0.06]" />
@@ -114,11 +114,11 @@ export function BenefitDetailPage({
               <p className="mt-6 border-s-4 border-gold ps-5 text-xl font-medium leading-relaxed text-ink">{item.definition}</p>
 
               <dl className="mt-7 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl bg-[#f3ecdf] p-4">
+                <div className="rounded-xl bg-transparent p-4">
                   <dt className="text-xs font-bold uppercase tracking-wider text-accent rtl:text-sm rtl:tracking-normal">{L.role}</dt>
                   <dd className="mt-1 font-semibold text-ink">{item.role}</dd>
                 </div>
-                <div className="rounded-xl bg-[#f3ecdf] p-4">
+                <div className="rounded-xl bg-transparent p-4">
                   <dt className="text-xs font-bold uppercase tracking-wider text-accent rtl:text-sm rtl:tracking-normal">{L.whoFor}</dt>
                   <dd className="mt-1 font-semibold text-ink">{item.whoFor}</dd>
                 </div>

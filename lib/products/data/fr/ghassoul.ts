@@ -18,8 +18,8 @@ export const ghassoulFr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/products/ghassoul-clay.webp",
-      alt: "Poudre d'argile ghassoul dans un bol en laiton avec morceaux d'argile brute de l'Atlas et branches d'olivier",
+      src: "/images/products/ghassoul-clay-v2.webp",
+      alt: "Argile Ghassoul du Maroc",
     },
     {
       src: "/images/blog/ghassoul-clay-guide.webp",

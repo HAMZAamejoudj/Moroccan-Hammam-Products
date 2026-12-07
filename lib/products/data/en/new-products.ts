@@ -26,7 +26,7 @@ export const pricklyPearScrubEn: ProductDetail = {
     "We do not publish a formula we have not documented. If you need a scrub built around a specific claim, ask us and we will tell you plainly what the current formula supports.",
   ],
   images: [
-    { src: "/images/products/prickly-pear-scrub.webp", alt: "Product photo of the prickly pear body scrub coming soon" },
+    { src: "/images/products/prickly-pear-scrub-v2.webp", alt: "Moroccan Prickly Pear Body Scrub" },
   ],
   specs: [
     { label: "Product type", value: "Rinse-off exfoliating body scrub" },
@@ -98,7 +98,7 @@ export const coffeeBodyScrubEn: ProductDetail = {
     "Coffee is not a Moroccan crop: the coffee in this scrub is imported, then blended and packed for our clients. The exfoliating base, any oils and fragrance are listed on the specification sheet that we send with your quote.",
     "Claims about cellulite or fat reduction are common for coffee scrubs. They are not supported for a rinse-off scrub, and we do not make them. What a coffee scrub does reliably is exfoliate and leave the skin feeling smoother.",
   ],
-  images: [{ src: "/images/products/coffee-body-scrub.webp", alt: "Product photo of the coffee body scrub coming soon" }],
+  images: [{ src: "/images/products/coffee-body-scrub-v2.webp", alt: "Moroccan Coffee Body Scrub" }],
   origin: "Blended and packed in Morocco; coffee origin on request",
   specs: [
     { label: "Product type", value: "Rinse-off exfoliating body scrub" },
@@ -169,7 +169,7 @@ export const cyperusRotundusOilEn: ProductDetail = {
     "Products sold as \"cyperus oil\" are not all the same. Some are an essential oil distilled from the tubers, others are a vegetable oil in which the tubers have been macerated. The botanical name, the plant part, the extraction method and the carrier oil (if any) are stated on our specification sheet, and that is what we supply.",
     "On hair growth, the evidence is weak. Most of the clinical data comes from a small number of studies by the same research group, and independent cosmetic scientists have raised concerns about them. We do not claim that this oil removes hair or permanently reduces hair growth, and we advise brands not to make that claim on their labels either.",
   ],
-  images: [{ src: "/images/products/cyperus-rotundus-oil.webp", alt: "Product photo of Cyperus rotundus oil coming soon" }],
+  images: [{ src: "/images/products/cyperus-rotundus-oil.webp", alt: "Cyperus Rotundus Oil (Natural Saad Oil)" }],
   origin: "To be confirmed on the specification sheet",
   documents: "Specification sheet on request",
   specs: [
@@ -243,7 +243,7 @@ export const moroccanHennaPowderEn: ProductDetail = {
     "Pure henna is green to khaki powder that smells of hay. It contains no added dyes. Products sold as \"black henna\" are a different thing: they often contain para-phenylenediamine (PPD), which can cause severe skin reactions. We do not sell black henna.",
     "Rules depend on the market. In the United States, henna is approved as a hair dye only, not for application on skin. In the EU, henna is regulated as a hair-dye ingredient. Tell us your destination market and intended use, and we will confirm what we can supply and how it should be labelled.",
   ],
-  images: [{ src: "/images/products/moroccan-henna.webp", alt: "Product photo of Moroccan henna powder coming soon" }],
+  images: [{ src: "/images/products/moroccan-henna.webp", alt: "Moroccan Henna Powder" }],
   origin: "Morocco (confirmed per lot)",
   specs: [
     { label: "Botanical name", value: "Lawsonia inermis (leaf powder)" },
@@ -316,7 +316,7 @@ export const moroccanKholEn: ProductDetail = {
     "Traditional khol is a serious safety question. Many khol products sold worldwide have been found to contain high levels of lead, and lead exposure is particularly dangerous for children and pregnant women. The US Food and Drug Administration does not permit traditional kohl as a color additive, and in the EU every colorant used near the eyes must be on the approved list in the Cosmetics Regulation.",
     "For that reason we do not describe our khol as lead-free or eye-safe on this page. Before any order, we share the full ingredient list and the laboratory heavy-metal results for the batch. If those documents do not meet the rules of your market, we will tell you, and we will not ship it.",
   ],
-  images: [{ src: "/images/products/moroccan-khol.webp", alt: "Product photo of Moroccan khol coming soon" }],
+  images: [{ src: "/images/products/moroccan-khol.webp", alt: "Moroccan Khol traditional wooden applicator and powder" }],
   documents: "Ingredient list and lab results required before supply",
   specs: [
     { label: "Product type", value: "Eye cosmetic (traditional khol)" },
@@ -387,7 +387,7 @@ export const moroccanFootCreamEn: ProductDetail = {
     "The full ingredient list, including any Moroccan ingredients such as argan oil, is confirmed on the specification sheet that we send with your quote. We do not list ingredients on this page until they are confirmed in writing.",
     "We describe this product as a moisturising cosmetic. It is not intended to treat cracked heels caused by medical conditions, fungal infections or diabetic foot problems.",
   ],
-  images: [{ src: "/images/products/moroccan-foot-cream.webp", alt: "Product photo of the Moroccan foot cream coming soon" }],
+  images: [{ src: "/images/products/moroccan-foot-cream-v2.webp", alt: "Moroccan Foot Cream" }],
   specs: [
     { label: "Product type", value: "Leave-on foot cream" },
     { label: "Key ingredients", value: ON_REQUEST },
@@ -450,7 +450,7 @@ export const moroccanLipBalmEn: ProductDetail = {
     "The formula, available variants (such as argan or tinted versions) and packaging (tubes, sticks or tins) are confirmed on the specification sheet that we send with your quote. Ingredients such as beeswax mean that not every lip balm is vegan; we state this clearly per variant.",
     "Coloured lip products made with traditional aker fassi are a separate category with their own rules on colorants. Ask us if you are looking for a tinted product.",
   ],
-  images: [{ src: "/images/products/moroccan-lip-balm.webp", alt: "Product photo of the Moroccan lip balm coming soon" }],
+  images: [{ src: "/images/products/moroccan-lip-balm-v2.webp", alt: "Moroccan Lip Balm" }],
   specs: [
     { label: "Product type", value: "Lip balm" },
     { label: "Variants", value: ON_REQUEST },
@@ -512,7 +512,7 @@ export const hjarLobanEn: ProductDetail = {
     "Frankincense trees do not grow in Morocco. The resin is imported, mostly from the Horn of Africa and the Arabian Peninsula, then sorted and packed. The botanical species and country of origin of each lot are confirmed on request.",
     "Because the name \"loban\" is also used for other resins in some regions, we confirm the exact product identity with every quote. This product is sold for fumigation and incense. It is not a skincare product, and we do not sell it for eating, chewing or applying to skin.",
   ],
-  images: [{ src: "/images/products/hjar-loban.webp", alt: "Product photo of hjar loban frankincense resin coming soon" }],
+  images: [{ src: "/images/products/hjar-loban-v2.webp", alt: "Hjar Loban frankincense resin" }],
   origin: "Imported resin; origin per lot on request",
   documents: "Origin and species per lot on request",
   specs: [

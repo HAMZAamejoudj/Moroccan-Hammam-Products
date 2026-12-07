@@ -18,8 +18,8 @@ export const hammamKitsEn: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/blog/private-label-hammam-kit.webp",
-      alt: "Moroccan hammam gift set and ritual kit on marble spa tray in traditional riad",
+      src: "/images/products/hammam-kits.webp",
+      alt: "Moroccan Hammam Kits and Gift Sets wholesale collection",
     },
     {
       src: "/images/products/product-11.webp",

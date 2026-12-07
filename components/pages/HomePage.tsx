@@ -26,12 +26,12 @@ import { whatsappUrl } from "@/lib/whatsapp-url";
 import { cn } from "@/lib/cn";
 import {
   ArrowRight,
+  Award,
   Boxes,
   Check,
   ChevronDown,
   FileCheck2,
   MessageCircle,
-  Sparkles,
   Tag,
   Truck,
 } from "lucide-react";
@@ -87,14 +87,14 @@ const CATEGORY_TILES: {
   image: string | null;
   target: { slug: string } | { category: string };
 }[] = [
-  { key: "black-soap", image: "/images/benefits/black-soap.webp", target: { slug: "moroccan-black-soap" } },
-  { key: "ghassoul", image: "/images/benefits/ghassoul.webp", target: { slug: "ghassoul-clay" } },
-  { key: "kessa", image: "/images/benefits/kessa.webp", target: { slug: "kessa-exfoliating-gloves" } },
-  { key: "oils", image: "/images/benefits/argan-oil.webp", target: { category: "botanical-oils" } },
-  { key: "rose-water", image: "/images/benefits/rose-water.webp", target: { slug: "rose-water" } },
-  { key: "kits", image: "/images/products/product-11.webp", target: { slug: "hammam-kits" } },
-  { key: "scrubs", image: null, target: { category: "body-scrubs" } },
-  { key: "traditional", image: "/images/benefits/nila.webp", target: { category: "traditional-beauty" } },
+  { key: "black-soap", image: "/images/products/moroccan-black-soap.webp", target: { slug: "moroccan-black-soap" } },
+  { key: "ghassoul", image: "/images/products/ghassoul-clay-v2.webp", target: { slug: "ghassoul-clay" } },
+  { key: "kessa", image: "/images/products/kessa-gloves-v2.webp", target: { slug: "kessa-exfoliating-gloves" } },
+  { key: "oils", image: "/images/products/argan-oil-bulk.webp", target: { category: "botanical-oils" } },
+  { key: "rose-water", image: "/images/products/rose-water.webp", target: { slug: "rose-water" } },
+  { key: "kits", image: "/images/products/hammam-kits.webp", target: { slug: "hammam-kits" } },
+  { key: "scrubs", image: "/images/products/coffee-body-scrub-v2.webp", target: { category: "body-scrubs" } },
+  { key: "traditional", image: "/images/products/nila-powder.webp", target: { category: "traditional-beauty" } },
 ];
 
 const FEATURED_SLUGS = [
@@ -107,19 +107,19 @@ const FEATURED_SLUGS = [
 ];
 
 const APPLICATION_IMAGES = [
-  "/images/blog/moroccan-hammam-treatment-steps-spa.webp",
-  "/images/blog/kessa-glove-guide.webp",
-  "/images/blog/ghassoul-clay-guide.webp",
+  "/images/products/moroccan-black-soap.webp",
+  "/images/products/kessa-gloves-v2.webp",
+  "/images/products/hammam-kits.webp",
   "/images/products/product-12.webp",
   "/images/private-label/pallet-export.webp",
-  "/images/private-label/labeled-dropper-bottles.webp",
+  "/images/products/product-22.webp",
 ];
 
 function Arrow({ className }: { className?: string }) {
   return <ArrowRight className={cn("h-4 w-4 rtl:rotate-180", className)} aria-hidden />;
 }
 
-const WHY_ICONS = [Sparkles, Boxes, FileCheck2, MessageCircle];
+const WHY_ICONS = [Award, Boxes, FileCheck2, MessageCircle];
 
 function SectionHeader({
   eyebrow,
@@ -187,15 +187,15 @@ export async function HomePage({ locale }: { locale: Locale }) {
   const contact = localePagePath(locale, "contact");
   const catalog = productsPath(locale);
   return (
-    <div className="bg-[#fbf8f2] text-ink" dir={isRtl ? "rtl" : "ltr"} lang={locale}>
+    <div className="bg-transparent text-ink" dir={isRtl ? "rtl" : "ltr"} lang={locale}>
       {/* 1. HERO SLIDER (3 slides, real product photos, auto-advance every 5 s) */}
       <HeroSlider
         rtl={isRtl}
         labels={t.sliderLabels}
         slides={[
           {
-            image: "/images/products/product-09.webp",
-            alt: "Authentic Moroccan hammam products: argan oil, black soap, ghassoul powder, nila and tbrima",
+            image: "/images/products/hammam-kits.webp",
+            alt: "Moroccan Hammam Kits and Gift Sets wholesale collection",
             eyebrow: t.heroEyebrow,
             title: page.h1,
             text: intro,
@@ -203,37 +203,21 @@ export async function HomePage({ locale }: { locale: Locale }) {
             secondary: { href: contact, label: t.requestQuote },
           },
           {
-            image: "/images/products/product-15.webp",
-            alt: "Bulk Moroccan hammam wholesale supply: rose water, prickly pear seed oil, argan oil, ghassoul paste and black soap",
+            image: "/images/products/kessa-gloves-v2.webp",
+            alt: "Authentic Moroccan kessa exfoliating gloves for private label and wholesale",
             ...t.slides[1],
             primary: { href: catalog, label: t.slides[1].cta },
             secondary: { href: contact, label: t.requestQuote },
           },
           {
-            image: "/images/products/product-22.webp",
-            alt: "Private label Moroccan skincare production run with jars and dropper bottles",
+            image: "/images/products/coffee-body-scrub-v2.webp",
+            alt: "Moroccan coffee body scrub jar for spas and retail brands",
             ...t.slides[2],
             primary: { href: localePagePath(locale, "private-label"), label: t.slides[2].cta },
             secondary: { href: contact, label: t.requestQuote },
           },
         ]}
       />
-
-      {/* Trust strip (from home.md "Trust bar") */}
-      {trust.length > 0 ? (
-        <div className="border-b border-[#ece3d2] bg-white">
-          <ul className="mx-auto grid max-w-7xl grid-cols-1 gap-x-8 gap-y-3 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-            {trust.map((item) => (
-              <li key={item} className="flex items-center gap-3 text-[15px] font-semibold text-ink">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-cream">
-                  <Check className="h-4 w-4" aria-hidden />
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
 
       {/* 2. CATEGORIES */}
       <section className="py-20 sm:py-24" aria-labelledby="home-categories">
@@ -244,7 +228,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             title={t.categoriesTitle}
             subtitle={t.categoriesSubtitle}
           />
-          <ul className="mt-14 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+          <ul className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {CATEGORY_TILES.map((tile) => {
               const copy = t.categories[tile.key];
               const href =
@@ -255,7 +239,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                 <li key={tile.key}>
                   <Link
                     href={href}
-                    className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-[#efe5d3] ring-1 ring-gold/20"
+                    className="group relative block aspect-square overflow-hidden rounded-2xl bg-[#efe5d3] ring-1 ring-gold/20"
                   >
                     {tile.image ? (
                       <>
@@ -263,7 +247,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                           src={tile.image}
                           alt={copy.title}
                           fill
-                          sizes="(max-width:1024px) 50vw, 25vw"
+                          sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
                           className="object-cover transition duration-700 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#1c2414]/85 via-[#1c2414]/20 to-transparent" />
@@ -329,17 +313,39 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* 4. WHY CHOOSE US (+ ordering steps from home.md) */}
-      <section className="bg-[#f3ecdf] py-20 sm:py-24" aria-labelledby="home-why">
+      <section className="bg-transparent py-20 sm:py-24" aria-labelledby="home-why">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <SectionHeader id="home-why" align="start" eyebrow={t.whyEyebrow} title={why?.title ?? t.whyEyebrow} />
+            <div className="flex flex-col justify-between lg:col-span-4">
+              <div>
+                <SectionHeader
+                  id="home-why"
+                  align="start"
+                  eyebrow={t.whyEyebrow}
+                  title={why?.title ?? t.whyEyebrow}
+                  subtitle={t.whySubtitle}
+                />
+              </div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href={contact}
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-6 py-2.5 text-sm font-bold text-cream transition hover:bg-[#2f3a22]"
+                >
+                  {t.requestQuote}
+                </Link>
+                <Link
+                  href={`${contact}?type=samples`}
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#cdbf9f] bg-white px-5 py-2.5 text-sm font-bold text-ink transition hover:border-primary hover:text-primary"
+                >
+                  {t.requestSamples}
+                </Link>
+              </div>
             </div>
             <ul className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
               {whyItems.map((item, i) => {
                 const Icon = WHY_ICONS[i % WHY_ICONS.length];
                 return (
-                  <li key={item.title} className="rounded-2xl border border-[#e3d7c1] bg-[#fbf8f2] p-6 sm:p-7">
+                  <li key={item.title} className="rounded-2xl border border-[#e3d7c1] bg-white/65 backdrop-blur-xl p-6 sm:p-7">
                     <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-cream">
                       <Icon className="h-5 w-5" aria-hidden />
                     </span>
@@ -352,7 +358,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
           </div>
 
           {steps.length > 0 ? (
-            <div className="mt-16 rounded-3xl border border-[#e3d7c1] bg-[#fbf8f2] p-6 sm:p-10">
+            <div className="mt-16 rounded-3xl border border-[#e3d7c1] bg-white/65 backdrop-blur-xl p-6 sm:p-10">
               <h3 className="font-display text-2xl font-semibold text-ink">{ordering?.title}</h3>
               <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
                 {steps.map((step, i) => (
@@ -473,17 +479,42 @@ export async function HomePage({ locale }: { locale: Locale }) {
 
       {/* 7. FAQ */}
       {faqs.length > 0 ? (
-        <section className="bg-[#f3ecdf] py-20 sm:py-24" aria-labelledby="home-faq">
+        <section className="bg-transparent py-20 sm:py-24" aria-labelledby="home-faq">
           <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-            <div className="lg:col-span-4">
-              <SectionHeader id="home-faq" align="start" eyebrow={t.faqEyebrow} title={faqSection?.title ?? t.faqEyebrow} />
-              <div className="mt-8 space-y-3 text-[15px]">
-                <Link href={blogPostPath(locale, "moroccan-hammam-treatment-steps-spa")} className="flex items-center gap-2 font-semibold text-primary hover:underline">
-                  <Arrow /> {legacy.blogLinkSteps}
+            <div className="flex flex-col justify-between lg:col-span-4">
+              <div>
+                <SectionHeader
+                  id="home-faq"
+                  align="start"
+                  eyebrow={t.faqEyebrow}
+                  title={faqSection?.title ?? t.faqEyebrow}
+                  subtitle={t.faqSubtitle}
+                />
+                <div className="mt-6 space-y-3 text-[15px]">
+                  <Link href={blogPostPath(locale, "moroccan-hammam-treatment-steps-spa")} className="flex items-center gap-2 font-semibold text-primary hover:underline">
+                    <Arrow /> {legacy.blogLinkSteps}
+                  </Link>
+                  <Link href={blogPostPath(locale, "kessa-glove-guide")} className="flex items-center gap-2 font-semibold text-primary hover:underline">
+                    <Arrow /> {legacy.blogLinkKessa}
+                  </Link>
+                </div>
+              </div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href={contact}
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-6 py-2.5 text-sm font-bold text-cream transition hover:bg-[#2f3a22]"
+                >
+                  {t.requestQuote}
                 </Link>
-                <Link href={blogPostPath(locale, "kessa-glove-guide")} className="flex items-center gap-2 font-semibold text-primary hover:underline">
-                  <Arrow /> {legacy.blogLinkKessa}
-                </Link>
+                <a
+                  href={wa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#cdbf9f] bg-white px-5 py-2.5 text-sm font-bold text-ink transition hover:border-primary hover:text-primary"
+                >
+                  <MessageCircle className="h-4 w-4 text-primary" aria-hidden />
+                  {t.ctaWhatsApp}
+                </a>
               </div>
             </div>
             <div className="space-y-3 lg:col-span-8">
@@ -491,7 +522,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                 <details
                   key={f.question}
                   open={i === 0}
-                  className="group rounded-2xl border border-[#e3d7c1] bg-[#fbf8f2] px-6 py-5 open:bg-white open:shadow-sm"
+                  className="group rounded-2xl border border-[#e3d7c1] bg-white/65 backdrop-blur-xl px-6 py-5 open:bg-white open:shadow-sm"
                 >
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
                     {f.question}

@@ -39,7 +39,7 @@ export function Footer({ config }: { config: FooterConfig }) {
   return (
     <footer
       suppressHydrationWarning
-      className="relative mt-auto border-t border-gold/15 bg-white pt-16 pb-8"
+      className="relative mt-auto border-t border-white/70 bg-white/60 backdrop-blur-xl pt-16 pb-8"
       dir={localeDirection(activeLocale)}
       lang={activeLocale}
     >
@@ -138,28 +138,14 @@ export function Footer({ config }: { config: FooterConfig }) {
         </div>
       </div>
 
-      {/* Bottom Bar: Copyright & Legal */}
+      {/* Bottom Bar: Copyright */}
       <div
         suppressHydrationWarning
-        className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-gold/15 px-4 pt-8 sm:px-6 lg:px-8 text-xs font-semibold text-ink/80 sm:flex-row md:text-sm"
+        className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-center gap-4 border-t border-gold/15 px-4 pt-8 sm:px-6 lg:px-8 text-xs font-semibold text-ink/80 md:text-sm"
       >
         <p suppressHydrationWarning>
           © {year} {config.brand_name}. {ui.rightsReserved}
         </p>
-        <div suppressHydrationWarning className="flex flex-wrap gap-5">
-          <Link
-            className="link-underline font-semibold text-ink transition-colors hover:text-primary"
-            href="/privacy-policy"
-          >
-            Privacy policy
-          </Link>
-          <Link
-            className="link-underline font-semibold text-ink transition-colors hover:text-primary"
-            href="/terms"
-          >
-            Terms and conditions
-          </Link>
-        </div>
       </div>
     </footer>
   );

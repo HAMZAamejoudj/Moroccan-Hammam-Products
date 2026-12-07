@@ -25,7 +25,7 @@ export const pricklyPearScrubFr: ProductDetail = {
     "Le figuier de Barbarie (Opuntia ficus-indica) pousse partout au Maroc, et son huile de pépins est l'un des ingrédients cosmétiques les plus connus du pays. La forme exacte sous laquelle la figue de Barbarie entre dans ce gommage (huile de pépins, extrait ou parfum) et la base exfoliante sont précisées sur la fiche de spécification, envoyée avec la liste INCI complète avant votre commande.",
     "Nous ne publions pas une formule que nous n'avons pas documentée. Si vous cherchez un gommage pour une allégation précise, demandez-nous : nous vous dirons franchement ce que la formule actuelle permet d'affirmer.",
   ],
-  images: [{ src: "/images/products/prickly-pear-scrub.webp", alt: "Photo du gommage à la figue de Barbarie à venir" }],
+  images: [{ src: "/images/products/prickly-pear-scrub-v2.webp", alt: "Gommage Corps Figue de Barbarie Marocain" }],
   origin: "Maroc",
   specs: [
     { label: "Type de produit", value: "Gommage corps à rincer" },
@@ -97,7 +97,7 @@ export const coffeeBodyScrubFr: ProductDetail = {
     "Le café n'est pas cultivé au Maroc : il est importé, puis mélangé et conditionné pour nos clients. La base exfoliante, les huiles et le parfum éventuels figurent sur la fiche de spécification envoyée avec votre devis.",
     "Les promesses « anti-cellulite » sont fréquentes pour ce type de produit. Elles ne sont pas étayées pour un gommage à rincer et nous ne les faisons pas. Ce que fait un gommage au café, c'est exfolier et laisser la peau plus douce.",
   ],
-  images: [{ src: "/images/products/coffee-body-scrub.webp", alt: "Photo du gommage au café à venir" }],
+  images: [{ src: "/images/products/coffee-body-scrub-v2.webp", alt: "Gommage Corps au Café Marocain" }],
   origin: "Mélangé et conditionné au Maroc ; origine du café sur demande",
   specs: [
     { label: "Type de produit", value: "Gommage corps à rincer" },
@@ -167,7 +167,7 @@ export const cyperusRotundusOilFr: ProductDetail = {
     "Les produits vendus sous le nom d'« huile de souad » ne sont pas tous identiques : certains sont une huile essentielle distillée des tubercules, d'autres une huile végétale dans laquelle les tubercules ont macéré. Le nom botanique, la partie de la plante, la méthode d'extraction et l'huile support éventuelle figurent sur notre fiche de spécification, et c'est ce que nous livrons.",
     "Sur la repousse des poils, les preuves sont faibles. L'essentiel des données cliniques vient d'un petit nombre d'études menées par la même équipe, et des scientifiques cosmétiques indépendants les ont mises en doute. Nous n'affirmons pas que cette huile épile ou réduit durablement la pilosité, et nous conseillons aux marques de ne pas le faire non plus.",
   ],
-  images: [{ src: "/images/products/cyperus-rotundus-oil.webp", alt: "Photo de l'huile de Cyperus rotundus à venir" }],
+  images: [{ src: "/images/products/cyperus-rotundus-oil.webp", alt: "Huile de Souchet (Cyperus Rotundus Oil)" }],
   origin: "À confirmer sur la fiche de spécification",
   documents: "Fiche de spécification sur demande",
   specs: [
@@ -241,7 +241,7 @@ export const moroccanHennaPowderFr: ProductDetail = {
     "Le henné pur est une poudre vert kaki à l'odeur de foin, sans colorant ajouté. Le « henné noir » est autre chose : il contient souvent de la paraphénylènediamine (PPD), responsable de réactions cutanées graves. Nous ne vendons pas de henné noir.",
     "Les règles varient selon le marché. Aux États-Unis, le henné n'est autorisé que comme coloration capillaire, pas en application sur la peau. Dans l'UE, il est encadré comme ingrédient de coloration capillaire. Indiquez-nous votre marché et l'usage prévu : nous confirmerons ce que nous pouvons fournir et comment l'étiqueter.",
   ],
-  images: [{ src: "/images/products/moroccan-henna.webp", alt: "Photo de la poudre de henné du Maroc à venir" }],
+  images: [{ src: "/images/products/moroccan-henna.webp", alt: "Poudre de Henné Marocain" }],
   origin: "Maroc (à confirmer par lot)",
   specs: [
     { label: "Nom botanique", value: "Lawsonia inermis (poudre de feuilles)" },
@@ -313,7 +313,7 @@ export const moroccanKholFr: ProductDetail = {
     "Le khôl traditionnel pose une vraie question de sécurité. De nombreux khôls vendus dans le monde contiennent des taux élevés de plomb, particulièrement dangereux pour les enfants et les femmes enceintes. La FDA américaine n'autorise pas le kohl traditionnel comme colorant, et dans l'UE chaque colorant utilisé près des yeux doit figurer sur la liste autorisée du règlement cosmétique.",
     "C'est pourquoi nous ne présentons pas notre khôl comme « sans plomb » ou « sans danger pour les yeux » sur cette page. Avant toute commande, nous transmettons la liste INCI complète et les analyses de métaux lourds du lot. Si ces documents ne respectent pas les règles de votre marché, nous vous le disons, et nous n'expédions pas.",
   ],
-  images: [{ src: "/images/products/moroccan-khol.webp", alt: "Photo du khôl marocain à venir" }],
+  images: [{ src: "/images/products/moroccan-khol.webp", alt: "Khôl Marocain traditionnel avec applicateur en bois" }],
   documents: "Liste INCI et analyses exigées avant livraison",
   specs: [
     { label: "Type de produit", value: "Cosmétique pour les yeux (khôl traditionnel)" },
@@ -384,7 +384,7 @@ export const moroccanFootCreamFr: ProductDetail = {
     "La liste d'ingrédients complète, y compris les éventuels ingrédients marocains comme l'huile d'argan, est confirmée sur la fiche de spécification envoyée avec votre devis. Nous ne listons pas d'ingrédients ici tant qu'ils ne sont pas confirmés par écrit.",
     "Nous présentons ce produit comme un cosmétique hydratant. Il n'est pas destiné à traiter les crevasses d'origine médicale, les mycoses ni les problèmes de pied diabétique.",
   ],
-  images: [{ src: "/images/products/moroccan-foot-cream.webp", alt: "Photo de la crème marocaine pour les pieds à venir" }],
+  images: [{ src: "/images/products/moroccan-foot-cream-v2.webp", alt: "Crème Pieds Marocaine" }],
   origin: "Maroc",
   specs: [
     { label: "Type de produit", value: "Crème pieds sans rinçage" },
@@ -448,7 +448,7 @@ export const moroccanLipBalmFr: ProductDetail = {
     "La formule, les variantes disponibles (argan ou teinté, par exemple) et le conditionnement (tube, stick ou boîte) sont confirmés sur la fiche de spécification envoyée avec votre devis. Certains ingrédients comme la cire d'abeille font que tous les baumes ne sont pas véganes ; nous le précisons pour chaque variante.",
     "Les produits teintés à l'aker fassi traditionnel forment une catégorie à part, avec leurs propres règles sur les colorants. Interrogez-nous si vous cherchez un produit teinté.",
   ],
-  images: [{ src: "/images/products/moroccan-lip-balm.webp", alt: "Photo du baume à lèvres marocain à venir" }],
+  images: [{ src: "/images/products/moroccan-lip-balm-v2.webp", alt: "Baume à Lèvres Marocain" }],
   origin: "Maroc",
   specs: [
     { label: "Type de produit", value: "Baume à lèvres" },
@@ -511,7 +511,7 @@ export const hjarLobanFr: ProductDetail = {
     "Les arbres à encens ne poussent pas au Maroc. La résine est importée, principalement de la Corne de l'Afrique et de la péninsule arabique, puis triée et conditionnée. L'espèce botanique et le pays d'origine de chaque lot sont confirmés sur demande.",
     "Comme le mot « loban » désigne parfois d'autres résines selon les régions, nous confirmons l'identité exacte du produit à chaque devis. Ce produit est vendu pour la fumigation et l'encens. Ce n'est pas un produit de soin, et nous ne le vendons pas pour être mangé, mâché ou appliqué sur la peau.",
   ],
-  images: [{ src: "/images/products/hjar-loban.webp", alt: "Photo du hjar loban, résine d'oliban, à venir" }],
+  images: [{ src: "/images/products/hjar-loban-v2.webp", alt: "Hjar Loban résine d'encens" }],
   origin: "Résine importée ; origine par lot sur demande",
   documents: "Origine et espèce par lot sur demande",
   specs: [

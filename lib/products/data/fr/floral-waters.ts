@@ -86,7 +86,7 @@ export const orangeBlossomWaterFr: ProductDetail = {
   images: [
     {
       src: "/images/products/orange-blossom-water.webp",
-      alt: "Photo produit de l'eau de fleur d'oranger marocaine bientôt disponible",
+      alt: "Eau de Fleur d'Oranger Marocaine",
     },
   ],
   specs: [
@@ -142,8 +142,8 @@ export const nilaPowderFr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/benefits/nila.webp",
-      alt: "Poudre de nila bleue sahraouie traditionnelle dans un bol de hammam en métal ciselé",
+      src: "/images/products/nila-powder.webp",
+      alt: "Poudre de Nila Marocaine authentique du Sahara",
     },
     {
       src: "/images/products/product-17.webp",
@@ -211,8 +211,8 @@ export const akerFassiFr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/benefits/aker-fassi.webp",
-      alt: "Poudre d'aker fassi de coquelicot rouge avec pétales séchés dans un riad",
+      src: "/images/products/aker-fassi.webp",
+      alt: "Aker Fassi Marocain poudre de coquelicot",
     },
     {
       src: "/images/products/product-10.webp",

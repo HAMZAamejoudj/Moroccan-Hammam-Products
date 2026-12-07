@@ -18,8 +18,8 @@ export const ghassoulEn: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/products/ghassoul-clay.webp",
-      alt: "Ghassoul clay powder in a brass bowl with raw clay chunks and olive branches",
+      src: "/images/products/ghassoul-clay-v2.webp",
+      alt: "Moroccan Ghassoul Clay traditional carved clay",
     },
     {
       src: "/images/blog/ghassoul-clay-guide.webp",

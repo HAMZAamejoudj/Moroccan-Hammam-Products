@@ -1,7 +1,6 @@
 "use server";
 
 import { z } from "zod";
-import { Resend } from "resend";
 import { defaultLocale, isLocale, type Locale } from "@/lib/i18n/config";
 import { getContactUi } from "@/lib/i18n/messages";
 
@@ -78,14 +77,10 @@ export async function submitContact(
     data.message || "",
   ].join("\n");
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  const from =
-    process.env.RESEND_FROM_EMAIL ??
-    "Moroccan Hammam Products <onboarding@resend.dev>";
+  const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
 
-  if (!apiKey || !to) {
-    console.error("[contact form] Missing RESEND_API_KEY or CONTACT_TO_EMAIL");
+  if (!accessKey) {
+    console.error("[contact form] Missing WEB3FORMS_ACCESS_KEY");
     return {
       ok: false,
       message: ui.sendError,
@@ -93,20 +88,33 @@ export async function submitContact(
   }
 
   try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from,
-      to: [to],
-      replyTo: data.email,
-      subject: `Quote request from ${data.name} (${data.country})`,
-      text: body,
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: accessKey,
+        subject: `Quote request from ${data.name} (${data.country})`,
+        from_name: "Moroccan Hammam Products website",
+        name: data.name,
+        email: data.email,
+        company: data.company || "",
+        country: data.country,
+        whatsapp: data.whatsapp || "",
+        buyer_type: data.buyerType,
+        need: data.needType,
+        products: data.products.join(", "),
+        quantity: data.quantity || "",
+        locale,
+        message: body,
+      }),
     });
-    if (error) {
-      console.error("[contact form] Resend error:", error);
+    const json = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+    if (!res.ok || !json?.success) {
+      console.error("[contact form] Web3Forms error:", res.status, json?.message);
       return { ok: false, message: ui.sendError };
     }
   } catch (err) {
-    console.error("[contact form] Resend exception:", err);
+    console.error("[contact form] Web3Forms exception:", err);
     return { ok: false, message: ui.sendError };
   }
 

@@ -42,7 +42,7 @@ export function CatalogProductCard({
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e8dfcf] bg-white shadow-[0_1px_2px_rgba(31,29,23,0.04)] transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_18px_40px_-18px_rgba(62,74,46,0.35)]">
       <Link
         href={item.href}
-        className="relative block aspect-[4/3] w-full overflow-hidden bg-[#f4ede1]"
+        className="relative block aspect-square w-full overflow-hidden bg-[#f4ede1]"
         aria-label={item.name}
       >
         {item.image ? (
@@ -53,8 +53,8 @@ export function CatalogProductCard({
             priority={priority}
             sizes={
               size === "lg"
-                ? "(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
-                : "(max-width:480px) 100vw, (max-width:1024px) 50vw, (max-width:1536px) 33vw, 25vw"
+                ? "(max-width:768px) 100vw, (max-width:1024px) 50vw, 33vw"
+                : "(max-width:480px) 100vw, (max-width:1024px) 50vw, 33vw"
             }
             className="object-cover object-center transition duration-700 group-hover:scale-[1.04]"
           />

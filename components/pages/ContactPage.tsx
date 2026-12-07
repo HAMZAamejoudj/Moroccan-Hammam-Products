@@ -27,7 +27,7 @@ export async function ContactPage({ locale }: { locale: Locale }) {
   const officeAddress = config.office_address || ui.officeAddress;
 
   return (
-    <div className="bg-white" dir={localeDirection(locale)} lang={locale}>
+    <div className="bg-transparent" dir={localeDirection(locale)} lang={locale}>
       <div className="mx-auto max-w-6xl px-4 pb-8 pt-28">
         <Breadcrumbs
           items={[

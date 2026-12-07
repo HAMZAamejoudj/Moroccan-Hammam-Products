@@ -18,8 +18,8 @@ export const ghassoulAr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/products/ghassoul-clay.webp",
-      alt: "بودرة طين الغاسول المغربي في إناء نحاسي مع قطع الطين الخام من جبال الأطلس وأغصان الزيتون",
+      src: "/images/products/ghassoul-clay-v2.webp",
+      alt: "طين الغاسول المغربي",
     },
     {
       src: "/images/blog/ghassoul-clay-guide.webp",

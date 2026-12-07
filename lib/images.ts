@@ -11,8 +11,8 @@ export const siteLogo = {
 
 export const siteImages = {
   heroHome: {
-    src: "/images/hero.webp",
-    alt: "Moroccan hammam products on marble: black soap, ghassoul clay, argan oil, olive branches and spa setting",
+    src: "/images/products/product-09.webp",
+    alt: "Authentic Moroccan hammam products: argan oil, black soap, ghassoul powder, nila and tbrima",
     priority: true,
   },
   hero: {
@@ -112,33 +112,33 @@ export type BenefitImage =
 
 export const benefitProductImagesById: Record<string, BenefitImage> = {
   "black-soap": {
-    src: "/images/benefits/black-soap.webp",
-    alt: "Moroccan black soap in an engraved brass bowl with fresh olives",
+    src: "/images/products/moroccan-black-soap.webp",
+    alt: "Moroccan black soap olive beldi paste",
   },
   kessa: {
-    src: "/images/benefits/kessa.webp",
-    alt: "Black kessa exfoliating glove on marble in a Moroccan hammam setting",
+    src: "/images/products/kessa-gloves-v2.webp",
+    alt: "Authentic Moroccan kessa exfoliating gloves",
   },
   ghassoul: {
-    src: "/images/benefits/ghassoul.webp",
-    alt: "Ghassoul clay powder in a brass bowl with raw clay chunks and olive branches",
+    src: "/images/products/ghassoul-clay-v2.webp",
+    alt: "Moroccan ghassoul mineral clay powder",
   },
   "argan-oil": {
-    src: "/images/benefits/argan-oil.webp",
-    alt: "Argan oil in a glass bottle with argan nuts and a gold cap",
+    src: "/images/products/argan-oil-bulk.webp",
+    alt: "Moroccan cold-pressed argan oil in bulk 1L and 5L containers",
   },
   "rose-water": {
-    src: "/images/benefits/rose-water.webp",
-    alt: "Rose water in a glass bottle with fresh pink roses",
+    src: "/images/products/rose-water.webp",
+    alt: "Moroccan rose water spray bottle with dried Damask rose buds",
   },
   "nila-aker": [
     {
-      src: "/images/benefits/nila.webp",
-      alt: "Nila indigo powder in a traditional Moroccan brass bowl",
+      src: "/images/products/nila-powder.webp",
+      alt: "Authentic Moroccan blue nila powder",
     },
     {
-      src: "/images/benefits/aker-fassi.webp",
-      alt: "Aker fassi poppy powder in a brass bowl with rose petals",
+      src: "/images/products/aker-fassi.webp",
+      alt: "Authentic Moroccan aker fassi red poppy powder",
     },
   ],
 };
@@ -198,31 +198,47 @@ export const homeProductCardImages: { src: string; alt: string }[] = [
 
 export type SiteImageKey = keyof typeof siteImages;
 
-/** Hero / card image per blog article */
+/** Hero / card image per blog article — every post has its own unique real image */
 export const blogSlugHero: Record<string, { src: string; alt: string }> = {
-  "moroccan-black-soap-quality-guide": {
-    src: "/images/blog/moroccan-black-soap-quality-guide.webp",
-    alt: "Moroccan black soap in a gold bowl with olives in a riad hammam",
-  },
-  "kessa-glove-guide": {
-    src: "/images/blog/kessa-glove-guide.webp",
-    alt: "Black kessa glove with hammam bowls and towels by an indoor pool",
+  "cyperus-rotundus-oil-evidence": {
+    src: "/images/products/cyperus-rotundus-oil.webp",
+    alt: "Cyperus Rotundus Oil (Natural Saad Oil) dropper bottle",
   },
   "ghassoul-clay-guide": {
-    src: "/images/blog/ghassoul-clay-guide.webp",
-    alt: "Ghassoul clay powder with raw chunks and retail packaging in a riad",
+    src: "/images/products/ghassoul-clay-v2.webp",
+    alt: "Moroccan ghassoul mineral clay powder",
+  },
+  "kessa-glove-guide": {
+    src: "/images/products/kessa-gloves-v2.webp",
+    alt: "Authentic Moroccan kessa exfoliating gloves",
+  },
+  "moroccan-black-soap-quality-guide": {
+    src: "/images/products/moroccan-black-soap.webp",
+    alt: "Moroccan black soap olive beldi paste",
+  },
+  "moroccan-cosmetic-supplier-documents": {
+    src: "/images/products/product-05.webp",
+    alt: "Export-ready Moroccan hammam wholesale bags with batch and lot labels",
   },
   "moroccan-hammam-treatment-steps-spa": {
-    src: "/images/blog/moroccan-hammam-treatment-steps-spa.webp",
-    alt: "Moroccan hammam ritual: black soap, kessa, ghassoul, argan oil and rose water",
+    src: "/images/products/hammam-kits.webp",
+    alt: "Complete Moroccan hammam ritual products: black soap, kessa, ghassoul, argan oil and rose water",
+  },
+  "moroccan-henna-powder-guide": {
+    src: "/images/products/moroccan-henna.webp",
+    alt: "Pure Moroccan henna powder in a traditional bowl",
+  },
+  "moroccan-khol-safety-guide": {
+    src: "/images/products/moroccan-khol.webp",
+    alt: "Traditional Moroccan khol applicator and powder",
   },
   "private-label-hammam-kit": {
-    src: "/images/blog/private-label-hammam-kit.webp",
-    alt: "Moroccan hammam products and checklist for planning a private label kit",
+    src: "/images/products/product-22.webp",
+    alt: "Private label Moroccan skincare jars and dropper bottles",
   },
   "source-hammam-products-wholesale": {
-    src: "/images/blog/source-hammam-products-wholesale.webp",
-    alt: "Wholesale Moroccan hammam products: soap, clay, oils and gift packaging",
+    src: "/images/products/product-09.webp",
+    alt: "Wholesale Moroccan hammam products: soap, clay, oils and masks",
   },
 };
 

@@ -150,11 +150,12 @@ function CatalogView({
 
       {/* Grid */}
       {filtered.length > 0 ? (
-        <div className="mt-6 grid grid-cols-1 gap-6 min-[520px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((item, i) => (
             <CatalogProductCard
               key={item.slug}
               item={item}
+              size="lg"
               priority={i < 3}
               viewLabel={ui.viewProduct}
               quoteLabel={ui.quote}

@@ -29,7 +29,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
   const workWithUs = getSectionById(sections, "work-with-us");
 
   return (
-    <div className="bg-white" dir={localeDirection(locale)} lang={locale}>
+    <div className="bg-transparent" dir={localeDirection(locale)} lang={locale}>
       <div className="mx-auto max-w-6xl px-4 pb-20 pt-28">
         <Breadcrumbs
           items={[

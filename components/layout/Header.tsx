@@ -35,8 +35,8 @@ export function Header({ brandName }: { brandName: string }) {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
         solid
-          ? "border-gold/20 bg-cream/98 shadow-md backdrop-blur-md"
-          : "border-gold/15 bg-cream/90 shadow-sm backdrop-blur-md",
+          ? "border-white/70 bg-white/85 shadow-md backdrop-blur-xl"
+          : "border-white/50 bg-white/65 shadow-sm backdrop-blur-xl",
       )}
     >
       <div

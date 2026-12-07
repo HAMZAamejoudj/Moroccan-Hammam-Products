@@ -18,8 +18,8 @@ export const blackSoapFr: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/benefits/black-soap.webp",
-      alt: "Savon noir marocain (savon beldi) dans un bol en laiton traditionnel ciselé avec olives fraîches",
+      src: "/images/products/moroccan-black-soap.webp",
+      alt: "Savon Noir Marocain beldi à l'huile d'olive",
     },
     {
       src: "/images/products/product-01.webp",

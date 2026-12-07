@@ -35,6 +35,7 @@ export type HomeRedesignCopy = {
   quote: string;
   viewCatalog: string;
   whyEyebrow: string;
+  whySubtitle: string;
   supplyEyebrow: string;
   supplyTitle: string;
   wholesale: { title: string; text: string; points: string[]; cta: string };
@@ -44,6 +45,7 @@ export type HomeRedesignCopy = {
   applicationsSubtitle: string;
   applications: { title: string; text: string }[];
   faqEyebrow: string;
+  faqSubtitle: string;
   ctaWhatsApp: string;
   photoSoon: string;
   /** Hero slides 2-4 (slide 1 uses the H1 and intro from home.md). */
@@ -79,6 +81,8 @@ const en: HomeRedesignCopy = {
   quote: "Request a quote",
   viewCatalog: "View the full catalog",
   whyEyebrow: "Why choose us",
+  whySubtitle:
+    "Direct manufacturing from Morocco, flexible mixed-SKU orders, export documentation and direct WhatsApp support for spas, retailers and beauty brands. Whether you are stocking treatment rooms with 5 kg bulk tubs or launching a custom private label line, we prepare your products fresh in Marrakech and ship worldwide with full COA, MSDS and INCI paperwork.",
   supplyEyebrow: "How we supply",
   supplyTitle: "Wholesale supply or your own brand",
   wholesale: {
@@ -97,14 +101,16 @@ const en: HomeRedesignCopy = {
   applicationsTitle: "Built for professional buyers",
   applicationsSubtitle: "The same authentic products, prepared in the formats each type of business needs.",
   applications: [
-    { title: "Hammams", text: "Black soap, kessa and ghassoul in bulk sizes for daily rituals." },
-    { title: "Spas and wellness centres", text: "Treatment-room formats and protocols your therapists can follow." },
-    { title: "Hotels and riads", text: "Signature hammam rituals, amenities and gift kits for guests." },
-    { title: "Beauty retailers", text: "Retail-ready jars, pouches and gift sets for shelves and concept stores." },
-    { title: "Importers and distributors", text: "Pallet and container quantities with export paperwork." },
-    { title: "Skincare brands", text: "Moroccan ingredients and private label products under your brand." },
+    { title: "Hammams", text: "Bulk 5 kg and 25 kg tubs of olive black soap, kessa gloves and ghassoul for daily steam room rituals." },
+    { title: "Spas and wellness centres", text: "Professional-grade kessa gloves, scrubs and botanical oils in cabin formats for spa therapists." },
+    { title: "Hotels and riads", text: "Ready-made Moroccan hammam kits, floral waters and welcome amenities tailored for guest rooms and suites." },
+    { title: "Beauty retailers", text: "Retail-ready jars, spray bottles and gift sets with barcoding and multi-language labels for your shelves." },
+    { title: "Importers and distributors", text: "Full pallet and container shipments from Morocco with COA, MSDS, INCI and certificates of origin." },
+    { title: "Skincare brands", text: "Custom formulations, bulk botanical bases and private label packaging tailored for emerging and established skincare lines." },
   ],
   faqEyebrow: "FAQ",
+  faqSubtitle:
+    "Clear answers on minimum order quantities, sample packs, international air and sea shipping, private label branding, and production lead times. Still have questions about a custom order? Message our Marrakech team directly.",
   ctaWhatsApp: "Chat on WhatsApp",
   photoSoon: "Photos coming soon",
   slides: [
@@ -143,6 +149,8 @@ const fr: HomeRedesignCopy = {
   quote: "Demander un devis",
   viewCatalog: "Voir tout le catalogue",
   whyEyebrow: "Pourquoi nous choisir",
+  whySubtitle:
+    "Fabrication directe au Maroc, commandes mixtes flexibles, documents d'export et accompagnement direct sur WhatsApp pour spas, distributeurs et marques beauté. Que vous équipiez vos cabines en seaux de 5 kg ou lanciez votre propre marque, nous préparons vos commandes à Marrakech et expédions dans le monde entier avec COA, FDS et liste INCI.",
   supplyEyebrow: "Nos offres",
   supplyTitle: "Vente en gros ou votre propre marque",
   wholesale: {
@@ -161,14 +169,16 @@ const fr: HomeRedesignCopy = {
   applicationsTitle: "Pensé pour les acheteurs professionnels",
   applicationsSubtitle: "Les mêmes produits authentiques, dans les formats dont chaque métier a besoin.",
   applications: [
-    { title: "Hammams", text: "Savon noir, kessa et ghassoul en grands formats pour le quotidien." },
-    { title: "Spas et centres de bien-être", text: "Formats cabine et protocoles simples pour vos praticiens." },
-    { title: "Hôtels et riads", text: "Rituels hammam signature, produits d'accueil et coffrets." },
-    { title: "Revendeurs beauté", text: "Pots, sachets et coffrets prêts à vendre." },
-    { title: "Importateurs et distributeurs", text: "Quantités palettes et conteneurs, avec documents export." },
-    { title: "Marques de soin", text: "Ingrédients marocains et produits en marque blanche." },
+    { title: "Hammams", text: "Seaux de 5 kg et 25 kg de savon noir à l'olive, gants kessa et ghassoul pour les soins quotidiens." },
+    { title: "Spas et centres de bien-être", text: "Gants kessa professionnels, gommages et huiles botaniques en formats cabine pour vos praticiens." },
+    { title: "Hôtels et riads", text: "Kits hammam prêts à l'emploi, eaux florales et produits d'accueil pour vos clients." },
+    { title: "Revendeurs beauté", text: "Pots, sprays et coffrets prêts à vendre avec codes-barres et étiquetage multilingue." },
+    { title: "Importateurs et distributeurs", text: "Expéditions en palettes et conteneurs depuis le Maroc avec COA, FDS, INCI et origine." },
+    { title: "Marques de soin", text: "Formulations sur mesure, bases botaniques en vrac et conditionnement marque blanche pour les marques de soin." },
   ],
   faqEyebrow: "Questions fréquentes",
+  faqSubtitle:
+    "Réponses claires sur les quantités minimales (MOQ), les échantillons, l'expédition internationale par avion ou bateau, la marque blanche et les délais de production. Une question spécifique ? Écrivez directement à notre équipe à Marrakech.",
   ctaWhatsApp: "Discuter sur WhatsApp",
   photoSoon: "Photos bientôt disponibles",
   slides: [
@@ -207,6 +217,8 @@ const ar: HomeRedesignCopy = {
   quote: "اطلب عرض سعر",
   viewCatalog: "عرض الكتالوج الكامل",
   whyEyebrow: "لماذا نحن",
+  whySubtitle:
+    "تصنيع مباشر من المغرب، طلبات مرنة بمنتجات متنوعة، وثائق التصدير كاملة وتواصل مباشر عبر واتساب للمنتجعات والموزعين والعلامات التجارية. سواء كنتم تجهزون غرف العلاج بعبوات الجملة أو تطلقون علامتكم الخاصة، نحضّر منتجاتكم في مراكش ونشحنها عالمياً مع شهادات COA وMSDS وقائمة INCI.",
   supplyEyebrow: "طرق التوريد",
   supplyTitle: "البيع بالجملة أو علامتك الخاصة",
   wholesale: {
@@ -225,14 +237,16 @@ const ar: HomeRedesignCopy = {
   applicationsTitle: "مصمَّم للمشترين المهنيين",
   applicationsSubtitle: "نفس المنتجات الأصيلة، بالعبوات التي يحتاجها كل نوع من الأعمال.",
   applications: [
-    { title: "الحمّامات", text: "الصابون البلدي والكيس والغاسول بعبوات كبيرة للاستعمال اليومي." },
-    { title: "المنتجعات ومراكز العافية", text: "عبوات لغرف العلاج وبروتوكولات سهلة للمعالِجين." },
-    { title: "الفنادق والرياضات", text: "طقوس حمّام مميزة ومستلزمات ضيافة وأطقم هدايا." },
-    { title: "متاجر التجميل", text: "علب وأكياس وأطقم جاهزة للعرض والبيع." },
-    { title: "المستوردون والموزّعون", text: "كميات بالمنصّات والحاويات مع وثائق التصدير." },
-    { title: "علامات العناية بالبشرة", text: "مكوّنات مغربية ومنتجات بعلامتك الخاصة." },
+    { title: "الحمّامات", text: "أوعية كبيرة 5 كغ و25 كغ من الصابون البلدي وكيسة التقشير والغاسول للاستعمال اليومي." },
+    { title: "المنتجعات ومراكز العافية", text: "قفازات كيسة مهنية ومقشرات وزيوت نباتية بعبوات غرف العلاج." },
+    { title: "الفنادق والرياضات", text: "أطقم حمّام جاهزة ومياه أزهار ومستلزمات ضيافة مخصصة للنزلاء." },
+    { title: "متاجر التجميل", text: "عبوات وبخاخات وأطقم هدايا جاهزة للعرض مع ملصقات متعددة اللغات." },
+    { title: "المستوردون والموزّعون", text: "شحنات بالمنصّات والحاويات من المغرب مع شهادات COA وMSDS وINCI والمنشأ." },
+    { title: "علامات العناية بالبشرة", text: "تركيبات مخصصة وخامات نباتية بالجملة وتغليف بالعلامة الخاصة لعلامات العناية بالبشرة." },
   ],
   faqEyebrow: "أسئلة شائعة",
+  faqSubtitle:
+    "إجابات واضحة حول الحد الأدنى للطلب، العيّنات، الشحن الدولي الجوي والبحري، العلامة الخاصة ومواعيد الإنتاج. هل لديك استفسار خاص؟ تواصل مباشرة مع فريقنا في مراكش.",
   ctaWhatsApp: "تواصل عبر واتساب",
   photoSoon: "الصور قريباً",
   slides: [

@@ -86,7 +86,7 @@ export const orangeBlossomWaterEn: ProductDetail = {
   images: [
     {
       src: "/images/products/orange-blossom-water.webp",
-      alt: "Product photo of Moroccan orange blossom water coming soon",
+      alt: "Moroccan Orange Blossom Water",
     },
   ],
   specs: [
@@ -142,8 +142,8 @@ export const nilaPowderEn: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/benefits/nila.webp",
-      alt: "Traditional Moroccan blue nila powder in an engraved metal hammam bowl",
+      src: "/images/products/nila-powder.webp",
+      alt: "Moroccan Nila Powder authentic Saharan blue indigo",
     },
     {
       src: "/images/products/product-17.webp",
@@ -211,8 +211,8 @@ export const akerFassiEn: ProductDetail = {
   ],
   images: [
     {
-      src: "/images/benefits/aker-fassi.webp",
-      alt: "Moroccan aker fassi red poppy powder with dried petals in a riad",
+      src: "/images/products/aker-fassi.webp",
+      alt: "Moroccan Aker Fassi red poppy petal powder",
     },
     {
       src: "/images/products/product-10.webp",
