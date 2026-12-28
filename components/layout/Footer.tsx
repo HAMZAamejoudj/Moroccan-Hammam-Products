@@ -56,7 +56,7 @@ export function Footer({ config }: { config: FooterConfig }) {
               className="h-24 w-auto object-contain object-left rtl:object-right md:h-28"
             />
           </Link>
-          <h2 className="sr-only">{ui.aboutHeading}</h2>
+          <p className="sr-only">{ui.aboutHeading}</p>
           <p className="mt-4 text-sm font-medium leading-relaxed text-ink md:text-[0.95rem]">
             {ui.aboutBlurb}
           </p>
@@ -64,9 +64,9 @@ export function Footer({ config }: { config: FooterConfig }) {
 
         {/* Column 2: Products */}
         <div suppressHydrationWarning>
-          <h2 className="font-display text-xl font-semibold text-ink md:text-2xl">
+          <p className="font-display text-xl font-semibold text-ink md:text-2xl">
             {ui.productsHeading}
-          </h2>
+          </p>
           <ul className="mt-4 space-y-2 text-sm md:text-[0.95rem]">
             {ui.products.map((p) => (
               <li key={p.label}>
@@ -83,9 +83,9 @@ export function Footer({ config }: { config: FooterConfig }) {
 
         {/* Column 3: Company */}
         <div suppressHydrationWarning>
-          <h2 className="font-display text-xl font-semibold text-ink md:text-2xl">
+          <p className="font-display text-xl font-semibold text-ink md:text-2xl">
             {ui.companyHeading}
-          </h2>
+          </p>
           <ul className="mt-4 space-y-2 text-sm md:text-[0.95rem]">
             {nav.map((n) => (
               <li key={n.href}>
@@ -102,9 +102,9 @@ export function Footer({ config }: { config: FooterConfig }) {
 
         {/* Column 4: Contact */}
         <div suppressHydrationWarning>
-          <h2 className="font-display text-xl font-semibold text-ink md:text-2xl">
+          <p className="font-display text-xl font-semibold text-ink md:text-2xl">
             {ui.contactHeading}
-          </h2>
+          </p>
           <ul className="mt-4 space-y-2.5 text-sm font-medium text-ink md:text-[0.95rem]">
             <li>
               <a
@@ -138,14 +138,43 @@ export function Footer({ config }: { config: FooterConfig }) {
         </div>
       </div>
 
-      {/* Bottom Bar: Copyright */}
+      {/* Bottom Bar: Copyright & Social Sharing */}
       <div
         suppressHydrationWarning
-        className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-center gap-4 border-t border-gold/15 px-4 pt-8 sm:px-6 lg:px-8 text-xs font-semibold text-ink/80 md:text-sm"
+        className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-gold/15 px-4 pt-8 sm:flex-row sm:px-6 lg:px-8 text-xs font-semibold text-ink/80 md:text-sm"
       >
         <p suppressHydrationWarning>
           © {year} {config.brand_name}. {ui.rightsReserved}
         </p>
+        <div className="flex items-center gap-4">
+          <a
+            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent("https://moroccanhammamproducts.com")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline text-ink/80 transition-colors hover:text-primary"
+            aria-label="Share on LinkedIn"
+          >
+            LinkedIn
+          </a>
+          <a
+            href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent("https://moroccanhammamproducts.com")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline text-ink/80 transition-colors hover:text-primary"
+            aria-label="Share on Facebook"
+          >
+            Facebook
+          </a>
+          <a
+            href={`https://twitter.com/intent/tweet?url=${encodeURIComponent("https://moroccanhammamproducts.com")}&text=${encodeURIComponent(config.brand_name)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline text-ink/80 transition-colors hover:text-primary"
+            aria-label="Share on X"
+          >
+            X
+          </a>
+        </div>
       </div>
     </footer>
   );

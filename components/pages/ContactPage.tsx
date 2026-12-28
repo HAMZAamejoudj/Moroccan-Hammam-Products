@@ -45,7 +45,15 @@ export async function ContactPage({ locale }: { locale: Locale }) {
         <div className="md:col-span-3">
           <h2 className="font-serif text-2xl font-bold text-ink">{ui.formHeading}</h2>
           <div className="mt-6">
-            <QuoteForm locale={locale} whatsappHref={whatsappUrl(config.whatsapp)} />
+            <QuoteForm
+              locale={locale}
+              whatsappHref={whatsappUrl(config.whatsapp)}
+              web3formsKey={
+                process.env.WEB3FORMS_ACCESS_KEY ??
+                process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ??
+                ""
+              }
+            />
           </div>
         </div>
         <aside className="mt-10 md:col-span-2 md:mt-14">

@@ -335,6 +335,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                 </Link>
                 <Link
                   href={`${contact}?type=samples`}
+                  rel="nofollow"
                   className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#cdbf9f] bg-white px-5 py-2.5 text-sm font-bold text-ink transition hover:border-primary hover:text-primary"
                 >
                   {t.requestSamples}
@@ -555,6 +556,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             </Link>
             <Link
               href={`${contact}?type=samples`}
+              rel="nofollow"
               className="inline-flex min-h-13 items-center justify-center rounded-xl border border-cream/40 px-8 py-4 text-base font-bold text-cream transition hover:bg-cream/10"
             >
               {t.requestSamples}

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useRef } from "react";
-import { submitContact, ContactFormState } from "@/app/actions/contact";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { z } from "zod";
+import type { ContactFormState } from "@/app/actions/contact";
 import { Button } from "@/components/ui/Button";
 import { PlaceholderText } from "@/components/ui/PlaceholderText";
 import { cn } from "@/lib/cn";
@@ -14,12 +15,15 @@ const initial: ContactFormState = { ok: false, message: "" };
 export function QuoteForm({
   locale,
   whatsappHref,
+  web3formsKey,
 }: {
   locale: Locale;
   whatsappHref: string;
+  web3formsKey?: string;
 }) {
   const ui = getContactUi(locale);
-  const [state, action, pending] = useActionState(submitContact, initial);
+  const [state, setState] = useState<ContactFormState>(initial);
+  const [pending, setPending] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   // Prefill from catalog / product CTAs: ?product=<slug>, ?type=samples or ?samples=true.
@@ -81,10 +85,112 @@ export function QuoteForm({
     );
   }
 
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+
+    const schema = z.object({
+      name: z.string().min(1, ui.errorNameRequired),
+      company: z.string().optional(),
+      country: z.string().min(1, ui.errorCountryRequired),
+      email: z.string().email(ui.errorEmailRequired),
+      whatsapp: z.string().optional(),
+      buyerType: z.string().min(1),
+      needType: z.string().min(1),
+      products: z.array(z.string()).min(1, ui.errorProductsRequired),
+      quantity: z.string().optional(),
+      message: z.string().optional(),
+    });
+
+    const products = formData.getAll("products").map(String);
+    const parsed = schema.safeParse({
+      name: formData.get("name"),
+      company: formData.get("company"),
+      country: formData.get("country"),
+      email: formData.get("email"),
+      whatsapp: formData.get("whatsapp"),
+      buyerType: formData.get("buyerType"),
+      needType: formData.get("needType"),
+      products,
+      quantity: formData.get("quantity"),
+      message: formData.get("message"),
+    });
+
+    if (!parsed.success) {
+      setState({
+        ok: false,
+        message: ui.fixErrors,
+        fieldErrors: parsed.error.flatten().fieldErrors as Record<string, string[]>,
+      });
+      return;
+    }
+
+    const accessKey = web3formsKey || process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setState({ ok: false, message: ui.sendError });
+      return;
+    }
+
+    const data = parsed.data;
+    const body = [
+      `Name: ${data.name}`,
+      `Company: ${data.company || "—"}`,
+      `Country: ${data.country}`,
+      `Email: ${data.email}`,
+      `WhatsApp: ${data.whatsapp || "—"}`,
+      `Buyer type: ${data.buyerType}`,
+      `Need: ${data.needType}`,
+      `Products: ${data.products.join(", ")}`,
+      `Quantity: ${data.quantity || "—"}`,
+      `Locale: ${locale}`,
+      "",
+      data.message || "",
+    ].join("\n");
+
+    setPending(true);
+    setState(initial);
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Quote request from ${data.name} (${data.country})`,
+          from_name: "Moroccan Hammam Products website",
+          name: data.name,
+          email: data.email,
+          company: data.company || "",
+          country: data.country,
+          whatsapp: data.whatsapp || "",
+          buyer_type: data.buyerType,
+          need: data.needType,
+          products: data.products.join(", "),
+          quantity: data.quantity || "",
+          locale,
+          message: body,
+        }),
+      });
+      const json = (await res.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
+      if (!res.ok || !json?.success) {
+        setState({ ok: false, message: ui.sendError });
+      } else {
+        setState({ ok: true, message: ui.successMessage });
+      }
+    } catch {
+      setState({ ok: false, message: ui.sendError });
+    } finally {
+      setPending(false);
+    }
+  }
+
   return (
     <form
       ref={formRef}
-      action={action}
+      onSubmit={handleSubmit}
       className="space-y-5 rounded-lg border border-gold/15 bg-white p-6 shadow-sm ring-1 ring-ink/5 md:p-8"
     >
       <input type="hidden" name="locale" value={locale} />
