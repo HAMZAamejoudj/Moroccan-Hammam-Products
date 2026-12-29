@@ -52,7 +52,7 @@ export function BenefitsPage({ locale }: { locale: Locale }) {
           <nav aria-label="Breadcrumb" className="text-sm font-medium text-ink/70">
             <ol className="flex items-center gap-2">
               <li>
-                <Link href={homePath(locale)} className="hover:text-primary">{nav.home}</Link>
+                <Link prefetch={false} href={homePath(locale)} className="hover:text-primary">{nav.home}</Link>
               </li>
               <li aria-hidden>/</li>
               <li aria-current="page" className="font-bold text-primary">{c.breadcrumb}</li>
@@ -68,11 +68,11 @@ export function BenefitsPage({ locale }: { locale: Locale }) {
                 <p className="mt-1.5 text-base font-medium leading-relaxed text-ink">{c.hero.shortAnswer}</p>
               </div>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Link href={catalog} className={btnPrimary}>
+                <Link prefetch={false} href={catalog} className={btnPrimary}>
                   {c.hero.ctaProducts}
                   <Arrow />
                 </Link>
-                <Link href="#business" className={btnSecondary}>{c.hero.ctaWholesale}</Link>
+                <Link prefetch={false} href="#business" className={btnSecondary}>{c.hero.ctaWholesale}</Link>
               </div>
             </div>
             <div className="lg:col-span-5">
@@ -120,7 +120,7 @@ export function BenefitsPage({ locale }: { locale: Locale }) {
               return (
                 <li key={item.id} id={item.id} className="scroll-mt-28">
                   <article className="group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-[#ece3d2] bg-white transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_18px_40px_-18px_rgba(62,74,46,0.35)]">
-                    <Link href={href} className="relative block aspect-square overflow-hidden bg-[#efe5d3]">
+                    <Link prefetch={false} href={href} className="relative block aspect-square overflow-hidden bg-[#efe5d3]">
                       <Image
                         src={meta.image}
                         alt={`${item.name} (${item.aka})`}
@@ -131,17 +131,17 @@ export function BenefitsPage({ locale }: { locale: Locale }) {
                     </Link>
                     <div className="flex flex-1 flex-col p-5">
                       <h3 className="font-display text-xl text-ink group-hover:text-primary">
-                        <Link href={href}>{item.name}</Link>
+                        <Link prefetch={false} href={href}>{item.name}</Link>
                       </h3>
                       <p className="mt-0.5 text-xs font-semibold text-ink/70">{item.aka}</p>
                       <p className="mt-3 line-clamp-4 text-[15px] leading-relaxed text-ink/85">{item.definition}</p>
                       <p className="mt-3 rounded-lg bg-transparent px-3 py-2 text-[13px] font-semibold text-primary">{item.role}</p>
                       <div className="mt-auto flex flex-col gap-2 pt-5">
-                        <Link href={href} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-cream hover:bg-[#2f3a22]">
+                        <Link prefetch={false} href={href} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-cream hover:bg-[#2f3a22]">
                           {c.detail.readBenefits}
                           <Arrow />
                         </Link>
-                        <Link href={productPath(locale, meta.slug)} className="text-center text-[13px] font-bold text-primary hover:underline">
+                        <Link prefetch={false} href={productPath(locale, meta.slug)} className="text-center text-[13px] font-bold text-primary hover:underline">
                           {c.products.labels.viewProduct}
                         </Link>
                       </div>
@@ -217,7 +217,7 @@ export function BenefitsPage({ locale }: { locale: Locale }) {
                 <ul className="mt-3 flex flex-wrap gap-1.5">
                   {profile.products.map((id) => (
                     <li key={id}>
-                      <Link
+                      <Link prefetch={false}
                         href={benefitDetailPath(locale, BENEFIT_PRODUCT_META[id].benefitSlug)}
                         className="inline-block rounded-full bg-white px-2.5 py-1 text-xs font-bold text-primary hover:bg-primary hover:text-cream"
                       >
@@ -231,12 +231,12 @@ export function BenefitsPage({ locale }: { locale: Locale }) {
           </div>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link href={contact} className={btnPrimary}>
+            <Link prefetch={false} href={contact} className={btnPrimary}>
               {c.business.ctaQuote}
               <Arrow />
             </Link>
-            <Link href={privateLabel} className={btnSecondary}>{c.business.ctaPrivateLabel}</Link>
-            <Link href={catalog} className={btnSecondary}>{c.business.ctaCatalog}</Link>
+            <Link prefetch={false} href={privateLabel} className={btnSecondary}>{c.business.ctaPrivateLabel}</Link>
+            <Link prefetch={false} href={catalog} className={btnSecondary}>{c.business.ctaCatalog}</Link>
           </div>
         </div>
       </section>
@@ -274,14 +274,14 @@ export function BenefitsPage({ locale }: { locale: Locale }) {
                 const href = blogPostPath(locale, post.frontmatter.slug);
                 return (
                   <article key={post.frontmatter.slug} className="group flex flex-col overflow-hidden rounded-2xl border-2 border-[#ece3d2] bg-white transition hover:-translate-y-1 hover:shadow-lg">
-                    <Link href={href} className="relative block aspect-[16/10] bg-[#efe5d3]">
+                    <Link prefetch={false} href={href} className="relative block aspect-[16/10] bg-[#efe5d3]">
                       <Image src={img.src} alt={img.alt} fill sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw" className="object-cover" />
                     </Link>
                     <div className="flex flex-1 flex-col p-5">
                       <h3 className="font-display text-base leading-snug text-ink group-hover:text-primary">
-                        <Link href={href}>{post.h1}</Link>
+                        <Link prefetch={false} href={href}>{post.h1}</Link>
                       </h3>
-                      <Link href={href} className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-primary">
+                      <Link prefetch={false} href={href} className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-primary">
                         <BookOpen className="h-4 w-4" aria-hidden />
                         {c.articles.readMore}
                       </Link>
@@ -301,12 +301,12 @@ export function BenefitsPage({ locale }: { locale: Locale }) {
           <h2 className="relative mx-auto max-w-3xl font-display text-3xl leading-tight text-cream sm:text-4xl">{c.cta.title}</h2>
           <p className="relative mx-auto mt-4 max-w-2xl text-lg text-cream/90">{c.cta.text}</p>
           <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href={catalog} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cream px-6 text-sm font-bold text-primary hover:bg-white">
+            <Link prefetch={false} href={catalog} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cream px-6 text-sm font-bold text-primary hover:bg-white">
               {c.cta.products}
               <Arrow />
             </Link>
-            <Link href={contact} className="inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-cream/50 px-6 text-sm font-bold text-cream hover:bg-cream/10">{c.cta.quote}</Link>
-            <Link href={privateLabel} className="inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-cream/50 px-6 text-sm font-bold text-cream hover:bg-cream/10">{c.cta.privateLabel}</Link>
+            <Link prefetch={false} href={contact} className="inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-cream/50 px-6 text-sm font-bold text-cream hover:bg-cream/10">{c.cta.quote}</Link>
+            <Link prefetch={false} href={privateLabel} className="inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-cream/50 px-6 text-sm font-bold text-cream hover:bg-cream/10">{c.cta.privateLabel}</Link>
           </div>
         </div>
       </section>

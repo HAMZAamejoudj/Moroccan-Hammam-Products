@@ -237,7 +237,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                   : `${catalog}?category=${tile.target.category}`;
               return (
                 <li key={tile.key}>
-                  <Link
+                  <Link prefetch={false}
                     href={href}
                     className="group relative block aspect-square overflow-hidden rounded-2xl bg-[#efe5d3] ring-1 ring-gold/20"
                   >
@@ -289,7 +289,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
               title={productsSection?.title ?? t.featuredTitle}
               subtitle={productsIntro || t.featuredSubtitle}
             />
-            <Link
+            <Link prefetch={false}
               href={catalog}
               className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-[#cdbf9f] bg-white px-5 py-3 text-sm font-bold text-ink transition hover:border-primary hover:text-primary lg:self-auto"
             >
@@ -327,13 +327,13 @@ export async function HomePage({ locale }: { locale: Locale }) {
                 />
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link
+                <Link prefetch={false}
                   href={contact}
                   className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-6 py-2.5 text-sm font-bold text-cream transition hover:bg-[#2f3a22]"
                 >
                   {t.requestQuote}
                 </Link>
-                <Link
+                <Link prefetch={false}
                   href={`${contact}?type=samples`}
                   rel="nofollow"
                   className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#cdbf9f] bg-white px-5 py-2.5 text-sm font-bold text-ink transition hover:border-primary hover:text-primary"
@@ -429,7 +429,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                     ))}
                   </ul>
                   <div className="mt-auto pt-8">
-                    <Link
+                    <Link prefetch={false}
                       href={href}
                       className={cn(
                         "inline-flex min-h-12 items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold transition",
@@ -492,16 +492,16 @@ export async function HomePage({ locale }: { locale: Locale }) {
                   subtitle={t.faqSubtitle}
                 />
                 <div className="mt-6 space-y-3 text-[15px]">
-                  <Link href={blogPostPath(locale, "moroccan-hammam-treatment-steps-spa")} className="flex items-center gap-2 font-semibold text-primary hover:underline">
+                  <Link prefetch={false} href={blogPostPath(locale, "moroccan-hammam-treatment-steps-spa")} className="flex items-center gap-2 font-semibold text-primary hover:underline">
                     <Arrow /> {legacy.blogLinkSteps}
                   </Link>
-                  <Link href={blogPostPath(locale, "kessa-glove-guide")} className="flex items-center gap-2 font-semibold text-primary hover:underline">
+                  <Link prefetch={false} href={blogPostPath(locale, "kessa-glove-guide")} className="flex items-center gap-2 font-semibold text-primary hover:underline">
                     <Arrow /> {legacy.blogLinkKessa}
                   </Link>
                 </div>
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link
+                <Link prefetch={false}
                   href={contact}
                   className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-6 py-2.5 text-sm font-bold text-cream transition hover:bg-[#2f3a22]"
                 >
@@ -547,14 +547,14 @@ export async function HomePage({ locale }: { locale: Locale }) {
           </h2>
           {ctaText ? <p className="relative mx-auto mt-5 max-w-2xl text-lg text-cream/85">{ctaText}</p> : null}
           <div className="relative mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
+            <Link prefetch={false}
               href={contact}
               className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-cream px-8 py-4 text-base font-bold text-primary transition hover:bg-white"
             >
               {t.requestQuote}
               <Arrow />
             </Link>
-            <Link
+            <Link prefetch={false}
               href={`${contact}?type=samples`}
               rel="nofollow"
               className="inline-flex min-h-13 items-center justify-center rounded-xl border border-cream/40 px-8 py-4 text-base font-bold text-cream transition hover:bg-cream/10"

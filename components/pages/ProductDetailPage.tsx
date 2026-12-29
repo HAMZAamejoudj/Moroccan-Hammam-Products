@@ -150,7 +150,7 @@ export function ProductDetailPage({
               </div>
 
               <div className="mt-3 text-center sm:text-start">
-                <Link
+                <Link prefetch={false}
                   href={`${localePagePath(locale, "contact")}?samples=true&product=${product.slug}`}
                   className="inline-flex items-center text-xs font-medium text-ink/80 hover:text-primary hover:underline"
                 >
@@ -381,7 +381,7 @@ export function ProductDetailPage({
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {relatedArticles.map((post) => (
                 <li key={post.frontmatter.slug}>
-                  <Link
+                  <Link prefetch={false}
                     href={blogPostPath(locale, post.frontmatter.slug)}
                     className="block rounded-xl border border-gold/20 bg-white p-4 text-sm font-semibold text-ink shadow-sm transition hover:border-gold/50 hover:text-primary"
                   >
@@ -402,7 +402,7 @@ export function ProductDetailPage({
               <div>
                 <SectionHeading title={ui.relatedTitle} />
               </div>
-              <Link
+              <Link prefetch={false}
                 href={productsPath(locale)}
                 className="text-sm font-semibold text-primary hover:text-accent hover:underline"
               >
@@ -416,7 +416,7 @@ export function ProductDetailPage({
                   className="group flex flex-col overflow-hidden rounded-xl border border-gold/20 bg-white shadow-sm ring-1 ring-ink/5 transition hover:border-gold/40 hover:shadow-md"
                 >
                   {rel.images[0] ? (
-                    <Link
+                    <Link prefetch={false}
                       href={productPath(locale, rel.slug)}
                       className="relative aspect-[4/3] overflow-hidden bg-stone-100"
                     >
@@ -434,7 +434,7 @@ export function ProductDetailPage({
                       {rel.badge}
                     </span>
                     <h3 className="mt-1 font-serif text-lg font-bold text-ink">
-                      <Link
+                      <Link prefetch={false}
                         href={productPath(locale, rel.slug)}
                         className="hover:text-primary transition"
                       >
@@ -445,7 +445,7 @@ export function ProductDetailPage({
                       {rel.short_description}
                     </p>
                     <div className="mt-5 flex items-center justify-between pt-2 border-t border-gold/10">
-                      <Link
+                      <Link prefetch={false}
                         href={productPath(locale, rel.slug)}
                         className="text-xs font-semibold text-primary hover:underline"
                       >

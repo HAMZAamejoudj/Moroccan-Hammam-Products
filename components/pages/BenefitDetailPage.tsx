@@ -89,9 +89,9 @@ export function BenefitDetailPage({
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-sm font-medium text-ink/70">
             <ol className="flex flex-wrap items-center gap-2">
-              <li><Link href={homePath(locale)} className="hover:text-primary">{nav.home}</Link></li>
+              <li><Link prefetch={false} href={homePath(locale)} className="hover:text-primary">{nav.home}</Link></li>
               <li aria-hidden>/</li>
-              <li><Link href={localePagePath(locale, "benefits")} className="hover:text-primary">{c.breadcrumb}</Link></li>
+              <li><Link prefetch={false} href={localePagePath(locale, "benefits")} className="hover:text-primary">{c.breadcrumb}</Link></li>
               <li aria-hidden>/</li>
               <li aria-current="page" className="font-bold text-primary">{item.name}</li>
             </ol>
@@ -125,11 +125,11 @@ export function BenefitDetailPage({
               </dl>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Link href={productPath(locale, meta.slug)} className={btnPrimary}>
+                <Link prefetch={false} href={productPath(locale, meta.slug)} className={btnPrimary}>
                   {L.viewProduct}
                   <Arrow />
                 </Link>
-                <Link href={quoteHref} className={btnSecondary}>{L.quote}</Link>
+                <Link prefetch={false} href={quoteHref} className={btnSecondary}>{L.quote}</Link>
               </div>
             </div>
           </div>
@@ -197,7 +197,7 @@ export function BenefitDetailPage({
               <p className="mt-2 text-base text-cream/90">{D.ctaText}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:justify-end">
-              <Link href={quoteHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cream px-6 text-sm font-bold text-primary hover:bg-white">
+              <Link prefetch={false} href={quoteHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cream px-6 text-sm font-bold text-primary hover:bg-white">
                 {c.cta.quote}
                 <Arrow />
               </Link>
@@ -212,7 +212,7 @@ export function BenefitDetailPage({
               <Eyebrow>{c.products.eyebrow}</Eyebrow>
               <h2 id="others-title" className="mt-2 font-display text-2xl text-ink sm:text-3xl">{D.otherProducts}</h2>
             </div>
-            <Link href={localePagePath(locale, "benefits")} className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
+            <Link prefetch={false} href={localePagePath(locale, "benefits")} className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
               <BookOpenCheck className="h-4 w-4" aria-hidden />
               {D.backToAll}
             </Link>
@@ -222,7 +222,7 @@ export function BenefitDetailPage({
               const m = BENEFIT_PRODUCT_META[o.id];
               return (
                 <li key={o.id}>
-                  <Link href={benefitDetailPath(locale, m.benefitSlug)} className="group block overflow-hidden rounded-2xl border-2 border-[#ece3d2] bg-white">
+                  <Link prefetch={false} href={benefitDetailPath(locale, m.benefitSlug)} className="group block overflow-hidden rounded-2xl border-2 border-[#ece3d2] bg-white">
                     <div className="relative aspect-square bg-[#efe5d3]">
                       <Image src={m.image} alt={o.name} fill sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 16vw" className="object-cover transition duration-500 group-hover:scale-105" />
                     </div>
