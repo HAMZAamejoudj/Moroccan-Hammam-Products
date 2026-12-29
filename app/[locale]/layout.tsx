@@ -4,9 +4,13 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { SiteCtaBand } from "@/components/sections/SiteCtaBand";
 import { HideOnRoutes } from "@/components/layout/HideOnRoutes";
 import { bodyFontClassName } from "@/lib/fonts";
-import { isLocale, type Locale } from "@/lib/i18n/config";
+import { isLocale, locales, type Locale } from "@/lib/i18n/config";
 
-export const instant = false;
+export function generateStaticParams() {
+  return (locales as readonly Locale[]).map((locale) => ({ locale }));
+}
+
+export const dynamicParams = false;
 
 export default async function LocaleLayout({
   children,
