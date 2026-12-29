@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
+import { cache } from "react";
 import matter from "gray-matter";
-import { cacheLife, cacheTag } from "next/cache";
 import { defaultLocale, type Locale } from "@/lib/i18n/config";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
@@ -76,26 +76,13 @@ export function getPage(name: string, locale?: Locale): PageContent {
   return readPage(name, locale);
 }
 
-async function getPageCachedProd(
+/** Per-request memoized read for static markdown pages. */
+export const getPageCached = cache(async function getPageCached(
   name: string,
   locale: Locale,
 ): Promise<PageContent> {
-  "use cache";
-  cacheLife("max");
-  cacheTag(`page:${name}:${locale}`);
   return readPage(name, locale);
-}
-
-/** Locale-scoped cache entry so partial prefetch does not reuse another language's body. */
-export async function getPageCached(
-  name: string,
-  locale: Locale,
-): Promise<PageContent> {
-  if (process.env.NODE_ENV === "development") {
-    return readPage(name, locale);
-  }
-  return getPageCachedProd(name, locale);
-}
+});
 
 function listMarkdownSlugs(dir: string): string[] {
   if (!fs.existsSync(dir)) return [];
@@ -138,15 +125,12 @@ export function getBlogPost(slug: string, locale: Locale = defaultLocale): BlogP
   return readBlogPost(slug, locale);
 }
 
-export async function getBlogPostCached(
+export const getBlogPostCached = cache(async function getBlogPostCached(
   slug: string,
   locale: Locale,
 ): Promise<BlogPost> {
-  "use cache";
-  cacheLife("max");
-  cacheTag(`blog:${slug}:${locale}`);
   return readBlogPost(slug, locale);
-}
+});
 
 export function getAllBlogPosts(locale: Locale = defaultLocale): BlogPost[] {
   return getAllBlogSlugs(locale)
@@ -154,11 +138,8 @@ export function getAllBlogPosts(locale: Locale = defaultLocale): BlogPost[] {
     .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
 }
 
-export async function getAllBlogPostsCached(
+export const getAllBlogPostsCached = cache(async function getAllBlogPostsCached(
   locale: Locale,
 ): Promise<BlogPost[]> {
-  "use cache";
-  cacheLife("max");
-  cacheTag(`blog:index:${locale}`);
   return getAllBlogPosts(locale);
-}
+});
