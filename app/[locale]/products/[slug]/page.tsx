@@ -27,6 +27,8 @@ import {
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   const slugs = getAllProductSlugs();
   return (locales as readonly Locale[]).flatMap((locale) =>

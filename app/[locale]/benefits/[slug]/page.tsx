@@ -16,6 +16,8 @@ import { absoluteUrl, SITE_ORIGIN } from "@/lib/site-url";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return (locales as readonly Locale[]).flatMap((locale) => BENEFIT_SLUGS.map((slug) => ({ locale, slug })));
 }

@@ -37,6 +37,7 @@ export function ProductCard({
         detailHref ? (
           <Link
             href={detailHref}
+            prefetch={false}
             className="relative aspect-[4/3] overflow-hidden bg-stone-100 block"
           >
             <Image
@@ -62,7 +63,7 @@ export function ProductCard({
       <div className="flex flex-1 flex-col p-5 md:p-6">
         <h3 className="font-serif text-lg font-bold leading-snug text-ink transition group-hover:text-primary md:text-xl">
           {detailHref ? (
-            <Link href={detailHref} className="hover:underline">
+            <Link href={detailHref} prefetch={false} className="hover:underline">
               {title}
             </Link>
           ) : (

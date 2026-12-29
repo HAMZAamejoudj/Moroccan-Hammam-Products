@@ -42,6 +42,7 @@ export function CatalogProductCard({
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e8dfcf] bg-white shadow-[0_1px_2px_rgba(31,29,23,0.04)] transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_18px_40px_-18px_rgba(62,74,46,0.35)]">
       <Link
         href={item.href}
+        prefetch={false}
         className="relative block aspect-square w-full overflow-hidden bg-[#f4ede1]"
         aria-label={item.name}
       >
@@ -75,7 +76,7 @@ export function CatalogProductCard({
             size === "lg" ? "text-xl sm:text-2xl" : "text-lg sm:text-xl",
           )}
         >
-          <Link href={item.href}>{item.name}</Link>
+          <Link href={item.href} prefetch={false}>{item.name}</Link>
         </h3>
         <p
           className={cn(
@@ -100,12 +101,14 @@ export function CatalogProductCard({
         <div className="mt-auto grid grid-cols-2 gap-2.5 pt-5">
           <Link
             href={item.href}
+            prefetch={false}
             className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#d9cdb6] bg-white px-3 text-center text-[13px] font-bold text-ink transition hover:border-primary hover:text-primary"
           >
             {viewLabel}
           </Link>
           <Link
             href={item.quoteHref}
+            prefetch={false}
             className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-3 text-center text-[13px] font-bold text-cream transition hover:bg-[#2f3a22]"
           >
             {quoteLabel}

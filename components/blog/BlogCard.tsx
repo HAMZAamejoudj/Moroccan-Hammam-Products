@@ -13,7 +13,7 @@ export function BlogCard({ post, locale }: { post: BlogPost; locale: Locale }) {
       dir={localeDirection(locale)}
       lang={locale}
     >
-      <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-surface">
+      <Link href={href} prefetch={false} className="relative block aspect-[16/10] overflow-hidden bg-surface">
         <Image
           src={img.src}
           alt={img.alt}
@@ -27,7 +27,7 @@ export function BlogCard({ post, locale }: { post: BlogPost; locale: Locale }) {
           {post.frontmatter.category}
         </p>
         <h2 className="mt-2 font-serif text-xl font-bold leading-snug text-ink">
-          <Link href={href} className="hover:text-primary">
+          <Link href={href} prefetch={false} className="hover:text-primary">
             {post.h1}
           </Link>
         </h2>

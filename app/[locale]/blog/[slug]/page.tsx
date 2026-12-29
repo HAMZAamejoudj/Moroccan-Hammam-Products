@@ -28,6 +28,8 @@ import {
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   const locales: Locale[] = ["en", "fr", "ar"];
   return locales.flatMap((locale) =>

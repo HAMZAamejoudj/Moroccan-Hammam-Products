@@ -28,6 +28,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
           <Link
             key={locale}
             href={href}
+            prefetch={false}
             className={cn(
               "rounded px-2 py-1 font-medium transition",
               isActive ? "bg-primary text-white" : "text-ink/80 hover:text-primary",

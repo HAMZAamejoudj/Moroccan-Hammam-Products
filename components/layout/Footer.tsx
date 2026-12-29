@@ -47,7 +47,7 @@ export function Footer({ config }: { config: FooterConfig }) {
       <div suppressHydrationWarning className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:gap-16 lg:px-8">
         {/* Column 1: Brand Logo & Blurb */}
         <div suppressHydrationWarning className="flex flex-col">
-          <Link href={homePath(activeLocale)} className="inline-block">
+          <Link href={homePath(activeLocale)} prefetch={false} className="inline-block">
             <Image
               src={siteLogo.src}
               alt={config.brand_name}
@@ -72,6 +72,7 @@ export function Footer({ config }: { config: FooterConfig }) {
               <li key={p.label}>
                 <Link
                   href={footerProductHref(activeLocale, p)}
+                  prefetch={false}
                   className="link-underline font-semibold text-ink transition-colors hover:text-primary"
                 >
                   {p.label}
@@ -92,6 +93,7 @@ export function Footer({ config }: { config: FooterConfig }) {
                 <Link
                   className="link-underline font-semibold text-ink transition-colors hover:text-primary"
                   href={n.href}
+                  prefetch={false}
                 >
                   {n.label}
                 </Link>
