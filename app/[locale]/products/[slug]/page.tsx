@@ -44,7 +44,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildProductDetailMetadata(locale, slug);
 }
 
-export const dynamicParams = false;
 
 export default async function Page({ params }: Props) {
   const { locale: raw, slug } = await params;
